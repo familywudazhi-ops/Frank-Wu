@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Buzzybee3D ISO 20022 個人闖關：蜂蜂角色、金融任務站與個人學習診斷。" />
-  <title>Buzzybee3D｜ISO 20022 金融任務航站</title>
+  <title>Buzzybee3D｜ISO 20022 金融資訊個人擂台</title>
   <script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" onerror="window.__THREE_LOAD_FAILED=true"></script>
   <style>
     :root{--bg:#08111f;--panel:rgba(16,31,54,.78);--line:rgba(148,163,184,.22);--ink:#ecf5ff;--muted:#9fb2ca;--cyan:#46d9ff;--violet:#a78bfa;--gold:#ffd166;--green:#4ade80;--red:#fb7185;}
@@ -27,7 +27,7 @@
 <body>
 <div class="app"><div class="shell">
   <header class="topbar">
-    <div class="brand"><div class="logo">🐝</div><div><div class="eyebrow">Buzzybee3D</div><div class="title">ISO 20022 金融任務航站</div><div class="subtitle">個人闖關・中英文切換・學習診斷</div></div></div>
+    <div class="brand"><div class="logo">🐝</div><div><div class="eyebrow">Buzzybee3D</div><div class="title">ISO 20022 金融資訊個人擂台</div><div class="subtitle">個人闖關・中英文切換・學習診斷</div></div></div>
     <div class="toolbar"><button class="btn" id="languageBtn" onclick="window.toggleLanguage()">中文／English</button><button class="btn" id="muteBtn" onclick="window.toggleMute()">🔊 音效開</button></div>
   </header>
 
@@ -125,7 +125,7 @@
   }
   async function testSound(){const ok=await unlockAudio();if(ok){beep('correct');toast(state.lang==='zh'?'音效測試成功':'Sound test passed')}else toast(state.lang==='zh'?'瀏覽器未允許音效，請點擊頁面後再試':'Audio is blocked; click the page and try again')}
   function sceneHtml(q){
-    const label=state.lang==='zh'?'Buzzybee3D 金融任務航站':'Buzzybee3D financial mission hub';
+    const label=state.lang==='zh'?'Buzzybee3D 金融資訊個人擂台':'Buzzybee3D financial information arena';
     return '<div class="scene3d" id="scene3d" role="img" aria-label="'+esc(label)+'"><div class="scene3d-badge">🐝 BUZZYBEE3D · ISO 20022</div><div class="scene3d-help">'+(state.lang==='zh'?'選答案瞄準，送出後連射三發蜂蜜能量彈':'Aim at an answer, then fire three rapid honey-energy shots')+'</div></div>';
   }
   let beeArena=null;
