@@ -84,7 +84,7 @@
           body.frequency.setValueAtTime(230,at);
           body.frequency.exponentialRampToValueAtTime(58,at+.22);
           bodyGain.gain.setValueAtTime(.0001,at);
-          bodyGain.gain.exponentialRampToValueAtTime(.11,at+.015);
+          bodyGain.gain.exponentialRampToValueAtTime(.24,at+.015);
           bodyGain.gain.exponentialRampToValueAtTime(.0001,at+.24);
           body.connect(bodyGain).connect(ctx.destination);
           body.start(at);
@@ -96,7 +96,7 @@
           spark.frequency.setValueAtTime(1480,at);
           spark.frequency.exponentialRampToValueAtTime(360,at+.095);
           sparkGain.gain.setValueAtTime(.0001,at);
-          sparkGain.gain.exponentialRampToValueAtTime(.045,at+.008);
+          sparkGain.gain.exponentialRampToValueAtTime(.12,at+.008);
           sparkGain.gain.exponentialRampToValueAtTime(.0001,at+.11);
           spark.connect(sparkGain).connect(ctx.destination);
           spark.start(at);
@@ -122,6 +122,10 @@
         oscillator.stop(at+note[1]+.02);
       });
     }catch(_){}
+  }
+  function playShootSound(){
+    if(state.muted)return;
+    unlockAudio().then(ready=>{if(ready)beep('shoot')});
   }
   async function testSound(){const ok=await unlockAudio();if(ok){beep('correct');toast(state.lang==='zh'?'音效測試成功':'Sound test passed')}else toast(state.lang==='zh'?'瀏覽器未允許音效，請點擊頁面後再試':'Audio is blocked; click the page and try again')}
   function sceneHtml(q){
@@ -302,7 +306,7 @@
             projectiles.push({mesh:pellet,beam,start:origin.clone(),end:destination.clone(),direction:direction.clone(),distance,launchAt:elapsed+shot*.14,index,correct,hit:false});
           }
           bee.userData.recoilUntil=elapsed+.32;
-          beep('shoot');
+          playShootSound();
           return true;
         }
       };
