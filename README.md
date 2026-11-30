@@ -37,3 +37,8 @@
 ## 注意
 
 本版本可離線完整演示；多裝置即時同步需要部署 `worker.js` 與 D1。正式課堂若要加入 AI 助教，請在 Worker 端代理 AI 請求，勿把 API key 放進 HTML。
+
+
+## 遊戲擂台總覽
+
+瀏覽全部遊戲請開啟 [遊戲擂台總覽](https://familywudazhi-ops.github.io/Frank-Wu/games/)。
