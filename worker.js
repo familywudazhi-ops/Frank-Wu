@@ -7,7 +7,15 @@
 const QUESTIONS = [
   { id: 'q1', correct: 0 }, { id: 'q2', correct: 0 }, { id: 'q3', correct: 2 },
   { id: 'q4', correct: 3 }, { id: 'q5', correct: 0 }, { id: 'q6', correct: 1 },
-  { id: 'q7', correct: 2 }, { id: 'q8', correct: 3 }
+  { id: 'q7', correct: 2 }, { id: 'q8', correct: 3 },
+  { id: 'w11-cost-01', correct: 1 }, { id: 'w11-cost-02', correct: 3 },
+  { id: 'w11-cost-03', correct: 0 }, { id: 'w11-cost-04', correct: 1 },
+  { id: 'w11-cost-05', correct: 1 }, { id: 'w11-exw-06', correct: 2 },
+  { id: 'w11-ddp-07', correct: 0 }, { id: 'w11-compare-08', correct: 3 },
+  { id: 'w11-freight-09', correct: 1 }, { id: 'w11-freight-10', correct: 2 },
+  { id: 'w12-fob-11', correct: 1 }, { id: 'w12-fas-12', correct: 3 },
+  { id: 'w12-compare-13', correct: 0 }, { id: 'w12-fas-14', correct: 0 },
+  { id: 'w12-fob-15', correct: 1 }
 ];
 
 const cors = {
@@ -106,15 +114,19 @@ export default {
         }
 
         if (request.method === 'POST' && parts[3] === 'start') {
-          await env.DB.prepare("UPDATE class_sessions SET status = 'playing', question_index = 0, started_at = CURRENT_TIMESTAMP WHERE id = ?").bind(session.id).run();
-          return json({ ok: true });
+          const body = await request.json().catch(() => ({}));
+          const requestedIndex = QUESTIONS.findIndex(q => q.id === body.questionId);
+          const questionIndex = requestedIndex >= 0 ? requestedIndex : 0;
+          await env.DB.prepare("UPDATE class_sessions SET status = 'playing', question_index = ?, started_at = CURRENT_TIMESTAMP WHERE id = ?").bind(questionIndex, session.id).run();
+          return json({ ok: true, questionIndex, questionId: QUESTIONS[questionIndex]?.id });
         }
 
         if (request.method === 'POST' && parts[3] === 'advance') {
           const body = await request.json();
-          const nextIndex = Math.max(0, QUESTIONS.findIndex(q => q.id === body.questionId));
+          const nextIndex = QUESTIONS.findIndex(q => q.id === body.questionId);
+          if (nextIndex < 0) return json({ error: 'question_not_found' }, 400);
           await env.DB.prepare('UPDATE class_sessions SET question_index = ? WHERE id = ?').bind(nextIndex, session.id).run();
-          return json({ ok: true, questionIndex: nextIndex });
+          return json({ ok: true, questionIndex: nextIndex, questionId: QUESTIONS[nextIndex].id });
         }
 
         if (request.method === 'POST' && parts[3] === 'answer') {
@@ -155,7 +167,7 @@ export default {
               }
             }
           }
-          return json({ session: { code: session.join_code, status: session.status, questionIndex: session.question_index, language: session.language || 'zh' }, players: players.results, responseCounts });
+          return json({ session: { code: session.join_code, status: session.status, questionIndex: session.question_index, questionId, language: session.language || 'zh' }, players: players.results, responseCounts });
         }
       }
       return json({ error: 'not_found' }, 404);
