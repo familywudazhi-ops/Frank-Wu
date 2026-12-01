@@ -19,6 +19,12 @@
     .home-bee-scene{height:clamp(220px,28vw,270px);margin:18px 0 10px}
     .scene3d{height:clamp(245px,35vw,360px);position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(70,217,255,.28);margin:18px 0;background:radial-gradient(ellipse at 50% 10%,#183b63 0,#07111f 75%);box-shadow:inset 0 0 35px rgba(70,217,255,.08)}
     .scene3d canvas{display:block;width:100%;height:100%;outline:none}
+    .scene3d::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 66%,rgba(255,198,73,.52),rgba(255,112,24,.2) 24%,transparent 63%)}
+    .scene3d.firing{animation:tradeBeeKick .86s ease-out;border-color:rgba(255,196,77,.92);box-shadow:0 0 34px rgba(255,161,31,.3),inset 0 0 42px rgba(70,217,255,.12)}
+    .scene3d.firing::after{animation:tradeBeeFlash .86s ease-out}
+    @keyframes tradeBeeKick{0%{transform:translateX(0) scale(1)}18%{transform:translateX(-3px) scale(1.01)}38%{transform:translateX(3px) scale(1.008)}62%{transform:translateX(-2px) scale(1.004)}100%{transform:translateX(0) scale(1)}}
+    @keyframes tradeBeeFlash{0%{opacity:.88}100%{opacity:0}}
+    @media(prefers-reduced-motion:reduce){.scene3d.firing,.scene3d.firing::after{animation:none}}
     .scene3d-badge,.scene3d-help{position:absolute;z-index:2;padding:7px 10px;border-radius:999px;background:rgba(4,12,24,.72);border:1px solid rgba(148,163,184,.24);color:#ddf8ff;font-size:11px;font-weight:900;letter-spacing:.05em;pointer-events:none;backdrop-filter:blur(8px)}
     .scene3d-badge{left:12px;top:12px}.scene3d-help{right:12px;bottom:12px;color:#c5d7ed;font-weight:700;letter-spacing:0}
     .scene3d-fallback{height:100%;display:grid;place-items:center;padding:22px;text-align:center;color:#c5d7ed;font-weight:700;line-height:1.6;background:radial-gradient(circle at 50% 20%,rgba(70,217,255,.16),transparent 50%)}
@@ -83,7 +89,7 @@
       if(!ctx||ctx.state!=='running')return;
       const now=ctx.currentTime;
       if(kind==='shoot'){
-        [0,.085,.17,.255,.34].forEach(offset=>{
+        [0,.065,.13,.195,.26,.325,.39].forEach(offset=>{
           const at=now+offset;
           const body=ctx.createOscillator();
           const bodyGain=ctx.createGain();
@@ -91,7 +97,7 @@
           body.frequency.setValueAtTime(230,at);
           body.frequency.exponentialRampToValueAtTime(58,at+.22);
           bodyGain.gain.setValueAtTime(.0001,at);
-          bodyGain.gain.exponentialRampToValueAtTime(.24,at+.015);
+          bodyGain.gain.exponentialRampToValueAtTime(.19,at+.015);
           bodyGain.gain.exponentialRampToValueAtTime(.0001,at+.24);
           body.connect(bodyGain).connect(ctx.destination);
           body.start(at);
@@ -103,7 +109,7 @@
           spark.frequency.setValueAtTime(1480,at);
           spark.frequency.exponentialRampToValueAtTime(360,at+.095);
           sparkGain.gain.setValueAtTime(.0001,at);
-          sparkGain.gain.exponentialRampToValueAtTime(.12,at+.008);
+          sparkGain.gain.exponentialRampToValueAtTime(.09,at+.008);
           sparkGain.gain.exponentialRampToValueAtTime(.0001,at+.11);
           spark.connect(sparkGain).connect(ctx.destination);
           spark.start(at);
@@ -133,7 +139,7 @@
   async function testSound(){const ok=await unlockAudio();if(ok){beep('shoot');setTimeout(()=>beep('win'),480);toast(state.lang==='zh'?'蜂蜂 3D 連發音效測試成功':'Buzzybee 3D shot sound test passed')}else toast(state.lang==='zh'?'瀏覽器尚未啟用音效，請再點一次測試':'Audio is blocked; click the sound test again')}
   function sceneHtml(q) {
     const label = state.lang === 'zh' ? '國際貿易航線擂台' : 'International Trade Route Arena';
-    const help = state.lang === 'zh' ? '選擇答案瞄準關卡，教師揭曉或送出答案時連發五道長距離蜂蜜能量彈' : 'Aim at an answer gate. Fire five long-range honey-energy shots on reveal or submission.';
+    const help = state.lang === 'zh' ? '選擇答案瞄準關卡，教師揭曉或送出答案時連發七道長距離蜂蜜能量彈' : 'Aim at an answer gate. Fire seven long-range honey-energy shots on reveal or submission.';
     return '<div class="scene3d" id="scene3d" role="img" aria-label="' + esc(label) + '"><div class="scene3d-badge">🐝 BUZZYBEE3D · TRADE ROUTE</div><div class="scene3d-help">' + esc(help) + '</div></div>';
   }
   function playShootSound() {
@@ -267,13 +273,13 @@
       const bee=makeBee();bee.position.set(0,1.15,2.15);scene.add(bee);
       const sign=textSprite('W11-W12','#dff8ff');sign.position.set(0,2.45,-3.45);sign.scale.set(2.1,.72,1);scene.add(sign);
       let target=bee.position.clone();let activeGate=-1;let targetYaw=0;let elapsed=0;let startTime=performance.now();const projectiles=[];const sparks=[];const gateEffects=[null,null,null,null];
-      function spawnSparks(position,color,count=9){
+      function spawnSparks(position,color,count=12){
         for(let i=0;i<count;i++){
           const material=new THREE.MeshBasicMaterial({color,transparent:true,opacity:1,depthTest:false,toneMapped:false});
           const mesh=new THREE.Mesh(new THREE.TetrahedronGeometry(.065,0),material);
-          const velocity=new THREE.Vector3((Math.random()-.5)*2,(Math.random()-.5)*2,(Math.random()-.5)*2).normalize().multiplyScalar(.75+Math.random()*1.15);
+          const velocity=new THREE.Vector3((Math.random()-.5)*2,(Math.random()-.5)*2,(Math.random()-.5)*2).normalize().multiplyScalar(1.05+Math.random()*1.65);
           mesh.position.copy(position);scene.add(mesh);
-          sparks.push({mesh,origin:position.clone(),velocity,born:elapsed,life:.26+Math.random()*.16});
+          sparks.push({mesh,origin:position.clone(),velocity,born:elapsed,life:.4+Math.random()*.22});
         }
       }
       const resize=()=>{
@@ -295,24 +301,26 @@
         fireAtGate:(index,correct)=>{
           if(index<0||index>3)return;
           beeArena.aimAt(index);
+          const arenaHost=document.getElementById('scene3d');
+          if(arenaHost){arenaHost.classList.remove('firing');void arenaHost.offsetWidth;arenaHost.classList.add('firing');window.setTimeout(()=>arenaHost.classList.remove('firing'),920)}
           const muzzleOffset=new THREE.Vector3(0,-.17,1.2).applyAxisAngle(new THREE.Vector3(0,1,0),targetYaw);
           const origin=bee.position.clone().add(muzzleOffset);
           const destination=gateTargets[index].clone();
           const direction=destination.clone().sub(origin).normalize();
-          bee.userData.flashUntil=elapsed+.22;
-          spawnSparks(origin,0xffcf50,18);
-          for(let shot=0;shot<5;shot++){
+          bee.userData.flashUntil=elapsed+.48;
+          spawnSparks(origin,0xffcf50,24);
+          for(let shot=0;shot<7;shot++){
             const pellet=new THREE.Group();
-            const core=new THREE.Mesh(new THREE.SphereGeometry(.28,14,12),new THREE.MeshBasicMaterial({color:0xfff5b0,depthTest:false,toneMapped:false}));
-            const glow=new THREE.Mesh(new THREE.SphereGeometry(.54,12,10),new THREE.MeshBasicMaterial({color:0xff9818,transparent:true,opacity:.82,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
+            const core=new THREE.Mesh(new THREE.SphereGeometry(.32,16,12),new THREE.MeshBasicMaterial({color:0xfff5b0,depthTest:false,toneMapped:false}));
+            const glow=new THREE.Mesh(new THREE.SphereGeometry(.66,14,12),new THREE.MeshBasicMaterial({color:0xff9818,transparent:true,opacity:.82,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
             const trail=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),new THREE.MeshBasicMaterial({color:0xffb52e,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
-            trail.scale.set(1,1,22);pellet.add(trail,glow,core);pellet.position.copy(origin);pellet.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),direction);pellet.renderOrder=16;scene.add(pellet);
-            const beam=new THREE.Mesh(new THREE.CylinderGeometry(.14,.4,1,10,1,true),new THREE.MeshBasicMaterial({color:0xffd44d,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
+            trail.scale.set(1.2,1.2,28);pellet.add(trail,glow,core);pellet.position.copy(origin);pellet.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),direction);pellet.renderOrder=16;scene.add(pellet);
+            const beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,.48,1,12,1,true),new THREE.MeshBasicMaterial({color:0xffd44d,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
             beam.renderOrder=15;beam.visible=false;beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);
             const distance=origin.distanceTo(destination);beam.scale.y=distance;beam.position.copy(origin).addScaledVector(direction,distance*.5);scene.add(beam);
-            projectiles.push({mesh:pellet,beam,start:origin.clone(),end:destination.clone(),direction:direction.clone(),distance,launchAt:elapsed+shot*.085,index,correct,hit:false});
+            projectiles.push({mesh:pellet,beam,start:origin.clone(),end:destination.clone(),direction:direction.clone(),distance,launchAt:elapsed+shot*.065,index,correct,hit:false});
           }
-          bee.userData.recoilUntil=elapsed+.48;
+          bee.userData.recoilUntil=elapsed+.65;
           playShootSound();
           return true;
         }
@@ -326,14 +334,14 @@
         const muzzleFlash=bee.userData.muzzleFlash;
         const flashRemaining=(bee.userData.flashUntil||0)-elapsed;
         muzzleFlash.visible=flashRemaining>0;
-        if(muzzleFlash.visible){const pulse=1+Math.sin((.22-flashRemaining)*72)*.34;muzzleFlash.scale.set(1.1*pulse,1.1*pulse,2.5*pulse);}
+        if(muzzleFlash.visible){const pulse=1+Math.sin((.48-flashRemaining)*72)*.45;muzzleFlash.scale.set(1.3*pulse,1.3*pulse,3*pulse);}
         bee.rotation.y+=((targetYaw-bee.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*.12;
         bee.userData.wings.forEach((wing,index)=>{wing.rotation.z=(index%2?1:-1)*(.22+Math.sin(elapsed*24)*.52)});
         stars.rotation.y=elapsed*.012;
         rim.rotation.z=elapsed*.035;
         for(let shot=projectiles.length-1;shot>=0;shot--){
           const projectile=projectiles[shot];
-          const progress=(elapsed-projectile.launchAt)/.46;
+          const progress=(elapsed-projectile.launchAt)/.42;
           if(progress>=0&&progress<1){
             projectile.mesh.visible=true;
             projectile.mesh.position.lerpVectors(projectile.start,projectile.end,progress);
@@ -349,8 +357,8 @@
               const ring=gateRings[projectile.index];
               ring.material.color.setHex(projectile.correct?0x55e6a5:0xff647d);
               ring.material.emissive.setHex(projectile.correct?0x1eaa6c:0xa52d4c);
-              spawnSparks(projectile.end,projectile.correct?0x7affc8:0xff765e,22);
-              gateEffects[projectile.index]={until:elapsed+.42,correct:projectile.correct};
+              spawnSparks(projectile.end,projectile.correct?0x7affc8:0xff765e,projectile.correct?36:28);
+              gateEffects[projectile.index]={until:elapsed+1,correct:projectile.correct};
             }
             if(progress>1.65){scene.remove(projectile.mesh,projectile.beam);projectile.mesh.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material)object.material.dispose()});projectile.beam.geometry.dispose();projectile.beam.material.dispose();projectiles.splice(shot,1);}
           }
@@ -362,7 +370,7 @@
         }
         gateRings.forEach((ring,index)=>{
           const effect=gateEffects[index];
-          if(effect&&elapsed<effect.until){ring.scale.setScalar(1.1+Math.sin((effect.until-elapsed)*28)*.06);ring.material.emissiveIntensity=1.35;}
+          if(effect&&elapsed<effect.until){ring.scale.setScalar(1.14+Math.sin((effect.until-elapsed)*28)*.12);ring.material.emissiveIntensity=2;}
           else if(effect){gateEffects[index]=null;ring.scale.setScalar(1);ring.material.emissiveIntensity=.8;}
           else if(index!==activeGate)ring.material.emissiveIntensity=.25+Math.sin(elapsed*2+index)*.07;
         });
