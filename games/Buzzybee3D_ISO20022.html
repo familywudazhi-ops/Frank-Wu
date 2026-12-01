@@ -16,8 +16,15 @@
     @media(max-width:620px){.app{padding:12px}.topbar{align-items:flex-start}.toolbar{justify-content:flex-start}.answers{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr}.side-stack{display:flex}.grid.two,.grid.three{grid-template-columns:1fr}.q-text{font-size:25px}.hero-copy h1{font-size:42px}.question-card{padding:18px}.scene{height:120px}}
     @media (min-width:700px) and (max-height:760px){body{overflow:auto}.app{padding:10px}.topbar{margin-bottom:8px}.logo{width:38px;height:38px;border-radius:12px;font-size:18px}.title{font-size:22px}.subtitle{font-size:11px}.hero{gap:10px}.hero-copy{padding:22px}.hero-copy h1{font-size:44px;margin:6px 0 12px}.hero-copy p{font-size:12px;line-height:1.35}.feature-list{gap:6px;margin-top:12px}.feature{padding:8px;font-size:11px}.setup-card{padding:14px}.setup-card h2{font-size:20px!important;margin:4px 0 10px!important}.mode-tabs{margin-bottom:10px}.field{padding:8px}.btn{padding:8px 10px}.notice{padding:7px 9px;font-size:11px}.footer-note{margin-top:6px;font-size:10px}}
   
-    .scene3d{height:clamp(245px,35vw,360px);position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(70,217,255,.28);margin:18px 0;background:radial-gradient(ellipse at 50% 10%,#183b63 0,#07111f 75%);box-shadow:inset 0 0 35px rgba(70,217,255,.08)}
-    .scene3d canvas{display:block;width:100%;height:100%;outline:none}
+    .scene3d{height:clamp(280px,42vw,430px);position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(70,217,255,.28);margin:24px 0 6px;background:radial-gradient(ellipse at 50% 10%,#214b76 0,#07111f 75%);box-shadow:inset 0 0 42px rgba(70,217,255,.1),0 18px 50px rgba(0,0,0,.24);transition:border-color .18s,box-shadow .18s}
+    .scene3d canvas{position:relative;z-index:0;display:block;width:100%;height:100%;outline:none}
+    .scene3d::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 66%,rgba(255,198,73,.52),rgba(255,112,24,.2) 24%,transparent 63%)}
+    .scene3d.firing{animation:beeArenaKick .48s ease-out;border-color:rgba(255,196,77,.92);box-shadow:0 0 34px rgba(255,161,31,.3),inset 0 0 42px rgba(70,217,255,.12)}
+    .scene3d.firing::after{animation:beeArenaFlash .48s ease-out}
+    @keyframes beeArenaKick{0%{transform:translateX(0) scale(1)}18%{transform:translateX(-3px) scale(1.01)}38%{transform:translateX(3px) scale(1.008)}62%{transform:translateX(-2px) scale(1.004)}100%{transform:translateX(0) scale(1)}}
+    @keyframes beeArenaFlash{0%{opacity:.88}100%{opacity:0}}
+    @media(max-width:620px){.scene3d{height:clamp(280px,75vw,380px)}}
+    @media(prefers-reduced-motion:reduce){.scene3d.firing,.scene3d.firing::after{animation:none}}
     .scene3d-badge,.scene3d-help{position:absolute;z-index:2;padding:7px 10px;border-radius:999px;background:rgba(4,12,24,.72);border:1px solid rgba(148,163,184,.24);color:#ddf8ff;font-size:11px;font-weight:900;letter-spacing:.05em;pointer-events:none;backdrop-filter:blur(8px)}
     .scene3d-badge{left:12px;top:12px}.scene3d-help{right:12px;bottom:12px;color:#c5d7ed;font-weight:700;letter-spacing:0}
     .scene3d-fallback{height:100%;display:grid;place-items:center;padding:22px;text-align:center;color:#c5d7ed;font-weight:700;line-height:1.6;background:radial-gradient(circle at 50% 20%,rgba(70,217,255,.16),transparent 50%)}
@@ -76,7 +83,7 @@
       if(!ctx||ctx.state!=='running')return;
       const now=ctx.currentTime;
       if(kind==='shoot'){
-        [0,.14,.28].forEach(offset=>{
+        [0,.09,.18,.27,.36].forEach(offset=>{
           const at=now+offset;
           const body=ctx.createOscillator();
           const bodyGain=ctx.createGain();
@@ -84,7 +91,7 @@
           body.frequency.setValueAtTime(230,at);
           body.frequency.exponentialRampToValueAtTime(58,at+.22);
           bodyGain.gain.setValueAtTime(.0001,at);
-          bodyGain.gain.exponentialRampToValueAtTime(.24,at+.015);
+          bodyGain.gain.exponentialRampToValueAtTime(.19,at+.015);
           bodyGain.gain.exponentialRampToValueAtTime(.0001,at+.24);
           body.connect(bodyGain).connect(ctx.destination);
           body.start(at);
@@ -96,7 +103,7 @@
           spark.frequency.setValueAtTime(1480,at);
           spark.frequency.exponentialRampToValueAtTime(360,at+.095);
           sparkGain.gain.setValueAtTime(.0001,at);
-          sparkGain.gain.exponentialRampToValueAtTime(.12,at+.008);
+          sparkGain.gain.exponentialRampToValueAtTime(.09,at+.008);
           sparkGain.gain.exponentialRampToValueAtTime(.0001,at+.11);
           spark.connect(sparkGain).connect(ctx.destination);
           spark.start(at);
@@ -130,7 +137,7 @@
   async function testSound(){const ok=await unlockAudio();if(ok){beep('correct');toast(state.lang==='zh'?'音效測試成功':'Sound test passed')}else toast(state.lang==='zh'?'瀏覽器未允許音效，請點擊頁面後再試':'Audio is blocked; click the page and try again')}
   function sceneHtml(q){
     const label=state.lang==='zh'?'Buzzybee3D 金融資訊個人擂台':'Buzzybee3D financial information arena';
-    return '<div class="scene3d" id="scene3d" role="img" aria-label="'+esc(label)+'"><div class="scene3d-badge">🐝 BUZZYBEE3D · ISO 20022</div><div class="scene3d-help">'+(state.lang==='zh'?'選答案瞄準，送出後連射三發蜂蜜能量彈':'Aim at an answer, then fire three rapid honey-energy shots')+'</div></div>';
+    return '<div class="scene3d" id="scene3d" role="img" aria-label="'+esc(label)+'"><div class="scene3d-badge">🐝 BUZZYBEE3D · ISO 20022</div><div class="scene3d-help">'+(state.lang==='zh'?'選答案瞄準，送出後蜂蜂五連射並綻放火花':'Aim at an answer, then fire a five-shot bee burst with bright sparks')+'</div></div>';
   }
   let beeArena=null;
   function disposeBeeArena(){
@@ -260,13 +267,13 @@
       const bee=makeBee();bee.position.set(0,1.15,2.15);scene.add(bee);
       const sign=textSprite('ISO 20022','#dff8ff');sign.position.set(0,2.45,-3.45);sign.scale.set(2.1,.72,1);scene.add(sign);
       let target=bee.position.clone();let activeGate=-1;let targetYaw=0;let elapsed=0;let startTime=performance.now();const projectiles=[];const sparks=[];const gateEffects=[null,null,null,null];
-      function spawnSparks(position,color,count=9){
+      function spawnSparks(position,color,count=12){
         for(let i=0;i<count;i++){
           const material=new THREE.MeshBasicMaterial({color,transparent:true,opacity:1,depthTest:false,toneMapped:false});
           const mesh=new THREE.Mesh(new THREE.TetrahedronGeometry(.065,0),material);
-          const velocity=new THREE.Vector3((Math.random()-.5)*2,(Math.random()-.5)*2,(Math.random()-.5)*2).normalize().multiplyScalar(.75+Math.random()*1.15);
+          const velocity=new THREE.Vector3((Math.random()-.5)*2,(Math.random()-.5)*2,(Math.random()-.5)*2).normalize().multiplyScalar(1.05+Math.random()*1.65);
           mesh.position.copy(position);scene.add(mesh);
-          sparks.push({mesh,origin:position.clone(),velocity,born:elapsed,life:.26+Math.random()*.16});
+          sparks.push({mesh,origin:position.clone(),velocity,born:elapsed,life:.4+Math.random()*.22});
         }
       }
       const resize=()=>{
@@ -288,24 +295,26 @@
         fireAtGate:(index,correct)=>{
           if(index<0||index>3)return;
           beeArena.aimAt(index);
+          const arenaHost=document.getElementById('scene3d');
+          if(arenaHost){arenaHost.classList.remove('firing');void arenaHost.offsetWidth;arenaHost.classList.add('firing');window.setTimeout(()=>arenaHost.classList.remove('firing'),520)}
           const muzzleOffset=new THREE.Vector3(0,-.17,1.2).applyAxisAngle(new THREE.Vector3(0,1,0),targetYaw);
           const origin=bee.position.clone().add(muzzleOffset);
           const destination=gateTargets[index].clone();
           const direction=destination.clone().sub(origin).normalize();
-          bee.userData.flashUntil=elapsed+.22;
-          spawnSparks(origin,0xffcf50,8);
-          for(let shot=0;shot<3;shot++){
+          bee.userData.flashUntil=elapsed+.42;
+          spawnSparks(origin,0xffcf50,16);
+          for(let shot=0;shot<5;shot++){
             const pellet=new THREE.Group();
-            const core=new THREE.Mesh(new THREE.SphereGeometry(.2,14,12),new THREE.MeshBasicMaterial({color:0xfff5b0,depthTest:false,toneMapped:false}));
-            const glow=new THREE.Mesh(new THREE.SphereGeometry(.36,12,10),new THREE.MeshBasicMaterial({color:0xff9818,transparent:true,opacity:.82,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
+            const core=new THREE.Mesh(new THREE.SphereGeometry(.23,16,12),new THREE.MeshBasicMaterial({color:0xfff5b0,depthTest:false,toneMapped:false}));
+            const glow=new THREE.Mesh(new THREE.SphereGeometry(.44,14,12),new THREE.MeshBasicMaterial({color:0xff9818,transparent:true,opacity:.82,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
             const trail=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),new THREE.MeshBasicMaterial({color:0xffb52e,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
-            trail.scale.set(.8,.8,12);pellet.add(trail,glow,core);pellet.position.copy(origin);pellet.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),direction);pellet.renderOrder=16;scene.add(pellet);
-            const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,.24,1,10,1,true),new THREE.MeshBasicMaterial({color:0xffd44d,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
+            trail.scale.set(1,1,18);pellet.add(trail,glow,core);pellet.position.copy(origin);pellet.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),direction);pellet.renderOrder=16;scene.add(pellet);
+            const beam=new THREE.Mesh(new THREE.CylinderGeometry(.11,.32,1,12,1,true),new THREE.MeshBasicMaterial({color:0xffd44d,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
             beam.renderOrder=15;beam.visible=false;beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);
             const distance=origin.distanceTo(destination);beam.scale.y=distance;beam.position.copy(origin).addScaledVector(direction,distance*.5);scene.add(beam);
-            projectiles.push({mesh:pellet,beam,start:origin.clone(),end:destination.clone(),direction:direction.clone(),distance,launchAt:elapsed+shot*.14,index,correct,hit:false});
+            projectiles.push({mesh:pellet,beam,start:origin.clone(),end:destination.clone(),direction:direction.clone(),distance,launchAt:elapsed+shot*.09,index,correct,hit:false});
           }
-          bee.userData.recoilUntil=elapsed+.32;
+          bee.userData.recoilUntil=elapsed+.5;
           playShootSound();
           return true;
         }
@@ -326,7 +335,7 @@
         rim.rotation.z=elapsed*.035;
         for(let shot=projectiles.length-1;shot>=0;shot--){
           const projectile=projectiles[shot];
-          const progress=(elapsed-projectile.launchAt)/.78;
+          const progress=(elapsed-projectile.launchAt)/.56;
           if(progress>=0&&progress<1){
             projectile.mesh.visible=true;
             projectile.mesh.position.lerpVectors(projectile.start,projectile.end,progress);
@@ -342,8 +351,8 @@
               const ring=gateRings[projectile.index];
               ring.material.color.setHex(projectile.correct?0x55e6a5:0xff647d);
               ring.material.emissive.setHex(projectile.correct?0x1eaa6c:0xa52d4c);
-              spawnSparks(projectile.end,projectile.correct?0x7affc8:0xff765e,11);
-              gateEffects[projectile.index]={until:elapsed+.42,correct:projectile.correct};
+              spawnSparks(projectile.end,projectile.correct?0x7affc8:0xff765e,projectile.correct?28:20);
+              gateEffects[projectile.index]={until:elapsed+.9,correct:projectile.correct};
             }
             if(progress>1.65){scene.remove(projectile.mesh,projectile.beam);projectile.mesh.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material)object.material.dispose()});projectile.beam.geometry.dispose();projectile.beam.material.dispose();projectiles.splice(shot,1);}
           }
@@ -355,7 +364,7 @@
         }
         gateRings.forEach((ring,index)=>{
           const effect=gateEffects[index];
-          if(effect&&elapsed<effect.until){ring.scale.setScalar(1.1+Math.sin((effect.until-elapsed)*28)*.06);ring.material.emissiveIntensity=1.35;}
+          if(effect&&elapsed<effect.until){ring.scale.setScalar(1.12+Math.sin((effect.until-elapsed)*28)*.11);ring.material.emissiveIntensity=1.9;}
           else if(effect){gateEffects[index]=null;ring.scale.setScalar(1);ring.material.emissiveIntensity=.8;}
           else if(index!==activeGate)ring.material.emissiveIntensity=.25+Math.sin(elapsed*2+index)*.07;
         });
@@ -392,7 +401,7 @@
   function updateTimerOnly(){const els=document.querySelectorAll('[data-timer]');els.forEach(el=>{el.textContent=state.timeLeft;el.classList.toggle('danger',state.timeLeft<=5)});const p=document.querySelector('[data-time-progress]');if(p)p.style.width=(state.timeLeft/20*100)+'%'}
   function renderHost(){disposeBeeArena();const q=QUESTIONS[state.qIndex];if(state.phase==='lobby'){disposeBeeArena();root.innerHTML='<section class="glass screen"><div class="stage-head"><div><div class="eyebrow">HOST LOBBY</div><h2 style="font-size:34px;margin:6px 0">準備開始全班搶答</h2><p class="small">請把加入碼投影給全班，學生在手機輸入後即可加入。</p></div><button class="btn danger" id="homeBtn">離開課堂</button></div><div class="grid two" style="margin-top:24px"><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">JOIN CODE</div><div class="join-code">'+esc(state.session?.code||'------')+'</div><div class="qr-note">學生開啟同一個遊戲頁面，選擇「學生加入」</div></div><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">CLASSROOM STATUS</div><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div><div class="stat"><div class="value">8</div><div class="caption">核心題目</div></div></div><div class="notice" style="margin-top:16px">建議：先說明每題有 20 秒，答案會在倒數結束後一起公布。</div></div></div><div style="display:flex;gap:10px;justify-content:center;margin-top:26px"><button class="btn primary" style="padding:15px 28px" id="beginQuiz">開始第一題 →</button></div></section>';document.getElementById('beginQuiz').onclick=startQuiz;document.getElementById('homeBtn').onclick=()=>{clearInterval(state.timer);setScreen('home')};return}
     if(state.phase==='report'){renderReport();return}
-    root.innerHTML='<section class="host-layout"><div class="glass screen question-stage"><div class="stage-head"><div><span class="pill">第 '+(state.qIndex+1)+'／'+QUESTIONS.length+' 題</span> <span class="pill gold">'+esc(q.level)+'</span></div><div style="display:flex;align-items:center;gap:10px"><span class="small">倒數</span><span class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer>'+state.timeLeft+'</span></div></div>'+sceneHtml(q)+'<div><h2 class="q-text">'+esc(state.lang==='zh'?q.cn:q.en)+'</h2><p class="q-en">'+esc(state.lang==='zh'?q.en:q.cn)+'</p></div><div class="answers">'+q.options.map((o,i)=>'<button class="answer '+(state.showAnswer?(i===q.correct?'correct':'dim'):'')+'" data-host-answer="'+i+'"><span class="letter">'+LETTERS[i]+'</span><span class="answer-text">'+esc(state.lang==='zh'?o[0]:o[1])+'</span></button>').join('')+'</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn" id="hintBtn">💡 顯示提示</button><button class="btn gold" id="revealBtn">公布答案</button></div></div><aside class="side-stack"><div class="glass side-card"><div class="eyebrow">CLASSROOM STATUS</div><h3 style="margin:5px 0 15px">個人參與狀態</h3><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div></div><div class="small" style="margin-top:12px">學生各自作答與計分，排行榜會依 Worker 回傳的個人分數更新。</div><div class="glass side-card"><div class="eyebrow">LEADERBOARD</div><h3 style="margin:5px 0 10px">即時排行榜</h3><div id="leaderboard">'+leaderboardHtml()+'</div></div></aside></section>';
+    root.innerHTML='<section class="host-layout"><div class="glass screen question-stage"><div class="stage-head"><div><span class="pill">第 '+(state.qIndex+1)+'／'+QUESTIONS.length+' 題</span> <span class="pill gold">'+esc(q.level)+'</span></div><div style="display:flex;align-items:center;gap:10px"><span class="small">倒數</span><span class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer>'+state.timeLeft+'</span></div></div><div class="question-copy"><h2 class="q-text">'+esc(state.lang==='zh'?q.cn:q.en)+'</h2><p class="q-en">'+esc(state.lang==='zh'?q.en:q.cn)+'</p></div><div class="answers">'+q.options.map((o,i)=>'<button class="answer '+(state.showAnswer?(i===q.correct?'correct':'dim'):'')+'" data-host-answer="'+i+'"><span class="letter">'+LETTERS[i]+'</span><span class="answer-text">'+esc(state.lang==='zh'?o[0]:o[1])+'</span></button>').join('')+'</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn" id="hintBtn">💡 顯示提示</button><button class="btn gold" id="revealBtn">公布答案</button></div>'+sceneHtml(q)+'</div><aside class="side-stack"><div class="glass side-card"><div class="eyebrow">CLASSROOM STATUS</div><h3 style="margin:5px 0 15px">個人參與狀態</h3><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div></div><div class="small" style="margin-top:12px">學生各自作答與計分，排行榜會依 Worker 回傳的個人分數更新。</div><div class="glass side-card"><div class="eyebrow">LEADERBOARD</div><h3 style="margin:5px 0 10px">即時排行榜</h3><div id="leaderboard">'+leaderboardHtml()+'</div></div></aside></section>';
     document.querySelectorAll('[data-host-answer]').forEach(b=>b.onclick=revealHost);
     if(state.showAnswer){
       const revealButton=document.getElementById('revealBtn');
@@ -435,7 +444,7 @@
       return;
     }
     const selected=state.playerAnswer;
-    root.innerHTML='<section class="student-shell glass screen"><div class="student-header"><div><div class="eyebrow">QUESTION '+(state.qIndex+1)+' / '+QUESTIONS.length+'</div><h2 style="font-size:25px;margin:5px 0">'+esc(q.level)+'</h2></div><div style="text-align:right"><div class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer style="font-size:40px">'+state.timeLeft+'</div><div class="small">seconds</div></div></div>'+sceneHtml(q)+'<h2 class="q-text" style="font-size:25px">'+esc(state.lang==='zh'?q.cn:q.en)+'</h2><p class="q-en">'+esc(state.lang==='zh'?q.en:q.cn)+'</p><div class="answers" style="margin-top:20px">'+q.options.map((option,index)=>'<button class="answer student-answer '+(selected===index?'selected':'')+'" data-student-answer="'+index+'" '+(state.playerSubmitted?'disabled':'')+'><span class="letter">'+LETTERS[index]+'</span><span class="answer-text">'+esc(state.lang==='zh'?option[0]:option[1])+'</span></button>').join('')+'</div><div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:17px"><button class="btn" id="studentHint" '+(state.playerSubmitted?'disabled':'')+'>💡 Hint</button><button class="btn primary" id="submitBtn" '+(selected===undefined||state.playerSubmitted?'disabled':'')+'>'+ (state.lang==='zh'?'🍯 發射蜂蜜彈':'🍯 Fire Honey Shot')+'</button></div><div class="small" style="margin-top:12px">'+(state.lang==='zh'?'送出後會顯示解析；線上課堂請等待教師進入下一題。':'After submission, review the explanation. In a live class, wait for the teacher to advance.')+'</div></section>';
+    root.innerHTML='<section class="student-shell glass screen"><div class="student-header"><div><div class="eyebrow">QUESTION '+(state.qIndex+1)+' / '+QUESTIONS.length+'</div><h2 style="font-size:25px;margin:5px 0">'+esc(q.level)+'</h2></div><div style="text-align:right"><div class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer style="font-size:40px">'+state.timeLeft+'</div><div class="small">seconds</div></div></div><h2 class="q-text" style="font-size:25px">'+esc(state.lang==='zh'?q.cn:q.en)+'</h2><p class="q-en">'+esc(state.lang==='zh'?q.en:q.cn)+'</p><div class="answers" style="margin-top:20px">'+q.options.map((option,index)=>'<button class="answer student-answer '+(selected===index?'selected':'')+'" data-student-answer="'+index+'" '+(state.playerSubmitted?'disabled':'')+'><span class="letter">'+LETTERS[index]+'</span><span class="answer-text">'+esc(state.lang==='zh'?option[0]:option[1])+'</span></button>').join('')+'</div><div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:17px"><button class="btn" id="studentHint" '+(state.playerSubmitted?'disabled':'')+'>💡 Hint</button><button class="btn primary" id="submitBtn" '+(selected===undefined||state.playerSubmitted?'disabled':'')+'>'+ (state.lang==='zh'?'🍯 發射蜂蜜彈':'🍯 Fire Honey Shot')+'</button></div><div class="small" style="margin-top:12px">'+(state.lang==='zh'?'送出後會顯示解析；線上課堂請等待教師進入下一題。':'After submission, review the explanation. In a live class, wait for the teacher to advance.')+'</div>'+sceneHtml(q)+'</section>';
     document.querySelectorAll('[data-student-answer]').forEach(button=>button.onclick=()=>{
       if(state.playerSubmitted)return;
       state.playerAnswer=Number(button.dataset.studentAnswer);
