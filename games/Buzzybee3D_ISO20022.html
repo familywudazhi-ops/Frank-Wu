@@ -393,11 +393,31 @@
   function renderHost(){disposeBeeArena();const q=QUESTIONS[state.qIndex];if(state.phase==='lobby'){disposeBeeArena();root.innerHTML='<section class="glass screen"><div class="stage-head"><div><div class="eyebrow">HOST LOBBY</div><h2 style="font-size:34px;margin:6px 0">準備開始全班搶答</h2><p class="small">請把加入碼投影給全班，學生在手機輸入後即可加入。</p></div><button class="btn danger" id="homeBtn">離開課堂</button></div><div class="grid two" style="margin-top:24px"><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">JOIN CODE</div><div class="join-code">'+esc(state.session?.code||'------')+'</div><div class="qr-note">學生開啟同一個遊戲頁面，選擇「學生加入」</div></div><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">CLASSROOM STATUS</div><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div><div class="stat"><div class="value">8</div><div class="caption">核心題目</div></div></div><div class="notice" style="margin-top:16px">建議：先說明每題有 20 秒，答案會在倒數結束後一起公布。</div></div></div><div style="display:flex;gap:10px;justify-content:center;margin-top:26px"><button class="btn primary" style="padding:15px 28px" id="beginQuiz">開始第一題 →</button></div></section>';document.getElementById('beginQuiz').onclick=startQuiz;document.getElementById('homeBtn').onclick=()=>{clearInterval(state.timer);setScreen('home')};return}
     if(state.phase==='report'){renderReport();return}
     root.innerHTML='<section class="host-layout"><div class="glass screen question-stage"><div class="stage-head"><div><span class="pill">第 '+(state.qIndex+1)+'／'+QUESTIONS.length+' 題</span> <span class="pill gold">'+esc(q.level)+'</span></div><div style="display:flex;align-items:center;gap:10px"><span class="small">倒數</span><span class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer>'+state.timeLeft+'</span></div></div>'+sceneHtml(q)+'<div><h2 class="q-text">'+esc(state.lang==='zh'?q.cn:q.en)+'</h2><p class="q-en">'+esc(state.lang==='zh'?q.en:q.cn)+'</p></div><div class="answers">'+q.options.map((o,i)=>'<button class="answer '+(state.showAnswer?(i===q.correct?'correct':'dim'):'')+'" data-host-answer="'+i+'"><span class="letter">'+LETTERS[i]+'</span><span class="answer-text">'+esc(state.lang==='zh'?o[0]:o[1])+'</span></button>').join('')+'</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn" id="hintBtn">💡 顯示提示</button><button class="btn gold" id="revealBtn">公布答案</button></div></div><aside class="side-stack"><div class="glass side-card"><div class="eyebrow">CLASSROOM STATUS</div><h3 style="margin:5px 0 15px">個人參與狀態</h3><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div></div><div class="small" style="margin-top:12px">學生各自作答與計分，排行榜會依 Worker 回傳的個人分數更新。</div><div class="glass side-card"><div class="eyebrow">LEADERBOARD</div><h3 style="margin:5px 0 10px">即時排行榜</h3><div id="leaderboard">'+leaderboardHtml()+'</div></div></aside></section>';
-    document.querySelectorAll('[data-host-answer]').forEach(b=>b.onclick=revealHost);document.getElementById('revealBtn').onclick=revealHost;document.getElementById('hintBtn').onclick=()=>showHint(q,1);updateTimerOnly();initBeeArena(q);
+    document.querySelectorAll('[data-host-answer]').forEach(b=>b.onclick=revealHost);
+    if(state.showAnswer){
+      const revealButton=document.getElementById('revealBtn');
+      if(revealButton){revealButton.textContent=state.lang==='zh'?'答案已公布':'Answer revealed';revealButton.disabled=true}
+      const actionRow=document.querySelector('.question-stage > div:last-child');
+      if(actionRow){
+        const isLastQuestion=state.qIndex===QUESTIONS.length-1;
+        const buttonId=isLastQuestion?'reportBtn':'nextBtn';
+        const buttonText=isLastQuestion?(state.lang==='zh'?'查看學習報告 →':'View learning report →'):(state.lang==='zh'?'下一題 →':'Next question →');
+        actionRow.insertAdjacentHTML('beforeend','<button class="btn primary" id="'+buttonId+'">'+buttonText+'</button>');
+        document.getElementById(buttonId).onclick=isLastQuestion?()=>{state.phase='report';render()}:nextQuestion;
+      }
+    }else{
+      document.getElementById('revealBtn').onclick=revealHost;
+    }document.getElementById('hintBtn').onclick=()=>showHint(q,1);updateTimerOnly();initBeeArena(q);
   }
   function leaderboardHtml(){const rows=Object.values(state.scores).sort((a,b)=>b.score-a.score);if(!rows.length)return '<div class="empty">等待學生作答後顯示排行榜。</div>';return rows.map((r,i)=>'<div class="rank-row"><span class="rank-no">'+(i+1)+'</span><span class="rank-name">'+esc(r.name)+'</span><span class="rank-score">'+r.score+'</span></div>').join('')}
   function startQuiz(){state.phase='question';state.qIndex=0;state.hintStep=0;state.showAnswer=false;state.revealShotFired=false;state.answers={};state.scores={};state.attempts=[];if(!state.offline)api('/api/session/'+state.session.code+'/start',{method:'POST'}).catch(()=>{});render();startTimer()}
-  function revealHost(){if(state.showAnswer)return;clearInterval(state.timer);state.showAnswer=true;beep('correct');if(state.qIndex===QUESTIONS.length-1){setTimeout(()=>{state.phase='report';render()},1200)}else{render();setTimeout(()=>{const btn=document.getElementById('nextBtn');if(!btn){const row=document.querySelector('.question-stage > div:last-child');if(row){row.insertAdjacentHTML('beforeend','<button class="btn primary" id="nextBtn">下一題 →</button>');document.getElementById('nextBtn').onclick=nextQuestion}}},50)}}
+  function revealHost(){
+    if(state.showAnswer)return;
+    clearInterval(state.timer);
+    state.showAnswer=true;
+    beep('correct');
+    render();
+  }
   function nextQuestion(){state.qIndex++;state.hintStep=0;state.showAnswer=false;state.revealShotFired=false;state.phase='question';render();startTimer();if(!state.offline)api('/api/session/'+state.session.code+'/advance',{method:'POST',body:JSON.stringify({questionId:QUESTIONS[state.qIndex].id})}).catch(()=>{})}
   function renderStudent(){
     disposeBeeArena();
