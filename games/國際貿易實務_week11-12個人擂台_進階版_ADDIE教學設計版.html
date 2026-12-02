@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="國際貿易實務 Week 11–12 教師主持搶答擂台，支援 QR Code 加入、個人作答與排行榜。" />
+  <title>國際貿易航線擂台｜Week 11–12 玩中學進階版｜ADDIE教學設計版</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" onerror="window.__THREE_LOAD_FAILED=true"></script>
+  <style>
+    :root{--bg:#08111f;--panel:rgba(16,31,54,.78);--line:rgba(148,163,184,.22);--ink:#ecf5ff;--muted:#9fb2ca;--cyan:#46d9ff;--violet:#a78bfa;--gold:#ffd166;--green:#4ade80;--red:#fb7185;}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 20% 0%,#173356 0,#08111f 44%,#050b14 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Microsoft JhengHei",sans-serif;min-height:100vh}
+    button,input{font:inherit} button{cursor:pointer}.hidden{display:none!important}.app{min-height:100vh;padding:22px}.shell{max-width:1320px;margin:auto}.glass{background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 70px rgba(0,0,0,.25);backdrop-filter:blur(18px);border-radius:24px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#07101e;font-weight:900;font-size:22px;box-shadow:0 0 28px rgba(70,217,255,.28)}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.title{font-size:clamp(20px,3vw,31px);font-weight:900;line-height:1.1}.subtitle{color:var(--muted);font-size:13px;margin-top:3px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);padding:10px 14px;border-radius:13px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.13)}.btn.primary{background:linear-gradient(135deg,#20c9f3,#8177ed);color:#06101d;border:0}.btn.gold{background:linear-gradient(135deg,#ffd166,#f59e0b);color:#261600;border:0}.btn.ghost{background:transparent}.btn.danger{border-color:rgba(251,113,133,.4);color:#fecdd3}.screen{padding:clamp(18px,3vw,34px)}.grid{display:grid;gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.label{display:block;color:var(--muted);font-weight:800;font-size:12px;margin:0 0 7px}.field{width:100%;background:rgba(3,10,22,.58);border:1px solid var(--line);color:var(--ink);border-radius:13px;padding:12px 13px;outline:none}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(70,217,255,.12)}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}.hero-copy{padding:clamp(24px,4vw,56px)}.hero-copy h1{font-size:clamp(35px,6vw,70px);line-height:.98;margin:10px 0 20px;letter-spacing:-.055em}.hero-copy p{color:#bfd0e4;max-width:640px;line-height:1.8}.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:25px}.feature{border:1px solid var(--line);border-radius:16px;padding:13px;background:rgba(255,255,255,.045);color:#c8d8ea;font-size:13px}.feature b{display:block;color:var(--ink);margin-bottom:4px}.setup-card{padding:22px;display:flex;flex-direction:column;justify-content:space-between}.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.mode-tab{padding:12px;border:1px solid var(--line);border-radius:12px;text-align:center;color:var(--muted);font-weight:900;background:rgba(255,255,255,.035)}.mode-tab.active{color:var(--ink);border-color:var(--cyan);background:rgba(70,217,255,.13)}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:rgba(255,209,102,.08);color:#fcecc1;font-size:12px;line-height:1.55;border-radius:8px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{min-width:130px;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.045)}.stat .value{font-size:24px;font-weight:900}.stat .caption{font-size:11px;color:var(--muted);margin-top:2px}.host-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.question-stage{min-height:560px;display:flex;flex-direction:column}.stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(70,217,255,.12);border:1px solid rgba(70,217,255,.28);color:#a9edff;font-size:12px;font-weight:900}.pill.gold{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.32);color:#ffe8a3}.question-card{margin-top:20px;border:1px solid var(--line);border-radius:21px;padding:clamp(20px,3vw,36px);background:linear-gradient(145deg,rgba(40,75,121,.34),rgba(10,19,36,.35));flex:1;display:flex;flex-direction:column;justify-content:space-between}.scene{height:150px;border-radius:17px;overflow:hidden;border:1px solid var(--line);margin-bottom:20px;background:#0b1830}.scene img{width:100%;height:100%;object-fit:cover}.q-text{font-size:clamp(22px,3vw,38px);line-height:1.25;font-weight:900;margin:0}.q-en{font-size:clamp(14px,1.7vw,20px);line-height:1.4;color:#b4c6db;margin:12px 0 0}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}.answer{min-height:76px;border:1px solid var(--line);border-radius:16px;text-align:left;padding:13px 15px;display:flex;gap:12px;align-items:center;color:var(--ink);background:rgba(255,255,255,.055);transition:.18s}.answer:hover{transform:translateY(-2px);border-color:var(--cyan);background:rgba(70,217,255,.1)}.answer .letter{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:1000;background:rgba(255,255,255,.12);flex:none}.answer.correct{border-color:var(--green);background:rgba(74,222,128,.16)}.answer.wrong{border-color:var(--red);background:rgba(251,113,133,.14)}.answer.dim{opacity:.42}.answer-text{font-weight:800;font-size:15px;line-height:1.35}.side-stack{display:flex;flex-direction:column;gap:16px}.side-card{padding:20px}.timer{font-size:56px;font-weight:1000;letter-spacing:-.07em;color:var(--gold);line-height:1}.timer.danger{color:var(--red);animation:pulse .8s infinite alternate}@keyframes pulse{to{transform:scale(1.07)}}.progress{height:8px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;transition:.3s}.bar-row{display:grid;grid-template-columns:34px 1fr 50px;align-items:center;gap:9px;margin:10px 0;font-size:12px;font-weight:900}.bar{height:13px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#35d0fa,#8b7cf6);width:0;transition:.4s}.rank-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}.rank-row:last-child{border-bottom:0}.rank-no{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.08);font-weight:900}.rank-name{flex:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-score{font-weight:1000;color:var(--gold)}.empty{color:var(--muted);font-size:13px;padding:12px 0;line-height:1.6}.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px;z-index:20}.modal{max-width:600px;width:100%;padding:25px}.modal h3{margin:0 0 10px;font-size:25px}.modal p{color:#c0d2e5;line-height:1.7}.toast{position:fixed;right:20px;bottom:20px;z-index:30;background:#10223b;border:1px solid var(--line);box-shadow:0 12px 35px rgba(0,0,0,.35);padding:14px 17px;border-radius:13px;max-width:360px}.report{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mastery-item{padding:15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}.mastery-line{display:flex;justify-content:space-between;gap:12px;font-weight:900}.small{font-size:12px;color:var(--muted);line-height:1.6}.footer-note{text-align:center;color:#7890ad;font-size:12px;margin-top:18px}.student-shell{max-width:700px;margin:auto}.student-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.student-answer{min-height:82px}.student-answer.selected{border-color:var(--cyan);background:rgba(70,217,255,.18);box-shadow:0 0 0 3px rgba(70,217,255,.12)}.join-code{font-size:42px;letter-spacing:.18em;text-align:center;font-weight:1000;color:var(--gold);padding:10px}.qr-note{text-align:center;color:var(--muted);font-size:13px}.switch{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-weight:800}.switch input{accent-color:var(--cyan)}
+    .feature.interactive{width:100%;font:inherit;text-align:left;color:inherit;cursor:pointer}.feature.interactive:hover,.feature.interactive:focus-visible{border-color:var(--cyan);background:rgba(70,217,255,.11);transform:translateY(-2px);outline:none}.feature.interactive:focus-visible{box-shadow:0 0 0 3px rgba(70,217,255,.18)}
+    .qr-box{margin-top:18px;padding:16px;text-align:center;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04)}.qr-box img{width:180px;height:180px;display:block;margin:10px auto;border-radius:10px;background:#fff;padding:8px}.qr-box .eyebrow{margin-bottom:4px}
+    @media(max-width:560px){.hero,.host-layout{grid-template-columns:1fr}.question-stage{min-height:auto}.side-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.report{grid-template-columns:1fr}}
+    @media(max-width:620px){.app{padding:12px}.topbar{align-items:flex-start}.toolbar{justify-content:flex-start}.answers{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr}.side-stack{display:flex}.grid.two,.grid.three{grid-template-columns:1fr}.q-text{font-size:25px}.hero-copy h1{font-size:42px}.question-card{padding:18px}.scene{height:120px}}
+    @media (min-width:700px) and (max-height:760px){body{overflow:auto}.app{padding:10px}.topbar{margin-bottom:8px}.logo{width:38px;height:38px;border-radius:12px;font-size:18px}.title{font-size:22px}.subtitle{font-size:11px}.hero{gap:10px}.hero-copy{padding:22px}.hero-copy h1{font-size:44px;margin:6px 0 12px}.hero-copy p{font-size:12px;line-height:1.35}.feature-list{gap:6px;margin-top:12px}.feature{padding:8px;font-size:11px}.setup-card{padding:14px}.setup-card h2{font-size:20px!important;margin:4px 0 10px!important}.mode-tabs{margin-bottom:10px}.field{padding:8px}.btn{padding:8px 10px}.notice{padding:7px 9px;font-size:11px}.footer-note{margin-top:6px;font-size:10px}}
+  
+    .home-bee-scene{height:clamp(220px,28vw,270px);margin:18px 0 10px}
+    .scene3d{height:clamp(245px,35vw,360px);position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(70,217,255,.28);margin:18px 0;background:radial-gradient(ellipse at 50% 10%,#183b63 0,#07111f 75%);box-shadow:inset 0 0 35px rgba(70,217,255,.08)}
+    .scene3d canvas{display:block;width:100%;height:100%;outline:none}
+    .scene3d::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 66%,rgba(255,226,106,.88),rgba(255,112,24,.34) 24%,transparent 63%)}
+    .scene3d.firing{animation:tradeBeeKick .98s ease-out;border-color:rgba(255,218,92,1);box-shadow:0 0 54px rgba(255,161,31,.52),inset 0 0 60px rgba(70,217,255,.2)}
+    .scene3d.firing::after{animation:tradeBeeFlash .98s ease-out}
+    @keyframes tradeBeeKick{0%{transform:translateX(0) scale(1)}16%{transform:translateX(-4px) scale(1.018)}34%{transform:translateX(4px) scale(1.012)}58%{transform:translateX(-3px) scale(1.008)}100%{transform:translateX(0) scale(1)}}
+    @keyframes tradeBeeFlash{0%{opacity:.88}100%{opacity:0}}
+    @media(prefers-reduced-motion:reduce){.scene3d.firing,.scene3d.firing::after,.float-choice.option-enter{animation:none;opacity:1;filter:none;transform:none}}
+    .scene3d-badge,.scene3d-help{position:absolute;z-index:2;padding:7px 10px;border-radius:999px;background:rgba(4,12,24,.72);border:1px solid rgba(148,163,184,.24);color:#ddf8ff;font-size:11px;font-weight:900;letter-spacing:.05em;pointer-events:none;backdrop-filter:blur(8px)}
+    .scene3d-badge{left:12px;top:12px}.scene3d-help{right:12px;bottom:12px;color:#c5d7ed;font-weight:700;letter-spacing:0}
+    .scene3d-fallback{height:100%;display:grid;place-items:center;padding:22px;text-align:center;color:#c5d7ed;font-weight:700;line-height:1.6;background:radial-gradient(circle at 50% 20%,rgba(70,217,255,.16),transparent 50%)}
+    .mission-board{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.75fr);gap:14px;margin:18px 0;padding:16px;border:1px solid rgba(70,217,255,.24);border-radius:18px;background:linear-gradient(130deg,rgba(24,54,89,.72),rgba(11,22,40,.86));box-shadow:inset 0 0 28px rgba(70,217,255,.05)}
+    .mission-kicker{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.16em}.mission-title{font-size:18px;font-weight:1000;margin:5px 0}.mission-story{color:#d9e9f8;font-size:13px;line-height:1.55}.mission-action{color:#9fb2ca;font-size:12px;line-height:1.55;margin-top:8px}
+    .mission-side{display:flex;flex-direction:column;justify-content:center;gap:9px}.mission-progress-line,.mission-metrics{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:900;color:#c5d7ed}.mission-progress{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.mission-progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#46d9ff,#8d7cff);transition:width .35s}.mission-metrics span:last-child{color:var(--gold)}
+    .mission-event{border-left:3px solid var(--gold);padding:11px 13px;margin-top:14px;background:rgba(255,209,102,.08);border-radius:8px;color:#fcecc1;font-size:13px;line-height:1.6}
+    .scene3d.game-select-scene{height:clamp(520px,70vw,620px)}
+    .float-choices{position:absolute;top:46px;left:12px;right:12px;height:148px;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;pointer-events:none;perspective:900px}
+    .float-choice{pointer-events:auto;width:100%;min-height:116px;max-height:142px;align-self:start;display:flex;align-items:flex-start;gap:9px;text-align:left;padding:11px;border:1px solid rgba(148,226,255,.48);border-radius:16px;background:linear-gradient(145deg,rgba(9,27,48,.92),rgba(17,42,70,.82));color:var(--ink);box-shadow:0 16px 28px rgba(0,0,0,.32),inset 0 0 20px rgba(70,217,255,.08);backdrop-filter:blur(9px);animation:floatChoice 3.4s ease-in-out infinite;transition:transform .18s,border-color .18s,box-shadow .18s}
+    .float-choice:nth-child(2){animation-delay:-.8s}.float-choice:nth-child(3){align-self:start;animation-delay:-1.6s}.float-choice:nth-child(4){align-self:start;animation-delay:-2.4s}.float-choice:hover{transform:translateY(-5px) scale(1.015);border-color:var(--cyan)}.float-choice.selected{border-color:var(--gold);box-shadow:0 0 26px rgba(255,209,102,.5),inset 0 0 26px rgba(255,209,102,.16);transform:translateY(-5px) scale(1.025)}
+    .float-choice.is-correct{background:linear-gradient(145deg,#f0fff4,#86efac);color:#062b17;border-color:#f0fff4;box-shadow:0 0 34px rgba(74,222,128,.9),inset 0 0 26px rgba(9,80,36,.14);transform:translateY(-7px) scale(1.04);animation:none}.float-choice.is-correct .float-choice-tag{color:#08713b}
+    .float-choice.option-enter{animation:optionArrival .9s cubic-bezier(.16,1,.3,1) backwards,floatChoice 3.4s ease-in-out infinite;animation-delay:var(--arrival-delay),var(--float-delay)}
+    .host-float-choices .float-choice-text{font-size:15px}.host-float-choices .float-choice-tag{font-size:11px}
+    .float-choice-tag{display:block;color:var(--gold);font-size:10px;font-weight:1000;letter-spacing:.08em;margin-bottom:5px}.float-choice-text{font-size:14px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+    .fire-instruction{position:absolute;z-index:4;left:50%;bottom:8px;transform:translateX(-50%);max-width:88%;padding:6px 10px;border-radius:999px;background:rgba(3,10,20,.82);border:1px solid rgba(148,163,184,.24);color:#d9ebf7;font-size:10px;font-weight:800;text-align:center;white-space:nowrap}
+    @keyframes optionArrival{0%{opacity:0;transform:translate3d(0,190px,0) scale(.58) rotateX(18deg);filter:blur(12px);box-shadow:0 0 0 rgba(70,217,255,0)}68%{opacity:1;transform:translate3d(0,-16px,0) scale(1.08) rotateX(0);filter:blur(0);box-shadow:0 0 34px rgba(70,217,255,.48)}100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotateX(0);filter:blur(0)}}
+    @keyframes floatChoice{0%,100%{translate:0 0;rotate:-.4deg}50%{translate:0 -7px;rotate:.4deg}}
+    @media(max-width:620px){.scene3d.game-select-scene{height:520px}.float-choices{top:48px;left:9px;right:9px;height:220px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:9px}.float-choice{min-height:100px;max-height:108px;padding:9px;gap:7px}.float-choice-text{font-size:12px;-webkit-line-clamp:4}.fire-instruction{font-size:9px;max-width:88%}}
+    @media(max-width:620px){.mission-board{grid-template-columns:1fr;padding:13px}.mission-title{font-size:16px}.mission-side{gap:7px}}
+
+  
+.addie-design-brief{margin:18px 0;padding:16px 18px;border:1px solid rgba(103,232,249,.28);background:linear-gradient(135deg,rgba(8,145,178,.12),rgba(15,23,42,.74));border-radius:18px;color:var(--text,#e5eefb)}
+.addie-design-brief summary{cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:800;list-style:none}
+.addie-design-brief summary::-webkit-details-marker{display:none}
+.addie-design-brief summary:before{content:"ADDIE";font:700 10px/1.2 sans-serif;letter-spacing:.12em;color:#67e8f9;border:1px solid rgba(103,232,249,.4);border-radius:999px;padding:5px 7px}
+.addie-design-brief .addie-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.addie-design-brief .addie-step,.addie-evaluation{padding:12px 14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:12px;line-height:1.55}
+.addie-design-brief .addie-step b,.addie-evaluation b{display:block;margin-bottom:5px;color:#a5f3fc}
+.addie-node-list{margin:5px 0 0;padding-left:20px;color:#cbd5e1}
+.addie-objective-list li{margin:7px 0}
+.addie-evaluation{margin-top:16px}
+.addie-evaluation .addie-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.addie-evaluation .addie-row:last-child{border-bottom:0}
+.addie-evaluation .addie-status{font-weight:750;color:#fbbf24;text-align:right}
+.addie-evaluation .addie-status.met{color:#6ee7b7}
+@media(max-width:640px){.addie-design-brief{padding:14px}.addie-evaluation .addie-row{align-items:flex-start;flex-direction:column;gap:3px}.addie-evaluation .addie-status{text-align:left}}
+.addie-objective-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.addie-objective-heading b{font-size:18px;color:#a5f3fc}
+.addie-objective-list{margin:8px 0 0}.addie-objective-list li{margin:7px 0;line-height:1.55}
+.addie-checkpoint{margin:10px 0 0}.addie-process{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}.addie-adjustment{margin:10px 0 0}
+</style>
+  <meta name="teaching-design-model" content="ADDIE-aligned teaching design edition. The original source file is preserved.">
+</head>
+<body>
+<div class="app"><div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="logo">🐝</div><div><div class="eyebrow">TRADE ROUTE ARENA · WEEK 11–12</div><div class="title">國際貿易實務搶答擂台</div><div class="subtitle">教師主持・QR Code 加入・每位同學個別計分</div></div></div>
+    <div class="toolbar"><button class="btn" id="languageBtn" onclick="window.toggleLanguage()">中文／English</button><button class="btn" id="muteBtn" onclick="window.toggleMute()">🔊 音效開</button></div>
+  </header>
+
+  <main id="appRoot"></main>
+  <div class="footer-note">每位學生使用自己的裝置個別搶答與計分，不分隊。正式課堂需以 HTTPS 網址開啟並連線至課堂服務。</div>
+</div></div>
+
+<div id="modalRoot"></div><div id="toastRoot"></div>
+
+<script>
+(() => {
+  'use strict';
+  const LETTERS = ['A','B','C','D'];
+  const MISSION_STAGES = [
+    {title:'第一航段｜成本港',en:'LEG 1 · COST PORT',story:'你接下一筆跨境訂單，先把成本算清楚，才能做出有利潤的報價。'},
+    {title:'第二航段｜合約航道',en:'LEG 2 · CONTRACT ROUTE',story:'交貨條件和運費安排正在談判，你的選擇會改變責任與付款風險。'},
+    {title:'第三航段｜裝船港',en:'LEG 3 · LOADING PORT',story:'貨物抵達裝運港，現在要確認裝船安排和風險移轉時點。'}
+  ];
+  const MISSION_SCENARIOS = {
+    'w11-cost-01':'買方要一份進口後的完整成本估算，先挑出必須納入的費用。',
+    'w11-cost-02':'目的地海關準備核定稅率，確認申報前要核對的商品資料。',
+    'w11-cost-03':'匯率變動和信用狀融資同時推高支出，分清兩種成本來源。',
+    'w11-cost-04':'工廠主管要估算出廠成本，請把生產投入整理完整。',
+    'w11-cost-05':'出口報價即將送出，檢查從工廠到出口港的成本清單。',
+    'w11-exw-06':'買方安排到工廠提貨，確認貨物交付點與風險起點。',
+    'w11-ddp-07':'客戶要求送貨到指定地點，核對賣方承諾的責任範圍。',
+    'w11-compare-08':'雙方正在比較 EXW 與 DDP，選出責任分配差異。',
+    'w11-freight-09':'承運單據出現 collect 或 prepaid，確認運費由哪一方付款。',
+    'w11-freight-10':'報價註明運費預付，買方詢問這是否也代表風險由賣方承擔。',
+    'w12-fob-11':'貨物準備吊上船，確認 FOB 風險移轉的關鍵時點。',
+    'w12-fas-12':'貨物已送到船邊，判斷 FAS 的交付條件是否已完成。',
+    'w12-compare-13':'船期與裝船位置已確認，判斷 FOB 和 FAS 的核心差別。',
+    'w12-fas-14':'買方要求 FAS 條件下安排裝船，釐清雙方的後續責任。',
+    'w12-fob-15':'出口商準備 FOB 貨物，安排裝船前的主要作業。'
+  };
+  const NODE_NAMES = { n1:['Week 11 成本港','Week 11 Cost Port'], n2:['Week 11 作業航道','Week 11 Assignment Route'], n3:['Week 12 裝船港','Week 12 Loading Port'] };
+  const QUESTIONS = [
+    {id:'w11-cost-01',nodeId:'n1',level:'進口成本 / Import Costs',cn:'哪一組都屬於簡報列出的進口成本項目？',en:'Which group contains only import-cost items listed in the lesson?',options:[['製造成本、包裝費、銷售佣金、出口退稅','Manufacturing, packing, sales commission, export rebate'],['海運費、保險費、進口關稅、港口碼頭費','Ocean freight, insurance, import duty, port charges'],['出口報關、外銷佣金、出口稅、銀行費','Export clearance, sales commission, export tax, bank fees'],['買方裝船、出口清關、目的港卸貨、進口倉租','Buyer loading, export clearance, destination unloading, import storage']],correct:1,hints:['先聚焦貨物進口時會發生的運輸、稅費與港口支出。 / Focus on transport, taxes, and port costs incurred on import.','海運與保險，加上進口稅費和港口處理，都可能列入進口成本。 / Freight, insurance, import taxes, and port handling can be import costs.'],explain:'簡報列出海空運費、保險、進口關稅、港口碼頭費等進口成本。教材以約 0.3%～1% 說明保險費估算，實際費率依貨物與承保條件變動。 / The slides list freight, insurance, import duty, and port charges. The stated insurance range is illustrative and varies with cargo and coverage.',art:'import freight insurance customs port charges'},
+    {id:'w11-cost-02',nodeId:'n1',level:'關稅判讀 / Import Duty',cn:'進口關稅主要依哪些條件決定適用稅率？',en:'Which factors primarily determine the applicable import-duty rate?',options:[['付款銀行與融資天數','Payment bank and financing period'],['船舶名稱與貨櫃尺寸','Vessel name and container size'],['買方倉庫與保險公司','Buyer warehouse and insurer'],['商品分類與原產地','Product classification and country of origin']],correct:3,hints:['想起簡報在「進口關稅」旁的備註。 / Recall the note beside “Import Duty” in the slides.','稅則會看商品如何歸類，也會看貨物來自哪裡。 / Tariff treatment depends on classification and origin.'],explain:'簡報指出進口關稅依商品分類與原產地稅率課徵。實際交易仍須查核進口國正式稅則。 / The lesson links duty rates to product classification and origin. Importers should verify the destination country’s official tariff schedule.',art:'customs tariff product classification origin'},
+    {id:'w11-cost-03',nodeId:'n1',level:'匯率與財務 / FX and Finance',cn:'外幣付款因匯率波動增加本幣成本，L/C 融資另有利息，兩者應分別列為什麼？',en:'FX changes raise the local-currency cost of a payment, and L/C financing adds interest. Which cost categories apply?',options:[['匯率損益與財務成本','Exchange-rate difference and financial cost'],['港口費與檢驗費','Port charges and inspection fees'],['包裝費與內陸運費','Packing and inland freight'],['關稅與銷售佣金','Import duty and sales commission']],correct:0,hints:['一項來自換算匯率，另一項來自資金使用。 / One comes from currency conversion, the other from financing.','簡報把匯率波動和貿易融資利息列在不同成本項目。 / The slides list FX movements and financing interest separately.'],explain:'匯率波動列為匯率損益，L/C 或 O/A 融資利息列為財務成本。 / FX movements are exchange-rate differences. L/C or O/A interest is a financial cost.',art:'exchange rate financing interest trade'},
+    {id:'w11-cost-04',nodeId:'n1',level:'出口成本 / Export Costs',cn:'簡報中的製造成本由哪些項目構成？',en:'Which items make up manufacturing cost in the lesson?',options:[['海運費、保險費、進口稅','Freight, insurance, and import duty'],['原料、人工與間接費用','Raw materials, labor, and overhead'],['港口費、檢疫費與匯差','Port charges, quarantine, and FX differences'],['信用狀費、佣金與出口稅','Letter-of-credit fees, commission, and export tax']],correct:1,hints:['製造成本發生在貨物送往港口之前。 / Manufacturing cost occurs before goods travel to port.','簡報用三個生產投入項目相加說明製造成本。 / The slides describe manufacturing cost as three production inputs.'],explain:'簡報將製造成本列為原料、人工與間接費用。 / The lesson defines manufacturing cost as raw materials, labor, and overhead.',art:'manufacturing cost raw materials labor overhead'},
+    {id:'w11-cost-05',nodeId:'n1',level:'出口成本 / Export Costs',cn:'哪一組最符合簡報列出的出口成本？',en:'Which group best matches the export costs listed in the lesson?',options:[['進口關稅、目的港檢疫、進口營業稅、買方倉租','Import duty, destination quarantine, VAT, buyer storage'],['製造、外銷包裝、工廠至港口內陸運輸、出口報關','Manufacturing, export packing, inland freight to port, export clearance'],['買方進口清關、目的地卸貨、進口國內陸運費','Buyer import clearance, destination unloading, inland freight abroad'],['只計原料，不計人工與間接費用','Raw materials only, excluding labor and overhead']],correct:1,hints:['從工廠出貨一路想到出口港口與出口文件。 / Trace the shipment from factory to port and export documents.','出口成本包含生產與包裝，也包含送港和出口報關。 / Export costs cover production, packing, delivery to port, and export clearance.'],explain:'簡報另列保險、運費、銀行費用、銷售佣金、出口稅／退稅與匯率損益等出口成本。 / The lesson also lists insurance, freight, bank charges, sales commission, export tax or rebate, and FX differences.',art:'export packing inland freight customs documentation'},
+    {id:'w11-exw-06',nodeId:'n2',level:'EXW 交貨點 / EXW Delivery Point',cn:'EXW 下貨物何時交付，風險何時移轉給買方？',en:'Under EXW, when are the goods delivered and risk transferred to the buyer?',options:[['裝船港貨物裝上船時','When goods are loaded aboard at the port of shipment'],['貨物抵達買方指定目的地時','When goods arrive at the buyer’s named destination'],['在約定地點置於買方處分，且尚未裝上提貨車輛時','When placed at the buyer’s disposal at the named place, not loaded'],['貨物放在買方指定船舶旁時','When goods are placed alongside the buyer’s vessel']],correct:2,hints:['EXW 的交貨點靠近賣方端。 / EXW places delivery near the seller.','貨物置於買方處分時交付，賣方通常不負責裝車。 / Delivery occurs at the buyer’s disposal, usually before loading.'],explain:'EXW 下賣方在約定地點提供貨物，風險於貨物置於買方處分時移轉。買方通常安排裝貨、運輸與出口清關。 / Under EXW, risk transfers when goods are placed at the buyer’s disposal at the named place. The buyer usually arranges loading, carriage, and export clearance.',art:'ex works seller premises buyer pickup'},
+    {id:'w11-ddp-07',nodeId:'n2',level:'DDP 責任 / DDP Responsibilities',cn:'DDP 下，哪一項正確描述賣方的責任與風險？',en:'Which statement correctly describes the seller’s responsibilities and risk under DDP?',options:[['賣方負責運送至約定目的地、進口清關與進口稅費，並承擔到目的地交貨前的風險','Seller arranges delivery to the named destination, import clearance, and import duties, bearing risk until delivery'],['買方負責出口與進口清關，賣方只在工廠交貨','Buyer handles export and import clearance; seller delivers only at the factory'],['賣方只支付出口報關費，買方承擔全部運費','Seller pays only export clearance; buyer bears all freight'],['承運人負責進口稅費與貨物風險','Carrier bears import duties and cargo risk']],correct:0,hints:['DDP 將賣方的交付義務延伸到買方所在的目的地。 / DDP extends the seller’s delivery duties to the buyer’s destination.','Duty Paid 表示賣方也處理進口清關與相關稅費。 / Duty Paid signals seller responsibility for import clearance and duties.'],explain:'DDP 下賣方負責到約定目的地的運送、進口清關及進口稅費。風險於目的地交付時移轉，貨物準備卸貨後由買方卸貨。 / Under DDP, the seller handles carriage to the named destination, import clearance, and duties. Risk transfers at delivery there, with unloading by the buyer.',art:'delivered duty paid import customs buyer destination'},
+    {id:'w11-compare-08',nodeId:'n2',level:'EXW vs DDP / EXW vs DDP',cn:'哪一項正確比較 EXW 與 DDP 的賣方責任範圍？',en:'Which comparison of the seller’s responsibility under EXW and DDP is correct?',options:[['兩者都要求賣方支付進口關稅','Both require the seller to pay import duties'],['EXW 由賣方送到目的地，DDP 在賣方廠房交貨','EXW delivers to destination; DDP delivers at seller’s premises'],['兩者的風險都在裝船時移轉','Risk transfers at loading under both terms'],['EXW 賣方責任較少，DDP 賣方責任較多','EXW places fewer duties on the seller; DDP places more']],correct:3,hints:['比較兩者交貨地點與進口清關責任。 / Compare delivery locations and import-clearance duties.','EXW 靠近賣方端，DDP 延伸到買方目的地並含進口責任。 / EXW is near the seller; DDP reaches the buyer’s destination and includes import duties.'],explain:'EXW 是賣方義務較少的條件，DDP 是賣方義務較多的條件。雙方仍應在契約寫明具體交貨地點。 / EXW has fewer seller obligations, while DDP has more. The contract should name the precise delivery place.',art:'compare ex works delivered duty paid'},
+    {id:'w11-freight-09',nodeId:'n2',level:'Freight Collect／Prepaid / Freight Collect／Prepaid',cn:'Freight collect 與 freight prepaid 主要區分什麼？',en:'What do freight collect and freight prepaid primarily distinguish?',options:[['貨物所有權何時移轉','When ownership transfers'],['向收貨方收取運費，或由託運方預付運費','Freight billed to the consignee or prepaid by the shipper'],['貨物毀損風險何時移轉','When cargo risk transfers'],['進口稅一律由哪一方負擔','Which party always pays import duty']],correct:1,hints:['Collect 與 prepaid 描述付款或收費方式。 / Collect and prepaid describe how freight is billed or paid.','先辨認承運人向誰收取運費。 / Identify which party pays the carrier.'],explain:'Freight collect 通常表示運費向收貨方收取，freight prepaid 表示託運方預付。具體帳務仍以提單與運送契約為準。 / Collect typically bills freight to the consignee. Prepaid means the shipper pays it in advance. Confirm the bill of lading and carriage contract.',art:'freight collect prepaid bill of lading'},
+    {id:'w11-freight-10',nodeId:'n2',level:'運費與風險 / Freight and Risk',cn:'提單記載 freight prepaid，可以單靠這項資訊判斷貨物風險移轉點嗎？',en:'Can freight prepaid alone establish the point where cargo risk transfers?',options:[['可以，風險一定在出貨前移轉','Yes, risk always transfers before shipment'],['可以，風險一定到目的地才移轉','Yes, risk always transfers at destination'],['不可以，風險點仍須依買賣契約採用的 Incoterms® 條件判斷','No, determine the risk point from the Incoterms® rule in the sales contract'],['可以，預付運費等於貨物所有權移轉','Yes, prepaid freight transfers ownership']],correct:2,hints:['運費誰先付，和途中貨物受損由誰承擔是不同問題。 / Who pays freight and who bears cargo risk are separate questions.','付款方式不能取代買賣契約的交貨條件。 / A payment term does not replace the agreed delivery term.'],explain:'Freight prepaid 描述承運人運費已預付。風險移轉點須依約定的 Incoterms® 規則判斷。 / Freight prepaid describes a freight-payment arrangement. Determine risk transfer from the agreed Incoterms® rule.',art:'freight payment risk transfer trade terms'},
+    {id:'w12-fob-11',nodeId:'n3',level:'FOB 風險點 / FOB Risk Point',cn:'FOB 下，貨物風險通常在何時由賣方移轉至買方？',en:'Under FOB, when does cargo risk normally pass from seller to buyer?',options:[['貨物放在船邊時','When goods are placed alongside the vessel'],['貨物在約定裝運港裝上買方指定船舶時','When goods are loaded aboard the buyer-nominated vessel at the named port'],['貨物抵達目的港時','When goods arrive at the destination port'],['貨物完成進口清關時','When import customs clearance is completed']],correct:1,hints:['FOB 是船上交貨，注意 On Board 的位置。 / FOB is Free On Board. Focus on the on-board point.','賣方完成裝船後，風險移轉給買方。 / Risk transfers after the seller completes loading aboard.'],explain:'FOB 下賣方在約定裝運港將貨物裝上買方指定船舶，風險於貨物在船上時移轉。 / Under FOB, the seller loads the goods aboard the buyer-nominated vessel at the named port. Risk transfers once the goods are on board.',art:'FOB vessel loading port risk transfer'},
+    {id:'w12-fas-12',nodeId:'n3',level:'FAS 風險點 / FAS Risk Point',cn:'FAS 下，貨物何時完成交貨並移轉風險？',en:'Under FAS, when are the goods delivered and risk transferred?',options:[['貨物裝上買方指定船舶時','When goods are loaded aboard the buyer-nominated vessel'],['貨物抵達目的港時','When goods arrive at the destination port'],['貨物交給航空公司時','When goods are handed to an airline'],['貨物放在買方指定船舶旁的碼頭或駁船上時','When goods are placed alongside the nominated vessel on a quay or barge']],correct:3,hints:['FAS 的 Alongside 指船舶旁。 / Alongside means next to the vessel.','貨物尚未裝船，交貨位置在指定裝運港的船邊。 / Delivery is beside the vessel at the named port, before loading.'],explain:'FAS 下賣方在約定裝運港將貨物放在買方指定船舶旁，例如碼頭或駁船上，風險在船邊交貨時移轉。 / Under FAS, the seller places goods alongside the buyer-nominated vessel at the named port, such as on a quay or barge. Risk transfers there.',art:'FAS alongside vessel quay barge'},
+    {id:'w12-compare-13',nodeId:'n3',level:'FOB vs FAS / FOB vs FAS',cn:'FOB 與 FAS 最主要的交貨位置差異為何？',en:'What is the main difference in delivery location between FOB and FAS?',options:[['FAS 在船邊交貨，FOB 在船上交貨','FAS delivers alongside the vessel; FOB delivers on board'],['FAS 在目的地交貨，FOB 在賣方廠房交貨','FAS delivers at destination; FOB at seller’s factory'],['兩者都在目的地卸貨後交貨','Both deliver after unloading at destination'],['兩者都在裝運港船邊交貨','Both deliver alongside at the port of shipment']],correct:0,hints:['比較 FAS 的 Alongside 和 FOB 的 On Board。 / Compare FAS Alongside with FOB On Board.','FAS 尚未裝船，FOB 已完成裝船。 / FAS is before loading; FOB is after loading aboard.'],explain:'FAS 的交貨點在船邊，FOB 的交貨點在船上。兩者都是海運或內陸水運條件。 / FAS delivery is alongside the vessel. FOB delivery is on board. Both terms are for sea and inland waterway transport.',art:'compare FOB FAS alongside on board'},
+    {id:'w12-fas-14',nodeId:'n3',level:'FAS 責任 / FAS Responsibilities',cn:'FAS 下，賣方已將貨物交到船邊後，誰安排後續裝船？',en:'Under FAS, after the seller delivers goods alongside the vessel, who arranges loading aboard?',options:[['買方安排後續裝船並承擔交貨後的風險與費用','Buyer arranges loading and bears risk and costs after delivery'],['賣方仍須裝船並承擔到目的港的風險','Seller must still load aboard and bear risk to destination'],['出口海關安排裝船並支付運費','Export customs arranges loading and pays freight'],['承運人承擔買賣雙方全部責任','Carrier takes all seller and buyer responsibilities']],correct:0,hints:['賣方在船邊完成 FAS 交貨。 / The seller completes FAS delivery alongside the vessel.','交貨點之後，買方接手裝船及後續運送安排。 / After delivery, the buyer takes over loading and onward carriage.'],explain:'FAS 下賣方將貨物送到船邊並辦理出口清關。買方安排裝船、主運輸，並承擔船邊交貨後的風險與費用。 / Under FAS, the seller delivers alongside and clears the goods for export. The buyer arranges loading and main carriage and bears risk and costs after delivery.',art:'FAS loading responsibilities buyer seller'},
+    {id:'w12-fob-15',nodeId:'n3',level:'FOB 責任 / FOB Responsibilities',cn:'依 FOB，通常由哪一方指定船舶並安排裝船後的主海運？',en:'Under FOB, which party normally nominates the vessel and arranges main carriage after loading?',options:[['賣方指定船舶並支付到目的地的主海運','Seller nominates the vessel and pays main carriage to destination'],['買方指定船舶並安排裝船後的主海運','Buyer nominates the vessel and arranges main carriage after loading'],['出口海關指定船舶','Export customs nominates the vessel'],['保險公司指定船舶與運費付款人','Insurer nominates the vessel and freight payer']],correct:1,hints:['Week 12 教材指出船舶由買方指定。 / The Week 12 lesson says the buyer nominates the vessel.','FOB 賣方負責完成裝船，買方安排裝船後的海運。 / The seller loads aboard; the buyer arranges the main sea carriage.'],explain:'FOB 下買方指定船舶並安排裝船後的主海運。賣方完成出口清關並把貨物裝上船，風險在船上交付時移轉。 / Under FOB, the buyer nominates the vessel and arranges main carriage. The seller clears for export and loads the goods aboard, transferring risk at that point.',art:'FOB buyer nominated vessel ocean freight'}
+  ];
+
+  const pageParams = new URLSearchParams(window.location.search);
+  const qrJoinCode = (pageParams.get('join') || '').replace(/\D/g,'').slice(0,6);
+  const qrJoinMode = pageParams.get('role') === 'student';
+  const defaultApiBase = 'https://trade-balance-live-api.familywu-dazhi.workers.dev';
+  const state = {lang:'zh',muted:false,screen:'home',role:(qrJoinCode||qrJoinMode)?'student':'host',apiBase:pageParams.get('api')||defaultApiBase,session:null,player:null,qIndex:0,answers:{},attempts:[],scores:{},streaks:{},timer:null,pollTimer:null,polling:false,hostPolling:false,responseCounts:[0,0,0,0],timeLeft:20,phase:'lobby',showAnswer:false,offline:true,hostStarted:false,hostDemo:false,audioContext:null,soundUnlocked:false,revealShotFired:false,campaign:null,questionErrors:0,optionEntryKey:null,optionEntryPending:false};
+  const root = document.getElementById('appRoot');
+  const modalRoot = document.getElementById('modalRoot');
+  const toastRoot = document.getElementById('toastRoot');
+
+  function esc(value){return String(value??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+  function t(cn,en){return state.lang==='zh'?cn:en;}
+  function levelText(level){const parts=String(level||'').split(' / ');return state.lang==='zh'?parts[0]:parts[parts.length-1];}
+  function nodeText(id){const parts=NODE_NAMES[id]||['',''];return state.lang==='zh'?parts[0]:parts[1];}
+  function toast(msg){toastRoot.innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(()=>toastRoot.innerHTML='',2600);}
+  async function unlockAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;if(!state.audioContext)state.audioContext=new C();if(state.audioContext.state==='suspended')await state.audioContext.resume();state.soundUnlocked=state.audioContext.state==='running';return state.soundUnlocked}catch(_){return false}}
+  function beep(kind='click'){
+    if(state.muted)return;
+    try{
+      const ctx=state.audioContext;
+      if(!ctx||ctx.state!=='running')return;
+      const now=ctx.currentTime;
+      if(kind==='entry'){
+        const offsets=[0,.42,.84,1.26];
+        const pitches=[523,659,784,988];
+        offsets.forEach((offset,index)=>{
+          const at=now+offset;
+          const swoosh=ctx.createOscillator();
+          const swooshGain=ctx.createGain();
+          swoosh.type='triangle';
+          swoosh.frequency.setValueAtTime(760-index*35,at);
+          swoosh.frequency.exponentialRampToValueAtTime(300,at+.24);
+          swooshGain.gain.setValueAtTime(.0001,at);
+          swooshGain.gain.exponentialRampToValueAtTime(.055,at+.025);
+          swooshGain.gain.exponentialRampToValueAtTime(.0001,at+.26);
+          swoosh.connect(swooshGain).connect(ctx.destination);
+          swoosh.start(at);
+          swoosh.stop(at+.27);
+
+          const chime=ctx.createOscillator();
+          const chimeGain=ctx.createGain();
+          chime.type='sine';
+          chime.frequency.setValueAtTime(pitches[index],at+.035);
+          chime.frequency.exponentialRampToValueAtTime(pitches[index]*.88,at+.2);
+          chimeGain.gain.setValueAtTime(.0001,at+.035);
+          chimeGain.gain.exponentialRampToValueAtTime(.05,at+.055);
+          chimeGain.gain.exponentialRampToValueAtTime(.0001,at+.22);
+          chime.connect(chimeGain).connect(ctx.destination);
+          chime.start(at+.035);
+          chime.stop(at+.23);
+        });
+        return;
+      }
+      if(kind==='shoot'){
+        [0,.038,.076,.114,.152,.19,.228,.266,.304,.342].forEach(offset=>{
+          const at=now+offset;
+          const body=ctx.createOscillator();
+          const bodyGain=ctx.createGain();
+          body.type='sawtooth';
+          body.frequency.setValueAtTime(230,at);
+          body.frequency.exponentialRampToValueAtTime(58,at+.22);
+          bodyGain.gain.setValueAtTime(.0001,at);
+          bodyGain.gain.exponentialRampToValueAtTime(.22,at+.015);
+          bodyGain.gain.exponentialRampToValueAtTime(.0001,at+.24);
+          body.connect(bodyGain).connect(ctx.destination);
+          body.start(at);
+          body.stop(at+.26);
+
+          const spark=ctx.createOscillator();
+          const sparkGain=ctx.createGain();
+          spark.type='square';
+          spark.frequency.setValueAtTime(1480,at);
+          spark.frequency.exponentialRampToValueAtTime(360,at+.095);
+          sparkGain.gain.setValueAtTime(.0001,at);
+          sparkGain.gain.exponentialRampToValueAtTime(.12,at+.008);
+          sparkGain.gain.exponentialRampToValueAtTime(.0001,at+.11);
+          spark.connect(sparkGain).connect(ctx.destination);
+          spark.start(at);
+          spark.stop(at+.13);
+        });
+        return;
+      }
+      const melody=[523,587,659,784,659,587,523,659,784,880,784,659,587,523,659];
+      const melodyIndex=Math.max(0,Math.min(melody.length-1,20-(Number(state.timeLeft)||20)));
+      const notes={click:[[440,.08,'sine']],correct:[[523,.1,'sine'],[659,.13,'sine']],wrong:[[170,.18,'sawtooth']],countdown:[[melody[melodyIndex],.18,'sine'],[melody[melodyIndex]*1.5,.1,'triangle']],tick:[[760,.05,'square']],win:[[523,.12,'sine'],[659,.12,'sine'],[784,.2,'sine']]}[kind]||[[440,.08,'sine']];
+      const volume=kind==='countdown'?.06:.08;
+      notes.forEach((note,index)=>{
+        const oscillator=ctx.createOscillator();
+        const gain=ctx.createGain();
+        const at=now+index*.1;
+        oscillator.type=note[2];
+        oscillator.frequency.value=note[0];
+        gain.gain.setValueAtTime(.0001,at);
+        gain.gain.exponentialRampToValueAtTime(volume,at+.01);
+        gain.gain.exponentialRampToValueAtTime(.0001,at+note[1]);
+        oscillator.connect(gain).connect(ctx.destination);
+        oscillator.start(at);
+        oscillator.stop(at+note[1]+.02);
+      });
+    }catch(_){}
+  }
+  async function testSound(){const ok=await unlockAudio();if(ok){beep('shoot');setTimeout(()=>beep('win'),560);toast(state.lang==='zh'?'蜂蜂 3D 連發音效測試成功':'Buzzybee 3D shot sound test passed')}else toast(state.lang==='zh'?'瀏覽器尚未啟用音效，請再點一次測試':'Audio is blocked; click the sound test again')}
+  function speakCorrectAnswer(){
+    if(state.muted||!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined')return;
+    try{
+      const phrase=state.lang==='zh'?'答對了':'You got the right answer.';
+      const announcement=new SpeechSynthesisUtterance(phrase);
+      announcement.lang=state.lang==='zh'?'zh-TW':'en-US';
+      announcement.rate=.96;
+      announcement.pitch=1.04;
+      announcement.volume=.9;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(announcement);
+    }catch(_){}
+  }
+  function floatingOptionsHtml(q,hostDisplay=false){
+    const en=state.lang==='en';
+    const entryKey=(hostDisplay?'host':'student')+':'+q.id;
+    const entering=state.optionEntryKey!==entryKey;
+    if(entering){state.optionEntryKey=entryKey;state.optionEntryPending=true}
+    const floatDelays=['0s','-.8s','-1.6s','-2.4s'];
+    const choices=q.options.map((option,index)=>{
+      const correct=hostDisplay&&state.showAnswer&&index===q.correct;
+      const choiceClass='float-choice'+(!hostDisplay&&state.playerAnswer===index?' selected':'')+(correct?' is-correct':'')+(entering?' option-enter':'');
+      const animationStyle=entering?' style="--arrival-delay:'+index*420+'ms;--float-delay:'+floatDelays[index]+'"':'';
+      const content='<span class="action-token">'+LETTERS[index]+'</span><span><span class="float-choice-tag">'+(en?'TRADE OPTION':'交易選項')+'</span><span class="float-choice-text">'+esc(en?option[1]:option[0])+'</span></span>';
+      return hostDisplay?'<div class="'+choiceClass+'"'+animationStyle+' data-host-choice="'+index+'">'+content+'</div>':'<button class="'+choiceClass+'"'+animationStyle+' type="button" data-student-answer="'+index+'" aria-pressed="'+(state.playerAnswer===index)+'">'+content+'</button>';
+    }).join('');
+    return '<div class="float-choices'+(hostDisplay?' host-float-choices':'')+'" aria-label="'+(en?'Floating shipment options':'漂浮的貨運方案')+'">'+choices+'</div>'+(hostDisplay?'':'<div class="fire-instruction">'+(en?'Tap a floating plan to fire · arrows to aim · SPACE to shoot':'點擊空中方案，蜂蜂立即射擊 · 方向鍵瞄準 · 空白鍵射擊')+'</div>');
+  }
+  function sceneHtml(q,floatingOptions=false,hostDisplay=false) {
+    const label = state.lang === 'zh' ? (floatingOptions?'瞄準並發射貨運方案':'國際貿易航線擂台') : (floatingOptions?'Aim and fire a shipment plan':'International Trade Route Arena');
+    const help = state.lang === 'zh' ? '蜂蜂正在航線上待命' : 'Buzzybee is standing by on the trade route';
+    const sceneClass=floatingOptions?'scene3d game-select-scene':'scene3d';
+    const optionLayer=floatingOptions?floatingOptionsHtml(q,hostDisplay):'';
+    return '<div class="'+sceneClass+'" id="scene3d" role="'+(floatingOptions?'group':'img')+'" aria-label="'+esc(label)+'"><div class="scene3d-badge">🐝 BUZZYBEE3D · TRADE ROUTE</div>'+(!floatingOptions?'<div class="scene3d-help">'+esc(help)+'</div>':'')+optionLayer+'</div>';
+  }
+  function playOptionEntryIfPending(){
+    if(!state.optionEntryPending)return;
+    state.optionEntryPending=false;
+    window.setTimeout(()=>beep('entry'),110);
+  }
+  async function playShootSound() {
+    await unlockAudio();
+    beep('shoot');
+  }
+  let beeArena=null;
+  function disposeBeeArena(){
+    if(!beeArena)return;
+    beeArena.renderer.setAnimationLoop(null);
+    window.removeEventListener('resize',beeArena.resize);
+    beeArena.scene.traverse(object=>{
+      if(object.geometry)object.geometry.dispose();
+      if(object.material){
+        const materials=Array.isArray(object.material)?object.material:[object.material];
+        materials.forEach(material=>{
+          if(material.map)material.map.dispose();
+          material.dispose();
+        });
+      }
+    });
+    if(beeArena.renderer.domElement.parentNode)beeArena.renderer.domElement.remove();
+    beeArena.renderer.dispose();
+    beeArena=null;
+  }
+  function textSprite(text,color='#eaf8ff'){
+    const canvas=document.createElement('canvas');
+    canvas.width=256;canvas.height=112;
+    const context=canvas.getContext('2d');
+    context.fillStyle='rgba(5,14,28,.88)';
+    context.beginPath();context.roundRect(8,8,240,96,22);context.fill();
+    context.strokeStyle='rgba(116,221,255,.55)';context.lineWidth=3;context.stroke();
+    context.fillStyle=color;context.font='900 54px system-ui, sans-serif';context.textAlign='center';context.textBaseline='middle';context.fillText(text,128,56);
+    const texture=new THREE.CanvasTexture(canvas);
+    texture.colorSpace=THREE.SRGBColorSpace;
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
+    sprite.scale.set(1.25,.55,1);
+    return sprite;
+  }
+  function makeBee(){
+    const bee=new THREE.Group();
+    const gold=new THREE.MeshStandardMaterial({color:0xffc83d,roughness:.52});
+    const black=new THREE.MeshStandardMaterial({color:0x172033,roughness:.46});
+    const cream=new THREE.MeshStandardMaterial({color:0xf2fbff,transparent:true,opacity:.68,roughness:.24,side:THREE.DoubleSide});
+    const body=new THREE.Mesh(new THREE.SphereGeometry(.62,24,18),gold);
+    body.scale.set(.84,.72,1.12);body.position.z=-.08;body.castShadow=true;bee.add(body);
+    [-.34,.02,.38].forEach(z=>{
+      const stripe=new THREE.Mesh(new THREE.TorusGeometry(.39,.055,8,24),black);
+      stripe.rotation.y=Math.PI/2;stripe.position.set(0,0,z);stripe.scale.set(1,.92,1);bee.add(stripe);
+    });
+    const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),gold);
+    head.position.set(0,.12,.63);head.castShadow=true;bee.add(head);
+    [-1,1].forEach(side=>{
+      const eye=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),black);
+      eye.position.set(side*.23,.19,.85);bee.add(eye);
+      const wing=new THREE.Mesh(new THREE.SphereGeometry(.32,18,12),cream);
+      wing.scale.set(.72,.11,1.25);wing.position.set(side*.39,.5,-.05);wing.rotation.z=side*.24;wing.castShadow=true;bee.add(wing);
+      const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.34,8),black);
+      antenna.position.set(side*.14,.48,.72);antenna.rotation.z=side*-.4;bee.add(antenna);
+      const tip=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),black);
+      tip.position.set(side*.21,.64,.72);bee.add(tip);
+    });
+    const stinger=new THREE.Mesh(new THREE.ConeGeometry(.12,.38,10),black);
+    stinger.rotation.x=-Math.PI/2;stinger.position.set(0,-.02,-.72);bee.add(stinger);
+    const launcher=new THREE.Mesh(new THREE.CylinderGeometry(.12,.17,.42,10),new THREE.MeshStandardMaterial({color:0x23d7d1,metalness:.55,roughness:.3}));
+    launcher.rotation.x=Math.PI/2;launcher.position.set(0,-.17,.98);bee.add(launcher);
+    const muzzle=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,8,18),new THREE.MeshStandardMaterial({color:0xffd166,emissive:0x9a5710,emissiveIntensity:.5,metalness:.45}));
+    muzzle.position.set(0,-.17,1.2);bee.add(muzzle);
+    const muzzleFlash=new THREE.Mesh(new THREE.SphereGeometry(.4,14,12),new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.98,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
+    muzzleFlash.position.set(0,-.17,1.28);muzzleFlash.scale.set(1.1,1.1,2.5);muzzleFlash.visible=false;bee.add(muzzleFlash);
+    bee.userData.muzzleFlash=muzzleFlash;
+    bee.userData.wings=bee.children.filter(child=>child.geometry?.type==='SphereGeometry'&&child.scale.x<.8);
+    return bee;
+  }
+  function initBeeArena(q){
+    disposeBeeArena();
+    const host=document.getElementById('scene3d');
+    if(!host)return;
+    if(!window.THREE){
+      host.insertAdjacentHTML('afterbegin','<div class="scene3d-fallback" style="position:absolute;inset:0;z-index:1;pointer-events:none">'+(state.lang==='en'?'The 3D engine is unavailable. Use the answer options below.':'3D 引擎目前無法載入，仍可使用下方答案按鈕完成本題。')+'</div>');
+      return;
+    }
+    let renderer=null;
+    try{
+      const THREE=window.THREE;
+      const scene=new THREE.Scene();
+      scene.background=new THREE.Color(0x07111f);
+      scene.fog=new THREE.Fog(0x07111f,13,28);
+      const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);
+      const camera=new THREE.PerspectiveCamera(42,width/height,.1,60);
+      camera.position.set(0,6.7,11.5);camera.lookAt(0,.6,-.25);
+      renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+      renderer.setSize(width,height);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+      host.insertBefore(renderer.domElement,host.firstChild);
+      scene.add(new THREE.HemisphereLight(0xbfeaff,0x17213b,2.2));
+      const keyLight=new THREE.DirectionalLight(0xffe3a0,3.1);keyLight.position.set(-4,8,5);keyLight.castShadow=true;scene.add(keyLight);
+      const rimLight=new THREE.PointLight(0x31d9ff,18,18);rimLight.position.set(5,3,-3);scene.add(rimLight);
+      const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x08172a,metalness:.34,roughness:.64}));
+      floor.rotation.x=-Math.PI/2;floor.position.y=-.22;floor.receiveShadow=true;scene.add(floor);
+      const platform=new THREE.Mesh(new THREE.CylinderGeometry(4.7,4.7,.28,6),new THREE.MeshStandardMaterial({color:0x15294a,metalness:.42,roughness:.4,emissive:0x071527}));
+      platform.position.y=-.08;platform.rotation.y=Math.PI/6;platform.receiveShadow=true;platform.castShadow=true;scene.add(platform);
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(4.68,.055,10,72),new THREE.MeshStandardMaterial({color:0x40d8ff,emissive:0x147a9a,emissiveIntensity:.8,metalness:.6}));
+      rim.rotation.x=Math.PI/2;rim.position.y=.08;scene.add(rim);
+      [2.8,3.65].forEach((radius,index)=>{
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.018,6,72),new THREE.MeshBasicMaterial({color:index?0x756bff:0x31d9ff,transparent:true,opacity:.55}));
+        ring.rotation.x=Math.PI/2;ring.position.y=.075+index*.012;scene.add(ring);
+      });
+      const gateColors=[0x48dfff,0xa78bfa,0xffc857,0x55e6a5];
+      const gateRings=[];const gateTargets=[];
+      const gateXs=[-2.7,-.9,.9,2.7];
+      gateXs.forEach((x,index)=>{
+        const group=new THREE.Group();group.position.set(x,.92,-2.25);scene.add(group);
+        const gateMaterial=new THREE.MeshStandardMaterial({color:gateColors[index],emissive:gateColors[index],emissiveIntensity:.28,metalness:.25,roughness:.32});
+        const portal=new THREE.Mesh(new THREE.TorusGeometry(.43,.075,10,32),gateMaterial);portal.castShadow=true;group.add(portal);gateRings.push(portal);
+        const foot=new THREE.Mesh(new THREE.CylinderGeometry(.52,.62,.16,6),new THREE.MeshStandardMaterial({color:0x1a3153,metalness:.35,roughness:.45}));foot.position.set(0,-.72,0);group.add(foot);
+        const letter=textSprite(String.fromCharCode(65+index));letter.position.set(0,.05,.07);letter.scale.set(.56,.36,1);group.add(letter);
+        gateTargets.push(new THREE.Vector3(x,.92,-2.16));
+      });
+      const hive=new THREE.Group();scene.add(hive);
+      for(let i=0;i<QUESTIONS.length;i++){
+        const angle=(i/QUESTIONS.length)*Math.PI*2;
+        const pad=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.12,6),new THREE.MeshStandardMaterial({color:i===state.qIndex?0xffc857:0x244364,emissive:i===state.qIndex?0x6e470a:0x061726,emissiveIntensity:.4}));
+        pad.position.set(Math.cos(angle)*3.72,.18,Math.sin(angle)*3.72);pad.rotation.y=angle;hive.add(pad);
+        const light=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),new THREE.MeshBasicMaterial({color:i===state.qIndex?0xffd166:0x4f86aa}));
+        light.position.set(Math.cos(angle)*3.72,.32,Math.sin(angle)*3.72);hive.add(light);
+      }
+      const starsGeometry=new THREE.BufferGeometry();const positions=[];
+      for(let i=0;i<110;i++)positions.push((Math.random()-.5)*18,Math.random()*7+1,(Math.random()-.5)*18-2);
+      starsGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      const stars=new THREE.Points(starsGeometry,new THREE.PointsMaterial({color:0xa9eaff,size:.045,transparent:true,opacity:.72}));scene.add(stars);
+      const bee=makeBee();bee.position.set(0,.58,3.1);bee.rotation.y=Math.PI;scene.add(bee);
+      const sign=textSprite('W11-W12','#dff8ff');sign.position.set(0,2.45,-3.45);sign.scale.set(2.1,.72,1);scene.add(sign);
+      let target=bee.position.clone();let activeGate=-1;let targetYaw=Math.PI;let elapsed=0;let startTime=performance.now();const projectiles=[];const sparks=[];const gateEffects=[null,null,null,null];
+      function spawnSparks(position,color,count=12){
+        for(let i=0;i<count;i++){
+          const material=new THREE.MeshBasicMaterial({color,transparent:true,opacity:1,depthTest:false,toneMapped:false});
+          const mesh=new THREE.Mesh(new THREE.TetrahedronGeometry(.08,0),material);
+          const velocity=new THREE.Vector3((Math.random()-.5)*2,(Math.random()-.5)*2,(Math.random()-.5)*2).normalize().multiplyScalar(1.4+Math.random()*2.2);
+          mesh.position.copy(position);scene.add(mesh);
+          sparks.push({mesh,origin:position.clone(),velocity,born:elapsed,life:.4+Math.random()*.22});
+        }
+      }
+      const resize=()=>{
+        if(!beeArena||beeArena.renderer!==renderer)return;
+        const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
+        camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);
+      };
+      beeArena={scene,camera,renderer,bee,gateRings,gateTargets,resize,target,
+        aimAt:(index)=>{
+          if(index<0||index>3)return;
+          activeGate=index;
+          const direction=gateTargets[index].clone().sub(bee.position);
+          targetYaw=Math.atan2(direction.x,direction.z);
+          gateRings.forEach((ring,i)=>{
+            ring.material.emissiveIntensity=i===index?.9:.2;
+            ring.scale.setScalar(i===index?1.08:1);
+          });
+        },
+        fireAtGate:(index,correct)=>{
+          if(index<0||index>3)return;
+          beeArena.aimAt(index);
+          const arenaHost=document.getElementById('scene3d');
+          if(arenaHost){arenaHost.classList.remove('firing');void arenaHost.offsetWidth;arenaHost.classList.add('firing');window.setTimeout(()=>arenaHost.classList.remove('firing'),1040)}
+          const muzzleOffset=new THREE.Vector3(0,-.17,1.2).applyAxisAngle(new THREE.Vector3(0,1,0),targetYaw);
+          const origin=bee.position.clone().add(muzzleOffset);
+          const destination=gateTargets[index].clone();
+          const direction=destination.clone().sub(origin).normalize();
+          bee.userData.flashUntil=elapsed+.56;
+          spawnSparks(origin,0xffcf50,32);
+          for(let shot=0;shot<10;shot++){
+            const pellet=new THREE.Group();
+            const core=new THREE.Mesh(new THREE.SphereGeometry(.38,18,14),new THREE.MeshBasicMaterial({color:0xfff5b0,depthTest:false,toneMapped:false}));
+            const glow=new THREE.Mesh(new THREE.SphereGeometry(.82,16,14),new THREE.MeshBasicMaterial({color:0xff9818,transparent:true,opacity:.82,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
+            const trail=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),new THREE.MeshBasicMaterial({color:0xffb52e,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
+            trail.scale.set(1.5,1.5,34);pellet.add(trail,glow,core);pellet.position.copy(origin);pellet.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),direction);pellet.renderOrder=16;scene.add(pellet);
+            const beam=new THREE.Mesh(new THREE.CylinderGeometry(.24,.62,1,14,1,true),new THREE.MeshBasicMaterial({color:0xffd44d,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,toneMapped:false}));
+            beam.renderOrder=15;beam.visible=false;beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);
+            const distance=origin.distanceTo(destination);beam.scale.y=distance;beam.position.copy(origin).addScaledVector(direction,distance*.5);scene.add(beam);
+            projectiles.push({mesh:pellet,beam,start:origin.clone(),end:destination.clone(),direction:direction.clone(),distance,launchAt:elapsed+shot*.038,index,correct,hit:false});
+          }
+          bee.userData.recoilUntil=elapsed+.78;
+          playShootSound();
+          return true;
+        }
+      };
+      window.addEventListener('resize',resize);
+      renderer.setAnimationLoop(()=>{
+        elapsed=(performance.now()-startTime)*.001;
+        bee.position.lerp(target,.055);
+        bee.position.y=target.y+Math.sin(elapsed*3.2)*.075;
+        bee.position.z=target.z+(elapsed<bee.userData.recoilUntil?.12:0);
+        const muzzleFlash=bee.userData.muzzleFlash;
+        const flashRemaining=(bee.userData.flashUntil||0)-elapsed;
+        muzzleFlash.visible=flashRemaining>0;
+        if(muzzleFlash.visible){const pulse=1+Math.sin((.56-flashRemaining)*72)*.55;muzzleFlash.scale.set(1.55*pulse,1.55*pulse,3.5*pulse);}
+        bee.rotation.y+=((targetYaw-bee.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*.12;
+        bee.userData.wings.forEach((wing,index)=>{wing.rotation.z=(index%2?1:-1)*(.22+Math.sin(elapsed*24)*.52)});
+        stars.rotation.y=elapsed*.012;
+        rim.rotation.z=elapsed*.035;
+        for(let shot=projectiles.length-1;shot>=0;shot--){
+          const projectile=projectiles[shot];
+          const progress=(elapsed-projectile.launchAt)/.36;
+          if(progress>=0&&progress<1){
+            projectile.mesh.visible=true;
+            projectile.mesh.position.lerpVectors(projectile.start,projectile.end,progress);
+            projectile.mesh.scale.setScalar(1+Math.sin(progress*Math.PI)*1.05);
+            projectile.beam.visible=true;
+            projectile.beam.material.opacity=1;
+          }else if(progress>=1){
+            projectile.mesh.visible=false;
+            projectile.beam.visible=true;
+            projectile.beam.material.opacity=Math.max(.06,.95-(progress-1)*1.35);
+            if(!projectile.hit){
+              projectile.hit=true;
+              const ring=gateRings[projectile.index];
+              ring.material.color.setHex(projectile.correct?0x55e6a5:0xff647d);
+              ring.material.emissive.setHex(projectile.correct?0x1eaa6c:0xa52d4c);
+              spawnSparks(projectile.end,projectile.correct?0x7affc8:0xff765e,projectile.correct?40:32);
+              gateEffects[projectile.index]={until:elapsed+1.25,correct:projectile.correct};
+            }
+            if(progress>1.65){scene.remove(projectile.mesh,projectile.beam);projectile.mesh.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material)object.material.dispose()});projectile.beam.geometry.dispose();projectile.beam.material.dispose();projectiles.splice(shot,1);}
+          }
+        }
+        for(let i=sparks.length-1;i>=0;i--){
+          const spark=sparks[i];const age=elapsed-spark.born;const life=age/spark.life;
+          if(life>=1){scene.remove(spark.mesh);spark.mesh.geometry.dispose();spark.mesh.material.dispose();sparks.splice(i,1);continue;}
+          spark.mesh.position.copy(spark.origin).addScaledVector(spark.velocity,age);spark.mesh.scale.setScalar(1-life);spark.mesh.material.opacity=1-life;
+        }
+        gateRings.forEach((ring,index)=>{
+          const effect=gateEffects[index];
+          if(effect&&elapsed<effect.until){ring.scale.setScalar(1.18+Math.sin((effect.until-elapsed)*28)*.16);ring.material.emissiveIntensity=2.5;}
+          else if(effect){gateEffects[index]=null;ring.scale.setScalar(1);ring.material.emissiveIntensity=.8;}
+          else if(index!==activeGate)ring.material.emissiveIntensity=.25+Math.sin(elapsed*2+index)*.07;
+        });
+        renderer.render(scene,camera);
+      });
+      if(Number.isInteger(state.playerAnswer))beeArena.aimAt(state.playerAnswer);
+      if(state.showAnswer&&state.role==='host'&&!state.revealShotFired){beeArena.fireAtGate(q.correct,true);state.revealShotFired=true;}
+    }catch(error){
+      if(beeArena)disposeBeeArena();
+      else if(renderer){renderer.setAnimationLoop(null);if(renderer.domElement.parentNode)renderer.domElement.remove();renderer.dispose();}
+      host.innerHTML='<div class="scene3d-fallback">此裝置的 3D 圖形尚未啟動，仍可透過下方答案選項作答。</div>';
+    }
+  }
+  function guideBeeToAnswer(index){if(beeArena)beeArena.aimAt(index)}
+  function showBeeResult(index,correct){return Boolean(beeArena&&index>=0&&beeArena.fireAtGate(index,correct))}
+
+  function pageUrl(joinCode,role='student'){const url=new URL(window.location.href);if(joinCode)url.searchParams.set('join',joinCode);else url.searchParams.delete('join');url.searchParams.set('role',role);url.searchParams.set('api',state.apiBase);return url.toString()}
+  function qrHtml(id,joinCode){const direct=Boolean(joinCode);const target=encodeURIComponent(pageUrl(joinCode,'student'));const title=direct?'教師課堂 QR Code':'學生加入頁 QR Code';const note=window.location.protocol==='file:'?'本機檔案需先部署至 HTTPS，手機才能開啟。':direct?'掃描後自動填入本班即時加入碼。':'先進入學生加入頁，再輸入教師顯示的即時加入碼。';return '<div class="qr-box" data-qr-join="'+(direct?'yes':'no')+'" id="'+id+'"><div class="eyebrow">'+title+'</div><img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data='+target+'" alt="學生掃描加入課堂的 QR Code"><div class="qr-note">'+note+'</div></div>'}
+  function setScreen(screen){state.screen=screen;render()}
+  function render(){document.getElementById('languageBtn').textContent=state.lang==='zh'?'中文／English':'English／中文';document.getElementById('muteBtn').textContent=state.muted?'🔇 音效關':'🔊 音效開';if(state.screen==='home')renderHome();if(state.screen==='host')renderHost();if(state.screen==='student')renderStudent();if(state.screen==='report')renderReport();applyLanguage();if(state.screen==='host'&&state.phase==='lobby'&&!state.offline&&!document.getElementById('hostQr')){const card=document.querySelector('.join-code')?.parentElement;if(card)card.insertAdjacentHTML('beforeend',qrHtml('hostQr',state.session?.code||''));}if(state.screen==='host'&&state.phase==='lobby'&&!state.offline)pollHostLobby();if(state.screen==='host'&&state.phase==='question'&&!state.offline)pollHostLive();if(state.screen==='student'&&!state.offline)pollStudent()}
+  function applyLanguage(){const q=QUESTIONS[state.qIndex];if(!q)return;const title=document.querySelector('.q-text');const sub=document.querySelector('.q-en');if(title)title.textContent=state.lang==='zh'?q.cn:q.en;if(sub)sub.remove();const level=document.querySelector('.pill.gold')||document.querySelector('.student-header h2');if(level)level.textContent=levelText(q.level);const hostCount=document.querySelector('.question-stage .stage-head .pill');if(hostCount)hostCount.textContent=state.lang==='zh'?'第 '+(state.qIndex+1)+'／'+QUESTIONS.length+' 題 · '+nodeText(q.nodeId):'Question '+(state.qIndex+1)+' / '+QUESTIONS.length+' · '+nodeText(q.nodeId);const hostTimerLabel=document.querySelector('.question-stage .stage-head .small');if(hostTimerLabel)hostTimerLabel.textContent=state.lang==='zh'?'倒數':'Time';const studentEyebrow=document.querySelector('.student-header .eyebrow');if(studentEyebrow)studentEyebrow.textContent=state.lang==='zh'?'題目 '+(state.qIndex+1)+'／'+QUESTIONS.length+' · '+nodeText(q.nodeId):'QUESTION '+(state.qIndex+1)+' / '+QUESTIONS.length+' · '+nodeText(q.nodeId);const studentTimerLabel=document.querySelector('.student-header .small');if(studentTimerLabel)studentTimerLabel.textContent=state.lang==='zh'?'秒':'seconds';const hintBtn=document.getElementById('studentHint');if(hintBtn)hintBtn.textContent=state.lang==='zh'?'💡 提示':'💡 Hint';const submitBtn=document.getElementById('submitBtn');if(submitBtn)submitBtn.textContent=state.lang==='zh'?'送出答案':'Submit Answer';document.querySelectorAll('.qr-box .eyebrow').forEach(el=>{el.textContent=el.closest('.qr-box')?.dataset.qrJoin==='yes'?'教師課堂 QR Code':'學生加入頁 QR Code'});document.querySelectorAll('.qr-box .qr-note').forEach(el=>{el.textContent=window.location.protocol==='file:'?'本機檔案需先部署至 HTTPS，手機才能開啟。':el.closest('.qr-box')?.dataset.qrJoin==='yes'?'掃描後自動填入本班即時加入碼。':'先進入學生加入頁，再輸入教師顯示的即時加入碼。'});document.querySelectorAll('.answer-text').forEach((el,i)=>{const option=q.options[i];if(option)el.textContent=state.lang==='zh'?option[0]:option[1]})}
+  function renderHome() {disposeBeeArena();
+    root.innerHTML = '<section class="hero"><div class="glass hero-copy"><div class="eyebrow">GAME-BASED LEARNING · ADVANCED EDITION</div><h1>國際貿易<br><span style="color:var(--cyan)">航線擂台</span></h1><p>扮演貿易航線經理，完成成本、合約、裝船三段任務。每次決策都會改變貨況與買方信任，原作業15題融入每位學生的個人航程。教師可投影主持，學生掃碼加入。</p><div class="feature-list"><button class="feature interactive" type="button" data-feature-action="teacher"><b>🧑‍🏫 教師主持</b>建立課堂、投影加入碼並控制題目進度。</button><button class="feature interactive" type="button" data-feature-action="student"><b>📱 學生掃碼加入</b>QR Code 直接帶入班級代碼。</button><button class="feature interactive" type="button" data-feature-action="sound"><b>🐝 3D 蜂蜂火力</b>十連射長距離火力、爆裂火花與同步音效。</button><button class="feature interactive" type="button" data-feature-action="report"><b>🏆 個人排行榜</b>同步顯示每位參賽者的分數。</button></div></div><div class="glass setup-card"><div><div class="eyebrow">LIVE CLASSROOM ARENA</div><h2 style="font-size:26px;margin:8px 0 20px">選擇使用方式</h2><div class="mode-tabs"><button class="mode-tab" id="hostMode" type="button">教師主持</button><button class="mode-tab" id="studentMode" type="button">學生加入</button></div><div id="homeForm"></div></div><div class="notice" style="margin-top:18px">教師與學生使用同一個 HTTPS 遊戲網址。教師建立課堂後，學生掃描 QR Code 或輸入班級代碼，各自加入搶答。</div></div></section>';
+    const homeStage = document.querySelector('.hero-copy');
+    homeStage.insertAdjacentHTML('beforeend', sceneHtml(QUESTIONS[0]) + '<button class="btn primary home-fire-button" id="homeFireButton" type="button">🐝 蜂蜂 3D 試射</button>');
+    document.querySelector('.hero-copy .scene3d').classList.add('home-bee-scene');
+    state.showAnswer = false;
+    state.revealShotFired = false;
+    initBeeArena(QUESTIONS[0]);
+    document.getElementById('homeFireButton').onclick = () => {
+      if (!showBeeResult(QUESTIONS[0].correct, true)) beep('shoot');
+    };
+    const hostMode = document.getElementById('hostMode');
+    const studentMode = document.getElementById('studentMode');
+    const form = document.getElementById('homeForm');
+    hostMode.classList.toggle('active', state.role === 'host');
+    studentMode.classList.toggle('active', state.role === 'student');
+
+    document.querySelectorAll('[data-feature-action]').forEach(button => {
+      button.onclick = () => {
+        const action = button.dataset.featureAction;
+        if (action === 'teacher') {
+          state.role = 'host';
+          renderHome();
+        } else if (action === 'student') {
+          state.role = 'student';
+          renderHome();
+        } else if (action === 'language') {
+          window.toggleLanguage();
+        } else if (action === 'sound') {
+          testSound();
+        } else if (action === 'report') {
+          toast('教師開始課堂後，可查看即時個人排行榜與全班成績。');
+        }
+      };
+    });
+
+    hostMode.onclick = () => {
+      state.role = 'host';
+      renderHome();
+    };
+    studentMode.onclick = () => {
+      state.role = 'student';
+      renderHome();
+    };
+
+    if (state.role === 'student') {
+      form.innerHTML = '<label class="label">班級加入碼</label><input id="joinCode" class="field" placeholder="掃碼已自動帶入，或輸入 6 位代碼" maxlength="6" value="' + esc(qrJoinCode) + '"><div style="height:12px"></div><label class="label">姓名或座號</label><input id="playerName" class="field" placeholder="例如：王小明／12號"><div style="height:12px"></div><label class="label">課堂連線服務</label><input id="studentApiBase" class="field" value="' + esc(state.apiBase) + '"><div style="height:16px"></div><button class="btn primary" style="width:100%;padding:14px" id="joinBtn" type="button">加入課堂，準備搶答 →</button><div style="height:10px"></div><button class="btn ghost" style="width:100%" id="studentDemo" type="button">單機測試學生畫面</button><div style="height:10px"></div><button class="btn ghost" style="width:100%" id="soundTest" type="button">🔊 測試音效</button>';
+      document.getElementById('joinBtn').onclick = joinSession;
+      document.getElementById('studentDemo').onclick = () => {
+        const name = document.getElementById('playerName').value.trim() || '示範學生';
+        state.offline = true;
+        state.player = { id: 'local-player', name: name };
+        state.session = { code: 'DEMO', teacherName: '教師示範' };
+        state.screen = 'student';
+        state.phase = 'question';
+        state.qIndex = 0;
+        state.attempts = [];
+        state.scores = {};
+        state.campaign = { cargoIntegrity: 100, reputation: 0, firstTryCorrect: 0, mastered: 0, lessonsSeen: 0, incidents: 0, mistakes: {} };
+        state.questionErrors = 0;
+        state.playerAnswer = undefined;
+        state.timeLeft = 20;
+        unlockAudio();
+        renderStudent();
+        startTimer();
+      };
+    } else {
+      form.innerHTML = '<label class="label">教師名稱（選填）</label><input id="teacherName" class="field" placeholder="例如：授課教師" value="教師"><div style="height:12px"></div><label class="label">課堂連線服務網址</label><input id="apiBase" class="field" value="' + esc(state.apiBase) + '"><div class="small" style="margin-top:6px">教師與學生裝置須使用相同的連線服務。</div><div style="height:16px"></div><button class="btn primary" style="width:100%;padding:14px" id="startHost" type="button">建立教師課堂 →</button><div style="height:10px"></div><button class="btn ghost" style="width:100%" id="previewBtn" type="button">單機預覽教師畫面</button><div style="height:10px"></div><button class="btn ghost" style="width:100%" id="soundTest" type="button">🔊 測試音效</button>';
+      document.getElementById('startHost').onclick = startHost;
+      document.getElementById('previewBtn').onclick = () => {
+        const teacher = document.getElementById('teacherName').value.trim() || '教師示範';
+        state.hostDemo = true;
+        state.offline = true;
+        state.session = { code: 'DEMO', teacherName: teacher, players: [] };
+        state.screen = 'host';
+        state.phase = 'question';
+        state.qIndex = 0;
+        state.timeLeft = 20;
+        state.showAnswer = false;
+        state.responseCounts = [0, 0, 0, 0];
+        unlockAudio();
+        render();
+        startTimer();
+      };
+    }
+
+    document.getElementById('soundTest').onclick = testSound;
+    if (state.role === 'host') document.querySelector('.setup-card').insertAdjacentHTML('beforeend', qrHtml('homeQr', ''));
+  }
+    function api(path,options={}){const base=state.apiBase.replace(/\/$/,'');if(!base)return Promise.reject(new Error('offline'));return fetch(base+path,{cache:'no-store',headers:{'Content-Type':'application/json',...(options.headers||{})},...options}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+  async function startHost(){state.apiBase=document.getElementById('apiBase').value.trim();const teacher=document.getElementById('teacherName').value.trim()||'教師';await unlockAudio();if(!state.apiBase){state.offline=true;state.session={code:'DEMO',teacherName:teacher};state.screen='host';state.phase='lobby';render();toast('已開啟單機示範，班級代碼不支援跨裝置加入。');return}try{const data=await api('/api/session',{method:'POST',body:JSON.stringify({teacherName:teacher})});state.offline=false;state.session=data.session;state.screen='host';state.phase='lobby';render();toast('線上課堂已建立，學生可掃描 QR Code 加入。');}catch(_){state.offline=true;state.session=null;state.screen='home';state.phase='lobby';render();toast('教師課堂建立失敗。請確認網路與課堂服務網址，或先用單機預覽教師畫面。');}}
+  async function joinSession(){state.apiBase=(document.getElementById('studentApiBase')?.value||'').trim();const code=(document.getElementById('joinCode').value||'').replace(/\D/g,'').slice(0,6);const name=(document.getElementById('playerName').value||'').trim()||'學生';if(code.length!==6){toast('加入碼必須是 6 位數字');return}if(!state.apiBase){toast('請填入教師使用的 Worker API Base；沒有 Worker 只能使用單機示範');return}try{await unlockAudio();const data=await api('/api/session/'+encodeURIComponent(code)+'/join',{method:'POST',body:JSON.stringify({nickname:name})});state.offline=false;state.session=data.session;state.player=data.player;state.phase='lobby';state.screen='student';render();}catch(_){toast('加入失敗：請確認 6 位加入碼、Worker URL 與課堂仍在等待加入');}}
+  function startTimer(reset=true){clearInterval(state.timer);if(reset)state.timeLeft=20;beep('countdown');state.timer=setInterval(()=>{state.timeLeft--;if(state.timeLeft<=5&&state.timeLeft>0)beep('tick');else if(state.timeLeft>=6&&state.timeLeft<=19)beep('countdown');if(state.timeLeft<=0){clearInterval(state.timer);if(state.screen==='host')revealHost();else if(state.screen==='student')submitStudent(true)}updateTimerOnly()},1000)}
+  function updateTimerOnly(){const els=document.querySelectorAll('[data-timer]');els.forEach(el=>{el.textContent=state.timeLeft;el.classList.toggle('danger',state.timeLeft<=5)});const p=document.querySelector('[data-time-progress]');if(p)p.style.width=(state.timeLeft/20*100)+'%'}
+  function ensureCampaign(){if(!state.campaign)state.campaign={cargoIntegrity:100,reputation:0,firstTryCorrect:0,mastered:0,lessonsSeen:0,incidents:0,mistakes:{}};return state.campaign}
+  function missionHud(q){
+    const campaign=ensureCampaign();
+    const legIndex=Math.min(2,Math.floor(state.qIndex/5));
+    const stage=MISSION_STAGES[legIndex];
+    const legQuestion=state.qIndex%5+1;
+    const progress=Math.round((legQuestion/5)*100);
+    const en=state.lang==='en';
+    const completionStatus=state.role==='student'?(en?campaign.lessonsSeen+' / 15 learned':campaign.lessonsSeen+'／15 已完成解析'):(en?'HOST VIEW · QUESTION '+(state.qIndex+1)+' / 15':'教師主持 · 第 '+(state.qIndex+1)+'／15 題');
+    const title=en?stage.en:stage.title;
+    const story=en?[
+      'Your new cross-border order needs a reliable cost estimate before you quote a price.',
+      'Delivery terms and freight arrangements change who pays and where responsibilities sit.',
+      'The cargo has reached the loading port. Confirm loading duties and the transfer of risk.'
+    ][legIndex]:stage.story;
+    const scenario=MISSION_SCENARIOS[q.id]||q.cn;
+    const action=en?{
+      'w11-cost-01':'Build an import-cost estimate from the shipment ledger.',
+      'w11-cost-02':'Check the product details needed for the customs duty.',
+      'w11-cost-03':'Separate currency exposure from financing expense.',
+      'w11-cost-04':'Assemble the factory production cost.',
+      'w11-cost-05':'Complete the export-cost quotation.',
+      'w11-exw-06':'Set the handover point for the pickup order.',
+      'w11-ddp-07':'Accept or revise the door-delivery responsibility.',
+      'w11-compare-08':'Choose the term that matches each party’s responsibility.',
+      'w11-freight-09':'Assign the freight payment on the transport order.',
+      'w11-freight-10':'Separate who pays freight from who bears cargo risk.',
+      'w12-fob-11':'Confirm the FOB risk-transfer point.',
+      'w12-fas-12':'Verify delivery alongside the vessel under FAS.',
+      'w12-compare-13':'Compare the handover locations under FOB and FAS.',
+      'w12-fas-14':'Confirm the buyer’s loading arrangement under FAS.',
+      'w12-fob-15':'Prepare the seller’s loading duties under FOB.'
+    }[q.id]:scenario;
+    return '<section class="mission-board" aria-label="'+(en?'Trade mission progress':'貿易航線任務進度')+'"><div class="mission-brief"><div class="mission-kicker">'+(en?stage.en:'TRADE ROUTE MISSION')+'</div><div class="mission-title">'+esc(title)+'</div><div class="mission-story">'+esc(story)+'</div><div class="mission-action">'+esc(action)+'</div></div><div class="mission-side"><div class="mission-progress-line"><span>'+(en?'LEG '+(legIndex+1)+' / 3 · DECISION '+legQuestion+' / 5':'航段 '+(legIndex+1)+'／3 · 任務 '+legQuestion+'／5')+'</span><span>'+completionStatus+'</span></div><div class="mission-progress"><i style="width:'+progress+'%"></i></div><div class="mission-metrics"><span>'+(en?'Cargo condition':'貨物狀態')+'</span><span>'+campaign.cargoIntegrity+'%</span></div><div class="progress"><span style="width:'+campaign.cargoIntegrity+'%;background:linear-gradient(90deg,#34d399,#fbbf24)"></span></div><div class="mission-metrics"><span>'+(en?'Buyer trust':'買方信任')+'</span><span>'+campaign.reputation+' ★</span></div></div></section>';
+  }
+  function renderHost(){disposeBeeArena();const q=QUESTIONS[state.qIndex];if(state.phase==='lobby'){root.innerHTML='<section class="glass screen"><div class="stage-head"><div><div class="eyebrow">HOST LOBBY</div><h2 style="font-size:34px;margin:6px 0">準備開始全班搶答</h2><p class="small">請投影班級代碼與 QR Code，學生掃碼後加入。每位同學個別作答與計分，不分隊。</p></div><button class="btn danger" id="homeBtn">離開課堂</button></div><div class="grid two" style="margin-top:24px"><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">JOIN CODE</div><div class="join-code">'+esc(state.session?.code||'------')+'</div><div class="qr-note">教師連線成功後會顯示 QR Code。單機預覽無法跨裝置同步。</div></div><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">CLASSROOM STATUS</div><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div><div class="stat"><div class="value">'+QUESTIONS.length+'</div><div class="caption">搶答題數</div></div></div><div class="notice" style="margin-top:16px">共 15 題，三段各 5 題。Week 11 成本、EXW／DDP 與運費，接著 Week 12 FOB／FAS。每題 20 秒，個人依正確與速度計分，不分隊。</div></div></div><div style="display:flex;gap:10px;justify-content:center;margin-top:26px"><button class="btn primary" style="padding:15px 28px" id="beginQuiz">開始第一題 →</button></div></section>';document.getElementById('beginQuiz').onclick=startQuiz;document.getElementById('homeBtn').onclick=()=>{clearInterval(state.timer);setScreen('home')};return}
+    if(state.phase==='report'){renderReport();return}
+    root.innerHTML='<section class="host-layout"><div class="glass screen question-stage"><div class="stage-head"><div><span class="pill">第 '+(state.qIndex+1)+'／'+QUESTIONS.length+' 題</span> <span class="pill gold">'+esc(q.level)+'</span></div><div style="display:flex;align-items:center;gap:10px"><span class="small">倒數</span><span class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer>'+state.timeLeft+'</span></div></div>'+missionHud(q)+'<div class="host-question"><h2 class="q-text">'+esc(state.lang==='zh'?q.cn:q.en)+'</h2><p class="q-en">'+esc(state.lang==='zh'?q.en:q.cn)+'</p></div>'+sceneHtml(q,true,true)+'<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn" id="hintBtn">💡 顯示提示</button>'+(state.showAnswer&&state.qIndex===QUESTIONS.length-1?'<button class="btn primary" id="viewResultsBtn">查看參與者成績 →</button>':'<button class="btn gold" id="revealBtn">公布答案</button>')+'</div></div><aside class="side-stack"><div class="glass side-card"><div class="eyebrow">LIVE RESPONSES</div><h3 style="margin:5px 0 15px">全班答題統計</h3><div id="responseBars">'+responseBars(q)+'</div><div class="small" style="margin-top:12px">演示模式會在本機模擬答題分布；連線模式會從 Worker 讀取學生作答。</div></div><div class="glass side-card"><div class="eyebrow">LEADERBOARD</div><h3 style="margin:5px 0 10px">即時排行榜</h3><div id="leaderboard">'+leaderboardHtml()+'</div><button class="btn" id="downloadClassResults" style="width:100%;margin-top:14px">下載全班成績 Excel</button></div></aside></section>';
+    initBeeArena(q);playOptionEntryIfPending();const revealBtn=document.getElementById('revealBtn');if(revealBtn)revealBtn.onclick=revealHost;const viewResultsBtn=document.getElementById('viewResultsBtn');if(viewResultsBtn)viewResultsBtn.onclick=()=>{state.phase='report';render()};document.getElementById('hintBtn').onclick=()=>showHint(q,1);document.getElementById('downloadClassResults').onclick=downloadClassResults;updateTimerOnly();
+  }
+  function responseBars(q){const counts=state.offline?[0,0,0,0]:state.responseCounts.slice();if(state.offline)Object.values(state.answers).forEach(v=>{if(v.questionId===q.id)counts[v.answer]++});const total=Math.max(1,counts.reduce((sum,n)=>sum+n,0));return counts.map((n,i)=>'<div class="bar-row"><b>'+LETTERS[i]+'</b><div class="bar"><i style="width:'+Math.round(n/total*100)+'%"></i></div><span>'+n+'</span></div>').join('')+'<div class="progress" style="margin-top:15px"><span data-time-progress style="width:'+(state.timeLeft/20*100)+'%"></span></div>'}
+  function leaderboardHtml(){const rows=Object.values(state.scores).sort((a,b)=>b.score-a.score).slice(0,5);if(!rows.length)return '<div class="empty">等待學生作答後顯示排行榜。</div>';return rows.map((r,i)=>'<div class="rank-row"><span class="rank-no">'+(i+1)+'</span><span class="rank-name">'+esc(r.name)+'</span><span class="rank-score">'+r.score+'</span></div>').join('')}
+  function startQuiz(){unlockAudio();state.optionEntryKey=null;state.optionEntryPending=false;state.phase='question';state.qIndex=0;state.showAnswer=false;state.revealShotFired=false;state.answers={};state.scores={};state.responseCounts=[0,0,0,0];state.attempts=[];state.campaign={cargoIntegrity:100,reputation:0,firstTryCorrect:0,mastered:0,lessonsSeen:0,incidents:0,mistakes:{}};state.questionErrors=0;if(!state.offline)api('/api/session/'+state.session.code+'/start',{method:'POST',body:JSON.stringify({questionId:QUESTIONS[0].id})}).catch(()=>{});render();startTimer()}
+  function revealHost() {
+    if (state.showAnswer) return;
+    clearInterval(state.timer);
+    state.showAnswer = true;
+    state.revealShotFired = false;
+    render();
+    beep('correct');
+    speakCorrectAnswer();
+    if (state.qIndex === QUESTIONS.length - 1) return;
+    window.setTimeout(() => {
+      if (document.getElementById('nextBtn')) return;
+      const row = document.querySelector('.question-stage > div:last-child');
+      if (!row) return;
+      row.insertAdjacentHTML('beforeend', '<button class="btn primary" id="nextBtn">下一題 →</button>');
+      document.getElementById('nextBtn').onclick = nextQuestion;
+    }, 50);
+  }
+  function nextQuestion(){state.qIndex++;state.questionErrors=0;state.playerAnswer=undefined;state.showAnswer=false;state.revealShotFired=false;state.phase='question';state.responseCounts=[0,0,0,0];render();startTimer();if(!state.offline)api('/api/session/'+state.session.code+'/advance',{method:'POST',body:JSON.stringify({questionId:QUESTIONS[state.qIndex].id})}).catch(()=>{})}
+  function renderStudent(){disposeBeeArena();ensureCampaign();const q=QUESTIONS[state.qIndex];if(state.phase==='lobby'){root.innerHTML='<section class="student-shell glass screen"><div class="student-header"><div><div class="eyebrow">STUDENT PLAYER</div><h2 style="font-size:28px;margin:5px 0">等待老師開始</h2></div><span class="pill">'+esc(state.player?.name||'學生')+'</span></div><div class="join-code" style="margin-top:55px">'+esc(state.session?.code||'------')+'</div><p class="qr-note">已加入課堂。請等待教師開始第一題。</p><div class="notice" style="margin-top:28px">請等候教師開始搶答。每位同學使用自己的姓名或座號作答，累積個人分數。</div></section>';if(!state.offline)pollStudent();return}
+    if(state.phase==='report'){renderReport();return}
+    if(state.phase==='waiting'){root.innerHTML='<section class="student-shell glass screen"><div class="eyebrow">ANSWER SUBMITTED</div><h2 style="font-size:28px;margin:8px 0">'+(state.lang==='zh'?'已送出答案':'Answer submitted')+'</h2><p class="small">'+(state.lang==='zh'?'請等待老師進入下一題。':'Waiting for the teacher to start the next question.')+'</p><div class="notice" style="margin-top:22px">'+(state.lang==='zh'?'老師開始下一題後，畫面會自動更新。':'This screen will update when the teacher starts the next question.')+'</div></section>';if(!state.offline)pollStudent();return}
+    const selected=state.playerAnswer;root.innerHTML='<section class="student-shell glass screen"><div class="student-header"><div><div class="eyebrow">MISSION '+(state.qIndex+1)+' / '+QUESTIONS.length+'</div><h2 style="font-size:25px;margin:5px 0">'+esc(q.level)+'</h2></div><div style="text-align:right"><div class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer style="font-size:40px">'+state.timeLeft+'</div><div class="small">seconds</div></div></div>'+missionHud(q)+sceneHtml(q,true)+'<div class="student-tools" style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn ghost" id="studentHint" type="button">💡 提示</button></div><div class="small" style="margin-top:10px">'+(state.lang==='en'?'The shipment outcome and concept debrief follow your fired decision.':'蜂蜂命中後會立即呈現貨況變化與概念解析。')+'</div></section>';
+    initBeeArena(q);
+    playOptionEntryIfPending();
+    if(Number.isInteger(state.playerAnswer))guideBeeToAnswer(state.playerAnswer);
+    document.querySelectorAll('[data-student-answer]').forEach(button=>button.onclick=()=>{state.playerAnswer=Number(button.dataset.studentAnswer);submitStudent(false)});
+    document.getElementById('studentHint').onclick=()=>showHint(q,1);
+    updateTimerOnly();
+  }
+  function missionConsequence(q){
+    if(q.nodeId==='n1')return '報價成本出現落差，訂單毛利正在縮水。';
+    if(q.nodeId==='n2')return '交貨責任或運費安排不吻合，合約需要重新確認。';
+    return '裝船交接判斷有誤，貨物風險提高。';
+  }
+  function moveStudentForward(){
+    closeModal();
+    state.playerAnswer=undefined;
+    if(state.qIndex===QUESTIONS.length-1){state.phase='report';renderStudent();return}
+    if(state.offline){state.qIndex++;state.questionErrors=0;state.phase='question';renderStudent();startTimer();return}
+    state.phase='waiting';renderStudent();
+  }
+  function finishStudentQuestion(q,answer,correct,timedOut=false){
+    const campaign=ensureCampaign();
+    const firstTryCorrect=correct&&state.questionErrors===0;
+    if(correct){
+      beep('correct');
+      speakCorrectAnswer();
+      campaign.mastered++;
+      campaign.reputation++;
+      campaign.cargoIntegrity=Math.min(100,campaign.cargoIntegrity+6);
+      if(firstTryCorrect)campaign.firstTryCorrect++;
+    }else{
+      campaign.incidents++;
+      campaign.cargoIntegrity=Math.max(0,campaign.cargoIntegrity-12);
+      campaign.mistakes[q.id]=(campaign.mistakes[q.id]||0)+1;
+    }
+    campaign.lessonsSeen++;
+    const speed=Math.max(0,state.timeLeft)*15;
+    const score=correct?1000+speed:0;
+    state.attempts.push({questionId:q.id,answer,correct,hint:state.questionErrors,time:20-state.timeLeft,firstTryCorrect});
+    const playerId=state.player?.id||'local';
+    state.scores[playerId]={name:state.player?.name||'學生',score:(state.scores[playerId]?.score||0)+score};
+    if(answer!==null&&!state.offline)api('/api/session/'+state.session.code+'/answer',{method:'POST',body:JSON.stringify({playerId:state.player.id,questionId:q.id,answer,responseTimeMs:(20-state.timeLeft)*1000})}).catch(()=>{});
+    const stageComplete=(state.qIndex+1)%5===0;
+    const buttonText=state.qIndex===QUESTIONS.length-1?'查看個人學習報告 →':stageComplete?'完成本航段結算 →':'進入下一個貨運決策 →';
+    const stageSummary=stageComplete?'<div class="mission-event"><b>航段結算</b><br>貨況 '+campaign.cargoIntegrity+'% · 買方信任 '+campaign.reputation+' ★ · 已完成 '+campaign.lessonsSeen+'/15 項任務</div>':'';
+    const title=correct?'✅ 航線安全推進':timedOut?'⏱ 倒數結束，查看操作紀錄':'📘 任務結束，整理決策結果';
+    const result=correct?'決策成功，買方信任提升，貨況恢復。':timedOut?'時間到，本題已記錄為未完成。':'本次航段留下風險事件，請先看解析再繼續。';
+    modal('<h3>'+title+'</h3>'+stageSummary+'<div class="mission-event"><b>任務結果</b><br>'+esc(result)+'</div><p>'+esc(q.explain)+'</p><div class="notice" style="margin-top:12px">'+esc(correct?'概念已完成應用。你可以帶著這項經驗進入下一筆訂單。':'請留意正確的成本、責任或風險判斷，再帶著這項經驗進入下一筆訂單。')+'</div><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn primary" id="closeResult">'+buttonText+'</button></div>');
+    document.getElementById('closeResult').onclick=moveStudentForward;
+  }
+  function submitStudent(auto){
+    if(state.playerAnswer===undefined){
+      if(!auto)return;
+      clearInterval(state.timer);
+      finishStudentQuestion(QUESTIONS[state.qIndex],null,false,true);
+      return;
+    }
+    clearInterval(state.timer);
+    const q=QUESTIONS[state.qIndex];
+    const correct=state.playerAnswer===q.correct;
+    const campaign=ensureCampaign();
+    if(!correct&&state.questionErrors<2&&state.timeLeft>0){
+      state.questionErrors++;
+      campaign.incidents++;
+      campaign.cargoIntegrity=Math.max(0,campaign.cargoIntegrity-12);
+      campaign.mistakes[q.id]=(campaign.mistakes[q.id]||0)+1;
+      const fired=showBeeResult(state.playerAnswer,false);
+      if(!fired)beep('shoot');
+      beep('wrong');
+      const hint=state.questionErrors===1?q.hints[0]:q.hints[1];
+      const hintLabel=state.questionErrors===1?'航線線索':'迷思排查';
+      modal('<h3>⚠️ 貨運任務遇到風險</h3><div class="mission-event"><b>即時後果</b><br>'+esc(missionConsequence(q))+'</div><p><b>'+hintLabel+'</b><br>'+esc(hint)+'</p><div class="notice">先修正這項決策，再繼續完成同一筆訂單。每題最多獲得兩次提示。</div><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn primary" id="retryDecision">修正決策，再試一次</button></div>');
+      document.getElementById('retryDecision').onclick=()=>{closeModal();state.playerAnswer=undefined;renderStudent();if(state.timeLeft>0)startTimer(false);else submitStudent(true)};
+      return;
+    }
+    const fired=showBeeResult(state.playerAnswer,correct);
+    if(!fired)beep('shoot');
+    beep(correct?'correct':'wrong');
+    finishStudentQuestion(q,state.playerAnswer,correct,false);
+  }
+  function showHint(q,level){
+    const text=level===1?q.hints[0]:q.hints[1];
+    clearInterval(state.timer);
+    modal('<h3>💡 '+(state.lang==='zh'?'航線提示':'Route Hint')+'</h3><p>'+esc(text)+'</p><div class="notice">'+esc(state.lang==='zh'?'想一想這項選擇會改變成本、交貨責任，還是風險移轉。':'Consider whether this choice changes costs, delivery responsibilities, or risk transfer.')+'</div><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn primary" id="hintClose">回到任務</button></div>');
+    document.getElementById('hintClose').onclick=()=>{closeModal();if(state.timeLeft>0)startTimer(false)};
+  }
+  function localQuestionIndex(session){
+    const questionIndex = QUESTIONS.findIndex(q => q.id === session?.questionId);
+    if (questionIndex >= 0) return questionIndex;
+    const fallback = Number(session?.questionIndex);
+    return Number.isInteger(fallback) && fallback >= 0 && fallback < QUESTIONS.length ? fallback : 0;
+  }
+  async function pollStudent(){if(state.screen!=='student'||state.offline||!state.session?.code||state.polling)return;state.polling=true;clearTimeout(state.pollTimer);try{const data=await api('/api/session/'+state.session.code);const serverLang=data.session?.language;if(serverLang&&serverLang!==state.lang){state.lang=serverLang;render()}if(data.session?.status==='playing'&&state.phase==='lobby'){state.phase='question';state.qIndex=localQuestionIndex(data.session);state.questionErrors=0;state.playerAnswer=undefined;renderStudent();applyLanguage();startTimer();state.polling=false;return}if(data.session?.status==='playing'&&state.phase==='waiting'&&localQuestionIndex(data.session)!==state.qIndex){state.qIndex=localQuestionIndex(data.session);state.playerAnswer=undefined;state.questionErrors=0;state.phase='question';renderStudent();applyLanguage();startTimer();state.polling=false;return}if(data.session?.status==='playing'&&state.phase==='question'&&localQuestionIndex(data.session)!==state.qIndex){state.qIndex=localQuestionIndex(data.session);state.playerAnswer=undefined;state.questionErrors=0;renderStudent();applyLanguage();startTimer();state.polling=false;return}}catch(_){}state.polling=false;state.pollTimer=setTimeout(pollStudent,2500)}
+  async function pollHostLobby(){if(state.screen!=='host'||state.phase!=='lobby'||state.offline||!state.session?.code)return;try{const data=await api('/api/session/'+state.session.code);state.session.players=data.players||[];const count=document.getElementById('playerCount');if(count)count.textContent=state.session.players.length;if(data.session?.status==='playing'){state.phase='question';state.qIndex=localQuestionIndex(data.session);render();startTimer();return}}catch(_){}setTimeout(pollHostLobby,2500)}
+  async function pollHostLive(){if(state.screen!=='host'||state.phase!=='question'||state.offline||!state.session?.code||state.hostPolling)return;state.hostPolling=true;clearTimeout(state.pollTimer);try{const data=await api('/api/session/'+state.session.code);state.responseCounts=Array.isArray(data.responseCounts)?data.responseCounts.map(n=>Number(n)||0):[0,0,0,0];state.scores=Object.fromEntries((data.players||[]).map(p=>[p.id,{name:p.nickname,score:Number(p.total_score)||0}]));const q=QUESTIONS[state.qIndex];const bars=document.getElementById('responseBars');if(bars&&q)bars.innerHTML=responseBars(q);const board=document.getElementById('leaderboard');if(board)board.innerHTML=leaderboardHtml()}catch(_){}finally{state.hostPolling=false;if(state.screen==='host'&&state.phase==='question'&&!state.offline)state.pollTimer=setTimeout(pollHostLive,1000)}}
+  function fetchClassResults(){if(state.offline||!state.session?.code||!state.session?.id)return Promise.reject(new Error('online_host_session_required'));return api('/api/session/'+encodeURIComponent(state.session.code)+'/results',{headers:{'X-Session-Owner':state.session.id}})}
+  function mapAttemptsByPlayer(data){const attemptsByPlayer=new Map();(data.attempts||[]).forEach(attempt=>{if(!attemptsByPlayer.has(attempt.player_id))attemptsByPlayer.set(attempt.player_id,new Map());attemptsByPlayer.get(attempt.player_id).set(attempt.question_id,attempt)});return attemptsByPlayer}
+  function renderHostReport(){disposeBeeArena();root.innerHTML='<section class="glass screen"><div class="stage-head"><div><div class="eyebrow">CLASS RESULTS</div><h2 style="font-size:35px;margin:5px 0">參與者成績統計</h2><p class="small">列出本次課堂所有參賽者；未作答者仍會保留在名單中。</p></div><div class="toolbar"><button class="btn gold" id="downloadClassResults">下載全班成績 Excel</button><button class="btn primary" id="againBtn">返回首頁</button></div></div><div id="classResultsStats" class="stats" style="margin:24px 0"><div class="empty">正在載入參與者成績…</div></div><div class="glass side-card" style="background:rgba(255,255,255,.035);overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:10px">排名</th><th style="padding:10px">參賽者</th><th style="padding:10px">總分</th><th style="padding:10px">已答題</th><th style="padding:10px">答對</th><th style="padding:10px">正確率</th></tr></thead><tbody id="classResultsRows"><tr><td colspan="6" class="empty">正在載入…</td></tr></tbody></table></div></section>';document.getElementById('downloadClassResults').onclick=downloadClassResults;document.getElementById('againBtn').onclick=()=>setScreen('home');fetchClassResults().then(data=>{const attemptsByPlayer=mapAttemptsByPlayer(data);const players=[...(data.players||[])].sort((a,b)=>(Number(b.total_score)||0)-(Number(a.total_score)||0));const answeredPlayers=players.filter(player=>(attemptsByPlayer.get(player.id)?.size||0)>0).length;const avgScore=players.length?Math.round(players.reduce((sum,player)=>sum+(Number(player.total_score)||0),0)/players.length):0;document.getElementById('classResultsStats').innerHTML='<div class="stat"><div class="value">'+players.length+'</div><div class="caption">參賽者</div></div><div class="stat"><div class="value">'+answeredPlayers+'</div><div class="caption">已作答</div></div><div class="stat"><div class="value">'+avgScore+'</div><div class="caption">平均總分</div></div>';document.getElementById('classResultsRows').innerHTML=players.map((player,index)=>{const answers=[...(attemptsByPlayer.get(player.id)?.values()||[])];const correct=answers.filter(answer=>Number(answer.is_correct)===1).length;const answered=answers.length;const accuracy=answered?Math.round(correct/answered*100)+'%':'—';return '<tr><td style="padding:10px;border-top:1px solid rgba(255,255,255,.08)">'+(index+1)+'</td><td style="padding:10px;border-top:1px solid rgba(255,255,255,.08)">'+esc(player.nickname)+'</td><td style="padding:10px;border-top:1px solid rgba(255,255,255,.08)">'+(Number(player.total_score)||0)+'</td><td style="padding:10px;border-top:1px solid rgba(255,255,255,.08)">'+answered+'/'+QUESTIONS.length+'</td><td style="padding:10px;border-top:1px solid rgba(255,255,255,.08)">'+correct+'</td><td style="padding:10px;border-top:1px solid rgba(255,255,255,.08)">'+accuracy+'</td></tr>'}).join('')||'<tr><td colspan="6" class="empty">目前沒有參賽者資料。</td></tr>';appendAddieClassEvaluation(data);}).catch(()=>{document.getElementById('classResultsStats').innerHTML='<div class="empty">無法載入成績；請確認此課堂已連線並檢查 Worker API。</div>';document.getElementById('classResultsRows').innerHTML=''})}
+  function renderReport(){disposeBeeArena();if(state.role==='host'){renderHostReport();return}const attempts=state.attempts;const total=attempts.length;const correct=attempts.filter(a=>a.correct).length;const byNode={n1:[],n2:[],n3:[]};attempts.forEach(a=>{const q=QUESTIONS.find(x=>x.id===a.questionId);if(q)byNode[q.nodeId].push(a)});const classExport=state.role==='host'?'<button class="btn gold" id="downloadClassResults">下載全班成績 Excel</button>':'';root.innerHTML='<section class="glass screen"><div class="stage-head"><div><div class="eyebrow">LEARNING REPORT</div><h2 style="font-size:35px;margin:5px 0">學習診斷報告</h2><p class="small">本報告根據作答正確率與錯題知識節點產生。</p></div><div class="toolbar">'+classExport+'<button class="btn" id="downloadCsv">下載 CSV</button><button class="btn primary" id="againBtn">重新開始</button></div></div><div class="stats" style="margin:24px 0"><div class="stat"><div class="value">'+correct+'/'+Math.max(total,QUESTIONS.length)+'</div><div class="caption">作答正確</div></div><div class="stat"><div class="value">'+(total?Math.round(correct/total*100):0)+'%</div><div class="caption">個人正確率</div></div><div class="stat"><div class="value">'+Object.values(state.scores).reduce((a,b)=>a+b.score,0)+'</div><div class="caption">總分</div></div><div class="stat"><div class="value">'+(state.campaign?.firstTryCorrect||0)+'/'+QUESTIONS.length+'</div><div class="caption">首次決策答對</div></div><div class="stat"><div class="value">'+correct+'/'+QUESTIONS.length+'</div><div class="caption">最後答對題數</div></div></div><div class="report">'+Object.entries(byNode).map(([id,arr])=>{const rate=arr.length?Math.round(arr.filter(a=>a.correct).length/arr.length*100):0;return '<div class="mastery-item"><div class="mastery-line"><span>'+esc(nodeText(id))+'</span><span style="color:'+(rate>=70?'var(--green)':'var(--gold)')+'">'+rate+'%</span></div><div class="progress" style="margin-top:12px"><span style="width:'+rate+'%;background:'+(rate>=70?'linear-gradient(90deg,#34d399,#4ade80)':'linear-gradient(90deg,#fbbf24,#fb7185)')+'"></span></div><p class="small" style="margin:10px 0 0">'+(rate>=70?'已具備基本精熟，可挑戰情境題。':'建議重練此知識點，特別注意常見迷思。')+'</p></div>'}).join('')+'</div><div class="glass side-card" style="margin-top:16px;background:rgba(255,255,255,.035)"><div class="eyebrow">REVIEW QUEUE</div><h3 style="margin:5px 0 12px">待複習題目</h3>'+(attempts.filter(a=>!a.correct).map(a=>{const q=QUESTIONS.find(x=>x.id===a.questionId);return '<div class="rank-row"><span class="rank-no">↻</span><span class="rank-name">'+esc(state.lang==='zh'?(q?.cn||a.questionId):(q?.en||a.questionId))+'</span><span class="small">'+esc(levelText(q?.level||''))+'</span></div>'}).join('')||'<div class="empty">目前沒有錯題，太棒了！</div>')+'</div></section>';document.getElementById('againBtn').onclick=()=>{state.optionEntryKey=null;state.optionEntryPending=false;state.qIndex=0;state.phase=state.role==='student'?'question':'lobby';state.attempts=[];state.scores={};state.playerAnswer=undefined;render();if(state.role==='student')startTimer()};document.getElementById('downloadCsv').onclick=downloadCsv;if(state.role==='host')document.getElementById('downloadClassResults').onclick=downloadClassResults}
+  async function downloadClassResults(){try{const data=await fetchClassResults();const attemptsByPlayer=mapAttemptsByPlayer(data);const players=[...(data.players||[])].sort((a,b)=>(Number(b.total_score)||0)-(Number(a.total_score)||0));const headers=['排名','參賽者','總分'];QUESTIONS.forEach((question,index)=>headers.push('第'+(index+1)+'題答案','第'+(index+1)+'題結果','第'+(index+1)+'題得分'));const xmlEscape=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');const cell=value=>{const numeric=typeof value==='number'&&Number.isFinite(value);return '<Cell><Data ss:Type="'+(numeric?'Number':'String')+'">'+xmlEscape(value)+'</Data></Cell>'};const rows=[headers,...players.map((player,index)=>{const answers=attemptsByPlayer.get(player.id)||new Map();const row=[index+1,player.nickname,Number(player.total_score)||0];QUESTIONS.forEach(question=>{const answer=answers.get(question.id);row.push(answer?LETTERS[Number(answer.answer_index)]||'':'',answer?(Number(answer.is_correct)?'答對':'答錯'):'未作答',answer?Number(answer.score_awarded)||0:0)});return row})];const worksheetRows=rows.map(row=>'<Row>'+row.map(cell).join('')+'</Row>').join('');const workbook='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="全班成績"><Table>'+worksheetRows+'</Table></Worksheet></Workbook>';const blob=new Blob(['\ufeff',workbook],{type:'application/vnd.ms-excel;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='國際貿易實務全班成績_'+(data.session?.code||state.session.code)+'.xls';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('已匯出 '+players.length+' 位參賽者的成績。')}catch(_){toast('成績下載失敗，請確認網路連線後再試。')}}
+  function downloadCsv(){const rows=[['question_id','node_id','correct','answer','time_seconds'],...state.attempts.map(a=>{const q=QUESTIONS.find(x=>x.id===a.questionId);return [a.questionId,q?.nodeId||'',a.correct?'yes':'no',LETTERS[a.answer]||'',a.time]})];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='國際貿易實務個人學習紀錄.csv';a.click();URL.revokeObjectURL(a.href)}
+  function modal(html){modalRoot.innerHTML='<div class="modal-backdrop"><div class="modal glass">'+html+'</div></div>'}function closeModal(){modalRoot.innerHTML=''}
+  window.addEventListener('keydown',event=>{
+    if(state.screen!=='student'||state.phase!=='question'||!document.querySelector('.scene3d.game-select-scene')||modalRoot.innerHTML)return;
+    if(event.target instanceof HTMLElement&&['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName))return;
+    if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key)){
+      event.preventDefault();
+      const current=Number.isInteger(state.playerAnswer)?state.playerAnswer:0;
+      const direction=['ArrowRight','ArrowDown'].includes(event.key)?1:-1;
+      state.playerAnswer=(current+direction+4)%4;
+      renderStudent();
+      return;
+    }
+    if(event.code==='Space'&&Number.isInteger(state.playerAnswer)){
+      event.preventDefault();
+      submitStudent(false);
+    }
+  });
+  window.toggleLanguage=async()=>{state.lang=state.lang==='zh'?'en':'zh';render();if(state.screen==='host'&&!state.offline&&state.session?.code){try{await api('/api/session/'+state.session.code+'/language',{method:'POST',body:JSON.stringify({language:state.lang})});}catch(_){toast('語言同步失敗：請確認 Worker 連線')}}};window.toggleMute=async()=>{await unlockAudio();state.muted=!state.muted;render();if(!state.muted){beep('click');toast(state.lang==='zh'?'音效已開啟':'Sound on')}};
+    const ADDIE_LEARNING_OBJECTIVES = {"zh":["分類海運費、保險費、進口關稅與港口費等進口成本，並依題目條件估算成本。","比較 EXW 與 DDP 的交貨義務、費用承擔和風險移轉，判斷運費付款安排。","依 FOB 與 FAS 情境指出交貨要求，以及風險由賣方移轉給買方的時點。"],"en":["Classify freight, insurance, import duty, and port charges as import costs, then estimate costs from the scenario.","Compare EXW and DDP delivery duties, cost responsibilities, and risk transfer, including freight payment arrangements.","Identify FOB and FAS delivery requirements and the point when risk transfers from seller to buyer."]};
+  function renderAddieDesignBrief(){
+    const heroCopy=document.querySelector('.hero-copy');
+    if(!heroCopy||heroCopy.querySelector('.addie-design-brief'))return;
+    const isEnglish=state.lang==='en';
+    const areas=Object.values(NODE_NAMES||{}).map(names=>isEnglish?(names[1]||names[0]):names[0]).filter(Boolean);
+    const list=areas.map(name=>'<li>'+esc(name)+'</li>').join('');
+    const objectiveList=(ADDIE_LEARNING_OBJECTIVES[isEnglish?'en':'zh']||ADDIE_LEARNING_OBJECTIVES.zh).map(objective=>'<li>'+esc(objective)+'</li>').join('');
+    const card=document.createElement('section');
+    card.className='addie-design-brief';
+    card.innerHTML=isEnglish
+      ?'<div class="addie-objective-heading"><b>Student learning objectives</b><span class="small">ADDIE teaching design</span></div><ul class="addie-node-list addie-objective-list">'+objectiveList+'</ul><p class="small addie-checkpoint">Suggested checkpoint is at least 80% final accuracy per focus area.</p><details class="addie-process"><summary>ADDIE classroom guide</summary><div class="addie-steps"><div class="addie-step"><b>Analyze</b>Elicit prior knowledge and common misconceptions before play.<ul class="addie-node-list">'+list+'</ul></div><div class="addie-step"><b>Design</b>Use the question stages to assess each listed objective. The suggested checkpoint is at least 80% final accuracy per focus area.</div><div class="addie-step"><b>Develop</b>Use the in-game hints, explanations, and review queue to address errors and support correction.</div><div class="addie-step"><b>Implement</b>Run an initial response round, pause between stages for a short explanation, then complete the arena.</div><div class="addie-step"><b>Evaluate</b>Compare first-response and final accuracy by focus area. Revisit any area below the suggested checkpoint.</div></div></details><p class="small addie-adjustment">The 80% checkpoint is a suggested starting point and can be adjusted to the course assessment standard.</p>'
+      :'<div class="addie-objective-heading"><b>學生學習目標</b><span class="small">ADDIE 教學設計</span></div><ul class="addie-node-list addie-objective-list">'+objectiveList+'</ul><p class="small addie-checkpoint">建議各知識區最後答對率至少達 80%。</p><details class="addie-process"><summary>ADDIE 課堂流程指引</summary><div class="addie-steps"><div class="addie-step"><b>A｜分析</b>課前了解學生對本局知識區的先備理解，記錄常見迷思。<ul class="addie-node-list">'+list+'</ul></div><div class="addie-step"><b>D｜設計</b>依分階段題目檢核上述學習目標，暫以各知識區最後答對率 80% 作為檢核線。</div><div class="addie-step"><b>D｜發展</b>運用遊戲內提示、解析與錯題複習，支援學生修正理解。</div><div class="addie-step"><b>I｜實施</b>先進行初答，每階段後安排簡短說理，再完成擂台。</div><div class="addie-step"><b>E｜評估</b>比較各知識區初答與最後答對率，低於檢核線的內容列入再教。</div></div></details><p class="small addie-adjustment">80% 是建議起始檢核線，可依課程評量標準調整。</p>';
+    const features=heroCopy.querySelector('.feature-list');
+    if(features)heroCopy.insertBefore(card,features);else heroCopy.appendChild(card);
+  }
+  const renderHomeBeforeAddie=renderHome;
+  renderHome=function(){renderHomeBeforeAddie.apply(this,arguments);renderAddieDesignBrief()};
+
+  function appendAddieIndividualEvaluation(){
+    if(state.role==='host'||!Array.isArray(state.attempts))return;
+    const report=document.querySelector('.screen');
+    if(!report||document.getElementById('addieIndividualEvaluation'))return;
+    const rows=Object.entries(NODE_NAMES||{}).map(([nodeId,names])=>{
+      const items=state.attempts.filter(attempt=>QUESTIONS.some(question=>question.id===attempt.questionId&&question.nodeId===nodeId));
+      if(!items.length)return '';
+      const initial=items.filter(attempt=>attempt.firstTryCorrect===true||(attempt.firstTryCorrect===undefined&&attempt.correct&&Number(attempt.hint||0)===0)).length;
+      const final=items.filter(attempt=>attempt.correct).length;
+      const initialRate=Math.round(initial/items.length*100);
+      const finalRate=Math.round(final/items.length*100);
+      const met=finalRate>=80;
+      const area=state.lang==='en'?(names[1]||names[0]):names[0];
+      const status=state.lang==='en'?(met?'Checkpoint met':'Review recommended'):(met?'達建議檢核線':'建議再教與複習');
+      return '<div class="addie-row"><span>'+esc(area)+' · '+(state.lang==='en'?'first':'初答')+' '+initialRate+'% / '+(state.lang==='en'?'final':'最後')+' '+finalRate+'%</span><span class="addie-status'+(met?' met':'')+'">'+status+'</span></div>';
+    }).join('');
+    if(!rows)return;
+    const panel=document.createElement('section');
+    panel.id='addieIndividualEvaluation';
+    panel.className='addie-evaluation';
+    panel.innerHTML=(state.lang==='en'?'<b>ADDIE Evaluation · learning checkpoints</b>':'<b>ADDIE 評估｜分知識區學習檢核</b>')+rows+(state.lang==='en'?'<p class="small">The 80% checkpoint is suggested and should be interpreted with the course objective and classroom evidence.</p>':'<p class="small">初答與最後答對率分開呈現，供教師判斷提示後修正情形；80% 為建議值，請搭配課程目標與課堂觀察解讀。</p>');
+    report.appendChild(panel);
+  }
+  const renderReportBeforeAddie=renderReport;
+  renderReport=function(){renderReportBeforeAddie.apply(this,arguments);appendAddieIndividualEvaluation()};
+
+  function appendAddieClassEvaluation(data){
+    const anchor=document.getElementById('classResultsStats');
+    if(!anchor||document.getElementById('addieClassEvaluation'))return;
+    const attempts=Array.isArray(data?.attempts)?data.attempts:[];
+    const rows=Object.entries(NODE_NAMES||{}).map(([nodeId,names])=>{
+      const questionIds=QUESTIONS.filter(question=>question.nodeId===nodeId).map(question=>question.id);
+      const answers=attempts.filter(attempt=>questionIds.includes(attempt.question_id));
+      if(!answers.length)return '';
+      const correct=answers.filter(attempt=>Number(attempt.is_correct)===1).length;
+      const rate=Math.round(correct/answers.length*100);
+      const met=rate>=80;
+      const area=state.lang==='en'?(names[1]||names[0]):names[0];
+      const status=state.lang==='en'?(met?'Checkpoint met':'Review recommended'):(met?'達建議檢核線':'建議再教與複習');
+      return '<div class="addie-row"><span>'+esc(area)+' · '+correct+'/'+answers.length+' ('+rate+'%)</span><span class="addie-status'+(met?' met':'')+'">'+status+'</span></div>';
+    }).join('');
+    if(!rows)return;
+    const panel=document.createElement('section');
+    panel.id='addieClassEvaluation';
+    panel.className='glass side-card addie-evaluation';
+    panel.innerHTML=(state.lang==='en'?'<b>ADDIE Evaluation · class performance by focus area</b>':'<b>ADDIE 評估｜全班知識區表現</b>')+rows+(state.lang==='en'?'<p class="small">Use the results to choose a focus area for reteaching or a transfer question.</p>':'<p class="small">教師可依全班表現選擇需要再教的知識區，並用新的情境題再次檢核。</p>');
+    anchor.insertAdjacentElement('afterend',panel);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
