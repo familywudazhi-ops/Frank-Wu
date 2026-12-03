@@ -49,16 +49,15 @@
     @media(max-width:500px){.vitality-hud{gap:9px;padding:9px 10px}.vitality-bee{font-size:27px}.vitality-heading{font-size:12px}}
     .host-vitality-preview{margin:14px 0}
 
-.bee-combat-scene{position:relative;overflow:hidden;margin:15px 0 18px;padding:13px 15px;border:1px solid rgba(255,190,55,.38);border-radius:17px;background:radial-gradient(ellipse at 20% 50%,rgba(255,190,55,.13),transparent 45%),linear-gradient(120deg,rgba(13,30,52,.94),rgba(25,22,45,.9));box-shadow:inset 0 0 25px rgba(255,179,37,.06)}
-.bee-combat-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#ffe6a0;font-size:12px;font-weight:900;letter-spacing:.04em}.bee-combat-heading strong{color:#fff5d6;font-size:13px}
-.bee-combat-stage{position:relative;height:84px;overflow:visible}.bee-flight-trail{position:absolute;left:calc(50% - 1px);top:2px;bottom:42px;width:2px;background:linear-gradient(180deg,transparent,rgba(255,203,67,.72));box-shadow:0 0 12px rgba(255,177,33,.45)}
-.bee-fighter{position:absolute;left:50%;bottom:0;z-index:2;display:grid;place-items:center;width:58px;height:54px;font-size:43px;transform:translateX(-50%) rotate(-90deg);filter:drop-shadow(0 0 8px rgba(255,194,54,.8));animation:beeHover .8s ease-in-out infinite}.bee-fighter:before,.bee-fighter:after{content:"";position:absolute;top:5px;width:15px;height:23px;border:1px solid rgba(215,248,255,.8);border-radius:90% 90% 55% 55%;background:linear-gradient(180deg,rgba(224,251,255,.8),rgba(116,210,247,.24));transform-origin:bottom center;animation:beeWingFlap .14s ease-in-out infinite alternate}.bee-fighter:before{left:15px;rotate:-28deg}.bee-fighter:after{right:15px;rotate:28deg}.bee-firepower{position:absolute;z-index:3;right:10px;bottom:9px;display:flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid rgba(255,190,55,.28);border-radius:999px;background:rgba(8,17,31,.72);white-space:nowrap}.bee-firepower i{display:block;width:11px;height:6px;border-radius:99px;background:linear-gradient(90deg,#fff6b1,#ff9b24);box-shadow:0 0 8px rgba(255,174,33,.75)}.bee-firepower span{margin-left:5px;color:#ffe6a0;font-size:11px;font-weight:900}
-.bee-combat-scene.firing{border-color:rgba(255,214,89,.9);box-shadow:0 0 24px rgba(255,164,32,.28),inset 0 0 30px rgba(255,178,44,.12)}.bee-combat-scene.firing .bee-fighter{animation:beeRecoil .55s ease-out}.bee-combat-hint{color:#c8d8ea;font-size:11px}.bee-projectile{position:fixed;z-index:9999;left:var(--start-x);top:var(--start-y);width:25px;height:8px;border-radius:99px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.95),#ffe971,#ff8b1f);box-shadow:0 0 7px #fff2a1,0 0 17px #ff9e23;animation:beeShotFlight .42s cubic-bezier(.16,.8,.3,1) var(--shot-delay) both}.answer.bee-impact{border-color:#ffd65a!important;box-shadow:0 0 0 2px rgba(255,214,90,.35),0 0 26px rgba(255,171,37,.72)!important;animation:beeImpact .42s ease-out}
-@keyframes beeHover{0%,100%{transform:translate(-50%,0) rotate(-90deg)}50%{transform:translate(-50%,-4px) rotate(-86deg)}}@keyframes beeWingFlap{to{scale:1 .55;opacity:.62}}@keyframes beeRecoil{0%,100%{transform:translate(-50%,0) rotate(-90deg)}28%{transform:translate(calc(-50% - 5px),0) rotate(-100deg)}60%{transform:translate(calc(-50% + 3px),-2px) rotate(-85deg)}}@keyframes beeShotFlight{0%{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(var(--shot-angle))}12%{opacity:1}100%{left:var(--end-x);top:var(--end-y);opacity:.3;transform:translate(-50%,-50%) scale(.85) rotate(var(--shot-angle))}}@keyframes beeImpact{50%{transform:scale(1.035)}}
-@media(max-width:560px){.bee-combat-scene{padding:10px 11px}.bee-combat-heading{font-size:10px}.bee-combat-heading strong{font-size:11px}.bee-firepower{gap:3px;padding:7px}.bee-firepower i{width:8px}.bee-fighter{width:48px;font-size:38px}.bee-flight-trail{left:40px}}
-@media(prefers-reduced-motion:reduce){.bee-fighter,.bee-fighter:before,.bee-fighter:after,.bee-combat-scene.firing .bee-fighter,.bee-projectile,.answer.bee-impact{animation:none!important}.bee-projectile{opacity:0}}
+
+.bee-combat-scene{height:clamp(245px,35vw,360px);position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(70,217,255,.28);margin:18px 0;background:radial-gradient(ellipse at 50% 10%,#183b63 0,#07111f 75%);box-shadow:inset 0 0 35px rgba(70,217,255,.08)}
+.bee3d-host{position:absolute;inset:0}.bee3d-host canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none}.bee3d-badge,.bee3d-firepower{position:absolute;z-index:3;top:12px;padding:7px 10px;border-radius:999px;background:rgba(4,12,24,.76);border:1px solid rgba(148,163,184,.24);color:#ddf8ff;font-size:11px;font-weight:900;letter-spacing:.04em;backdrop-filter:blur(8px)}.bee3d-badge{left:12px}.bee3d-firepower{right:12px;color:#ffe6a0}.bee3d-hint{position:absolute;z-index:3;left:12px;bottom:12px;padding:7px 10px;border-radius:999px;background:rgba(4,12,24,.76);color:#c5d7ed;font-size:11px;font-weight:800}.bee3d-fallback{position:absolute;inset:0;display:block;background:radial-gradient(ellipse at 50% 30%,rgba(70,217,255,.16),transparent 55%)}.bee3d-fallback.hidden{display:none}.bee3d-fallback .bee-fighter{position:absolute;left:50%;bottom:calc(33% - 27px);z-index:2;display:grid;place-items:center;width:58px;height:54px;font-size:43px;transform:translateX(-50%) rotate(-90deg);filter:drop-shadow(0 0 8px rgba(255,194,54,.8));animation:beeFallbackHover .8s ease-in-out infinite}.bee3d-fallback .bee-fighter:before,.bee3d-fallback .bee-fighter:after{content:"";position:absolute;top:5px;width:15px;height:23px;border:1px solid rgba(215,248,255,.8);border-radius:90% 90% 55% 55%;background:linear-gradient(180deg,rgba(224,251,255,.8),rgba(116,210,247,.24));transform-origin:bottom center;animation:beeFallbackWing .14s ease-in-out infinite alternate}.bee3d-fallback .bee-fighter:before{left:15px;rotate:-28deg}.bee3d-fallback .bee-fighter:after{right:15px;rotate:28deg}.bee3d-fallback .bee-firepower{position:absolute;right:10px;bottom:9px;display:flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid rgba(255,190,55,.28);border-radius:999px;background:rgba(8,17,31,.72);white-space:nowrap;color:#ffe6a0;font-size:11px;font-weight:900}.bee3d-fallback .bee-firepower i{display:block;width:11px;height:6px;border-radius:99px;background:linear-gradient(90deg,#fff6b1,#ff9b24);box-shadow:0 0 8px rgba(255,174,33,.75)}.bee-projectile{position:fixed;z-index:9999;left:var(--start-x);top:var(--start-y);width:25px;height:8px;border-radius:99px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.95),#ffe971,#ff8b1f);box-shadow:0 0 7px #fff2a1,0 0 17px #ff9e23;animation:beeShotFlight .42s cubic-bezier(.16,.8,.3,1) var(--shot-delay) both}.answer.bee-impact{border-color:#ffd65a!important;box-shadow:0 0 0 2px rgba(255,214,90,.35),0 0 26px rgba(255,171,37,.72)!important;animation:beeImpact .42s ease-out}.bee-combat-scene.firing{border-color:rgba(255,214,89,.9);box-shadow:0 0 24px rgba(255,164,32,.28),inset 0 0 30px rgba(255,178,44,.12)}
+@keyframes beeHover{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}@keyframes beeFallbackHover{0%,100%{transform:translate(-50%,0) rotate(-90deg)}50%{transform:translate(-50%,-4px) rotate(-90deg)}}@keyframes beeFallbackWing{to{scale:1 .55;opacity:.62}}@keyframes beeShotFlight{0%{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(var(--shot-angle))}12%{opacity:1}100%{left:var(--end-x);top:var(--end-y);opacity:.3;transform:translate(-50%,-50%) scale(.85) rotate(var(--shot-angle))}}@keyframes beeImpact{50%{transform:scale(1.035)}}
+@media(max-width:560px){.bee-combat-scene{height:245px}.bee3d-badge,.bee3d-firepower{top:9px;font-size:9px;padding:6px 8px}.bee3d-hint{left:8px;bottom:8px;font-size:9px}.bee3d-fallback .bee-fighter{width:48px;font-size:38px}}
+@media(prefers-reduced-motion:reduce){.bee-projectile,.answer.bee-impact,.bee3d-fallback .bee-fighter{animation:none!important}.bee-projectile{opacity:0}}
 </style>
   <meta name="teaching-design-model" content="ADDIE-aligned teaching design edition. The original source file is preserved.">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" onerror="window.__THREE_LOAD_FAILED=true"></script>
 </head>
 <body>
 <div class="app"><div class="shell">
@@ -107,48 +106,95 @@
   function setScreen(screen){state.screen=screen;render()}
   function render(){document.getElementById('languageBtn').textContent=state.lang==='zh'?'中文／English':'English／中文';document.getElementById('muteBtn').textContent=state.muted?'🔇 音效關':'🔊 音效開';if(state.screen==='home')renderHome();if(state.screen==='host')renderHost();if(state.screen==='student')renderStudent();if(state.screen==='report')renderReport();applyLanguage();if(state.screen==='host'&&state.phase==='lobby'&&!document.getElementById('hostQr')){const card=document.querySelector('.join-code')?.parentElement;if(card)card.insertAdjacentHTML('beforeend',qrHtml('hostQr'));}if(state.screen==='host'&&!state.offline)pollHostSession();if(state.screen==='student'&&!state.offline)pollStudent()}
   function applyLanguage(){const q=QUESTIONS[state.qIndex];if(!q)return;const title=document.querySelector('.q-text');const sub=document.querySelector('.q-en');if(title)title.textContent=state.lang==='zh'?q.cn:q.en;if(sub)sub.remove();const level=document.querySelector('.pill.gold')||document.querySelector('.student-header h2');if(level)level.textContent=levelText(q.level);const hostCount=document.querySelector('.question-stage .stage-head .pill');if(hostCount)hostCount.textContent=state.lang==='zh'?'階段 '+(Math.floor(state.qIndex/5)+1)+'／3 · 第 '+(state.qIndex+1)+'／'+QUESTIONS.length+' 題':'Stage '+(Math.floor(state.qIndex/5)+1)+' / 3 · Question '+(state.qIndex+1)+' / '+QUESTIONS.length;const hostTimerLabel=document.querySelector('.question-stage .stage-head .small');if(hostTimerLabel)hostTimerLabel.textContent=state.lang==='zh'?'倒數':'Time';const studentEyebrow=document.querySelector('.student-header .eyebrow');if(studentEyebrow)studentEyebrow.textContent=state.lang==='zh'?'階段 '+(Math.floor(state.qIndex/5)+1)+'／3 · 題目 '+(state.qIndex+1)+'／'+QUESTIONS.length:'STAGE '+(Math.floor(state.qIndex/5)+1)+' / 3 · QUESTION '+(state.qIndex+1)+' / '+QUESTIONS.length;const studentTimerLabel=document.querySelector('.student-header .small');if(studentTimerLabel)studentTimerLabel.textContent=state.lang==='zh'?'秒':'seconds';const hintBtn=document.getElementById('studentHint');if(hintBtn)hintBtn.textContent=state.lang==='zh'?'💡 提示':'💡 Hint';const submitBtn=document.getElementById('submitBtn');if(submitBtn)submitBtn.textContent=state.lang==='zh'?'送出答案':'Submit Answer';document.querySelectorAll('.qr-box .eyebrow').forEach(el=>el.textContent=state.lang==='zh'?'掃描加入':'SCAN TO JOIN');document.querySelectorAll('.qr-box .qr-note').forEach(el=>el.textContent=state.lang==='zh'?'學生掃描即可進入遊戲網頁':'Students scan to enter the game');document.querySelectorAll('.answer-text').forEach((el,i)=>{const option=q.options[i];if(option)el.textContent=state.lang==='zh'?option[0]:option[1]})}
+  function textSprite(text,color='#eaf8ff'){
+    const canvas=document.createElement('canvas');
+    canvas.width=256;canvas.height=112;
+    const context=canvas.getContext('2d');
+    context.fillStyle='rgba(5,14,28,.88)';
+    context.beginPath();context.roundRect(8,8,240,96,22);context.fill();
+    context.strokeStyle='rgba(116,221,255,.55)';context.lineWidth=3;context.stroke();
+    context.fillStyle=color;context.font='900 54px system-ui, sans-serif';context.textAlign='center';context.textBaseline='middle';context.fillText(text,128,56);
+    const texture=new THREE.CanvasTexture(canvas);
+    texture.colorSpace=THREE.SRGBColorSpace;
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
+    sprite.scale.set(1.25,.55,1);
+    return sprite;
+  }
+  function makeBee(){
+    const bee=new THREE.Group();
+    const gold=new THREE.MeshStandardMaterial({color:0xffc83d,roughness:.52});
+    const black=new THREE.MeshStandardMaterial({color:0x172033,roughness:.46});
+    const cream=new THREE.MeshStandardMaterial({color:0xf2fbff,transparent:true,opacity:.68,roughness:.24,side:THREE.DoubleSide});
+    const body=new THREE.Mesh(new THREE.SphereGeometry(.62,24,18),gold);
+    body.scale.set(.84,.72,1.12);body.position.z=-.08;body.castShadow=true;bee.add(body);
+    [-.34,.02,.38].forEach(z=>{
+      const stripe=new THREE.Mesh(new THREE.TorusGeometry(.39,.055,8,24),black);
+      stripe.rotation.y=Math.PI/2;stripe.position.set(0,0,z);stripe.scale.set(1,.92,1);bee.add(stripe);
+    });
+    const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),gold);
+    head.position.set(0,.12,.63);head.castShadow=true;bee.add(head);
+    [-1,1].forEach(side=>{
+      const eye=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),black);
+      eye.position.set(side*.23,.19,.85);bee.add(eye);
+      const wing=new THREE.Mesh(new THREE.SphereGeometry(.32,18,12),cream);
+      wing.scale.set(.72,.11,1.25);wing.position.set(side*.39,.5,-.05);wing.rotation.z=side*.24;wing.castShadow=true;bee.add(wing);
+      const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.34,8),black);
+      antenna.position.set(side*.14,.48,.72);antenna.rotation.z=side*-.4;bee.add(antenna);
+      const tip=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),black);
+      tip.position.set(side*.21,.64,.72);bee.add(tip);
+    });
+    const stinger=new THREE.Mesh(new THREE.ConeGeometry(.12,.38,10),black);
+    stinger.rotation.x=-Math.PI/2;stinger.position.set(0,-.02,-.72);bee.add(stinger);
+    const launcher=new THREE.Mesh(new THREE.CylinderGeometry(.12,.17,.42,10),new THREE.MeshStandardMaterial({color:0x23d7d1,metalness:.55,roughness:.3}));
+    launcher.rotation.x=Math.PI/2;launcher.position.set(0,-.17,.98);bee.add(launcher);
+    const muzzle=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,8,18),new THREE.MeshStandardMaterial({color:0xffd166,emissive:0x9a5710,emissiveIntensity:.5,metalness:.45}));
+    muzzle.position.set(0,-.17,1.2);bee.add(muzzle);
+    const muzzleFlash=new THREE.Mesh(new THREE.SphereGeometry(.4,14,12),new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.98,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
+    muzzleFlash.position.set(0,-.17,1.28);muzzleFlash.scale.set(1.1,1.1,2.5);muzzleFlash.visible=false;bee.add(muzzleFlash);
+    bee.userData.muzzleFlash=muzzleFlash;
+    bee.userData.wings=bee.children.filter(child=>child.geometry?.type==='SphereGeometry'&&child.scale.x<.8);
+    return bee;
+  }
+  let currencyBeeScene=null;
+  function disposeCurrencyBeeScene(){
+    if(!currencyBeeScene)return;
+    currencyBeeScene.renderer.setAnimationLoop(null);window.removeEventListener('resize',currencyBeeScene.resize);
+    currencyBeeScene.scene.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material){const list=Array.isArray(object.material)?object.material:[object.material];list.forEach(material=>{if(material.map)material.map.dispose();material.dispose()})}});
+    if(currencyBeeScene.renderer.domElement.parentNode)currencyBeeScene.renderer.domElement.remove();currencyBeeScene.renderer.dispose();currencyBeeScene=null;
+  }
+  function initCurrencyBeeScene(){
+    disposeCurrencyBeeScene();const host=document.getElementById('bee3dHost');const fallback=document.getElementById('bee3dFallback');if(!host)return;
+    if(!window.THREE){fallback?.classList.remove('hidden');return}
+    const THREE=window.THREE;let renderer=null;let scene=null;
+    try{
+      const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);scene=new THREE.Scene();scene.background=new THREE.Color(0x07111f);scene.fog=new THREE.Fog(0x07111f,13,28);
+      const camera=new THREE.PerspectiveCamera(42,width/height,.1,60);camera.position.set(0,6.7,11.5);camera.lookAt(0,.6,-.25);
+      renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(width,height);renderer.outputColorSpace=THREE.SRGBColorSpace;host.insertBefore(renderer.domElement,host.firstChild);fallback?.classList.add('hidden');
+      scene.add(new THREE.HemisphereLight(0xbfeaff,0x17213b,2.2));const keyLight=new THREE.DirectionalLight(0xffe3a0,3.1);keyLight.position.set(-4,8,5);keyLight.castShadow=true;scene.add(keyLight);const rimLight=new THREE.PointLight(0x31d9ff,18,18);rimLight.position.set(5,3,-3);scene.add(rimLight);
+      const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x08172a,metalness:.34,roughness:.64}));floor.rotation.x=-Math.PI/2;floor.position.y=-.22;floor.receiveShadow=true;scene.add(floor);
+      const platform=new THREE.Mesh(new THREE.CylinderGeometry(4.7,4.7,.28,6),new THREE.MeshStandardMaterial({color:0x15294a,metalness:.42,roughness:.4,emissive:0x071527}));platform.position.y=-.08;platform.rotation.y=Math.PI/6;platform.receiveShadow=true;platform.castShadow=true;scene.add(platform);
+      const gateTargets=[],gateRings=[];[-2.7,-.9,.9,2.7].forEach((x,index)=>{const target=new THREE.Vector3(x,1.5,-2.2);gateTargets.push(target);const ring=new THREE.Mesh(new THREE.TorusGeometry(.43,.065,10,32),new THREE.MeshStandardMaterial({color:0xffd166,emissive:0x8a4f12,emissiveIntensity:.6,metalness:.35,roughness:.35}));ring.position.copy(target);scene.add(ring);gateRings.push(ring);const label=textSprite(['A','B','C','D'][index],'#fff1bf');label.position.set(x,1.5,-2.12);label.scale.set(.38,.38,1);scene.add(label)});
+      const bee=makeBee();bee.position.set(0,.58,3.1);bee.rotation.y=Math.PI;scene.add(bee);let elapsed=0,targetYaw=Math.PI;const startTime=performance.now();
+      const resize=()=>{if(!currencyBeeScene||currencyBeeScene.renderer!==renderer)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
+      currencyBeeScene={scene,camera,renderer,bee,gateTargets,gateRings,resize,fireAt(index){if(index<0||index>3)return;const direction=gateTargets[index].clone().sub(bee.position).normalize();targetYaw=Math.atan2(direction.x,direction.z);bee.userData.flashUntil=elapsed+.56;bee.userData.recoilUntil=elapsed+.78;const muzzle=bee.position.clone().add(new THREE.Vector3(0,-.17,1.2).applyAxisAngle(new THREE.Vector3(0,1,0),targetYaw));muzzle.project(camera);const rect=host.getBoundingClientRect();return{x:rect.left+(muzzle.x+1)*.5*rect.width,y:rect.top+(-muzzle.y+1)*.5*rect.height}}};window.addEventListener('resize',resize);
+      renderer.setAnimationLoop(()=>{elapsed=(performance.now()-startTime)*.001;bee.position.y=.58+Math.sin(elapsed*3.2)*.075;bee.position.z=3.1+(elapsed<(bee.userData.recoilUntil||0)?.12:0);bee.rotation.y+=((targetYaw-bee.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*.12;bee.userData.wings.forEach((wing,index)=>{wing.rotation.z=(index%2?1:-1)*(.22+Math.sin(elapsed*24)*.52)});const flash=bee.userData.muzzleFlash;const remaining=(bee.userData.flashUntil||0)-elapsed;flash.visible=remaining>0;if(flash.visible){const pulse=1+Math.sin((.56-remaining)*72)*.55;flash.scale.set(1.55*pulse,1.55*pulse,3.5*pulse)}gateRings.forEach((ring,index)=>{ring.rotation.z=elapsed*.25+index*.18});renderer.render(scene,camera)});
+    }catch(_){if(renderer){if(renderer.domElement.parentNode)renderer.domElement.remove();renderer.dispose()}fallback?.classList.remove('hidden');currencyBeeScene=null}
+  }
   function beeCombatHtml() {
-    const isEnglish = state.lang === 'en';
-    const title = isEnglish ? 'FIVE-SHOT BEE FIREPOWER' : '蜂蜂五連發火力';
-    const hint = isEnglish ? 'Select an answer to launch the bee volley.' : '選擇答案，蜂蜂立即連發射擊。';
-    return '<div class="bee-combat-scene" id="beeCombatScene"><div class="bee-combat-heading"><span>BUZZYBEE · COMBAT MODE</span><strong>' + title + '</strong></div><div class="bee-combat-stage"><div class="bee-flight-trail" aria-hidden="true"></div><div class="bee-fighter" role="img" aria-label="Buzzybee 蜂蜂">🐝</div><div class="bee-firepower" aria-label="Five-shot firepower">' + Array.from({length:5},()=>'<i aria-hidden="true"></i>').join('') + '<span>×5</span></div></div><div class="bee-combat-hint">' + hint + '</div></div>';
+    const isEnglish=state.lang==='en';
+    const hint=isEnglish?'Buzzybee 3D sits below the answers and fires upward.':'Buzzybee 3D 蜂蜂在答案下方，朝上十連射。';
+    return '<div class="bee-combat-scene" id="beeCombatScene" role="group" aria-label="Buzzybee 3D shooter"><div class="bee3d-host" id="bee3dHost"><div class="bee3d-fallback hidden" id="bee3dFallback"><div class="bee-fighter" role="img" aria-label="Buzzybee">🐝</div><div class="bee-firepower">'+Array.from({length:10},()=>'<i aria-hidden="true"></i>').join('')+' ×10</div></div></div><div class="bee3d-badge">🐝 BUZZYBEE 3D · MONETARY ARENA</div><div class="bee3d-firepower">'+(isEnglish?'TEN-SHOT FIREPOWER ×10':'十連射火力 ×10')+'</div><div class="bee3d-hint">'+hint+'</div></div>';
   }
-  function fireBeeVolley(answerIndex) {
-    const stage = document.getElementById('beeCombatScene');
-    const bee = stage?.querySelector('.bee-fighter');
-    const target = document.querySelector('[data-student-answer="' + answerIndex + '"],[data-host-answer="' + answerIndex + '"]');
-    if (!stage || !bee || !target || answerIndex < 0) return;
-    const beeRect = bee.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    const startX = beeRect.left + beeRect.width * .5;
-    const startY = beeRect.top + beeRect.height * .08;
-    const endX = targetRect.left + targetRect.width * .5;
-    const endY = targetRect.top + targetRect.height * .5;
-    const angle = Math.atan2(endY - startY, endX - startX) * 180 / Math.PI;
-    stage.classList.remove('firing');
-    void stage.offsetWidth;
-    stage.classList.add('firing');
-    beep('shoot');
-    for (let shot = 0; shot < 5; shot++) {
-      const projectile = document.createElement('span');
-      projectile.className = 'bee-projectile';
-      projectile.setAttribute('aria-hidden', 'true');
-      projectile.style.setProperty('--start-x', startX + 'px');
-      projectile.style.setProperty('--start-y', startY + 'px');
-      projectile.style.setProperty('--end-x', endX + 'px');
-      projectile.style.setProperty('--end-y', endY + 'px');
-      projectile.style.setProperty('--shot-angle', angle + 'deg');
-      projectile.style.setProperty('--shot-delay', shot * 55 + 'ms');
-      document.body.appendChild(projectile);
-      window.setTimeout(() => projectile.remove(), 470 + shot * 55);
-    }
-    window.setTimeout(() => {
-      target.classList.add('bee-impact');
-      window.setTimeout(() => target.classList.remove('bee-impact'), 420);
-      stage.classList.remove('firing');
-    }, 500);
+  function fireBeeVolley(answerIndex,revealAnswer=false) {
+    const stage=document.getElementById('beeCombatScene');const target=document.querySelector('[data-student-answer="'+answerIndex+'"],[data-host-answer="'+answerIndex+'"]');
+    if(!stage||!target||answerIndex<0)return;
+    const stageRect=stage.getBoundingClientRect();const muzzle=currencyBeeScene?.fireAt(answerIndex,revealAnswer);const fallbackBee=stage.querySelector('.bee-fighter');const fallbackRect=fallbackBee?.getBoundingClientRect();
+    const startX=muzzle?.x??(fallbackRect?fallbackRect.left+fallbackRect.width*.5:stageRect.left+stageRect.width*.5);const startY=muzzle?.y??(fallbackRect?fallbackRect.top+fallbackRect.height*.08:stageRect.top+stageRect.height*.78);
+    const targetRect=target.getBoundingClientRect();const endX=targetRect.left+targetRect.width*.5;const endY=targetRect.top+targetRect.height*.5;const angle=Math.atan2(endY-startY,endX-startX)*180/Math.PI;
+    stage.classList.remove('firing');void stage.offsetWidth;stage.classList.add('firing');beep('shoot');
+    for(let shot=0;shot<10;shot++){const projectile=document.createElement('span');projectile.className='bee-projectile';projectile.setAttribute('aria-hidden','true');projectile.style.setProperty('--start-x',startX+'px');projectile.style.setProperty('--start-y',startY+'px');projectile.style.setProperty('--end-x',endX+'px');projectile.style.setProperty('--end-y',endY+'px');projectile.style.setProperty('--shot-angle',angle+'deg');projectile.style.setProperty('--shot-delay',shot*38+'ms');document.body.appendChild(projectile);window.setTimeout(()=>projectile.remove(),470+shot*38)}
+    window.setTimeout(()=>{target.classList.add('bee-impact');window.setTimeout(()=>target.classList.remove('bee-impact'),420);stage.classList.remove('firing')},560);
   }
-
   function hostVitalityPreviewHtml() {
     const note = state.lang === 'en'
       ? 'Each learner starts at 70%. Individual vitality changes on the student device.'
@@ -156,7 +202,7 @@
     return '<div class="host-vitality-preview">' + vitalityHudHtml(70) + '<div class="small" style="margin-top:6px">' + note + '</div></div>';
   }
 
-  function renderHome(){root.innerHTML='<section class="hero"><div class="glass hero-copy"><div class="eyebrow">CURRENCY SYSTEMS AND FX GAME</div><h1>國際貨幣制度<br><span style="color:var(--cyan)">搶答擂台</span></h1><p>15 題分三階段，從金本位與布雷敦森林制度，進入現代匯率分類及三元悖論，最後應用於進口成本與企業避險。教師可主持課堂，學生可用個人裝置作答，蜂蜂會依答題結果恢復或消耗活力。</p>'+vitalityHudHtml(70)+'<div class="feature-list"><button class="feature interactive" type="button" data-feature-action="student"><b>⚡ 個人同步作答</b>每位同學使用自己的裝置，獨立累積分數。</button><button class="feature interactive" type="button" data-feature-action="language"><b>🌐 中英文切換</b>題目與選項提供中英文版本。</button><button class="feature interactive" type="button" data-feature-action="sound"><b>🔊 即時音效</b>倒數、答對與答錯都有聲音回饋。</button><button class="feature interactive" type="button" data-feature-action="report"><b>📊 個人學習診斷</b>完成後查看知識點表現與錯題。</button></div></div><div class="glass setup-card"><div><div class="eyebrow">START A LIVE QUIZ</div><h2 style="font-size:26px;margin:8px 0 20px">選擇使用方式</h2><div class="mode-tabs"><button class="mode-tab active" id="hostMode">教師主持</button><button class="mode-tab" id="studentMode">學生加入</button></div><div id="homeForm"></div></div><div class="notice" style="margin-top:18px">可用單機示範預覽。多裝置同步需使用可用的 Cloudflare Worker API 與 D1。</div></div></section>';
+  function renderHome(){disposeCurrencyBeeScene();root.innerHTML='<section class="hero"><div class="glass hero-copy"><div class="eyebrow">CURRENCY SYSTEMS AND FX GAME</div><h1>國際貨幣制度<br><span style="color:var(--cyan)">搶答擂台</span></h1><p>15 題分三階段，從金本位與布雷敦森林制度，進入現代匯率分類及三元悖論，最後應用於進口成本與企業避險。教師可主持課堂，學生可用個人裝置作答，蜂蜂會依答題結果恢復或消耗活力。</p>'+vitalityHudHtml(70)+'<div class="feature-list"><button class="feature interactive" type="button" data-feature-action="student"><b>⚡ 個人同步作答</b>每位同學使用自己的裝置，獨立累積分數。</button><button class="feature interactive" type="button" data-feature-action="language"><b>🌐 中英文切換</b>題目與選項提供中英文版本。</button><button class="feature interactive" type="button" data-feature-action="sound"><b>🔊 即時音效</b>倒數、答對與答錯都有聲音回饋。</button><button class="feature interactive" type="button" data-feature-action="report"><b>📊 個人學習診斷</b>完成後查看知識點表現與錯題。</button></div></div><div class="glass setup-card"><div><div class="eyebrow">START A LIVE QUIZ</div><h2 style="font-size:26px;margin:8px 0 20px">選擇使用方式</h2><div class="mode-tabs"><button class="mode-tab active" id="hostMode">教師主持</button><button class="mode-tab" id="studentMode">學生加入</button></div><div id="homeForm"></div></div><div class="notice" style="margin-top:18px">可用單機示範預覽。多裝置同步需使用可用的 Cloudflare Worker API 與 D1。</div></div></section>';
     const form=document.getElementById('homeForm');form.innerHTML='<label class="label">教師名稱（選填）</label><input id="teacherName" class="field" placeholder="例如：授課教師" value=""> <div style="height:12px"></div><label class="label">Worker API Base（線上同步用）</label><input id="apiBase" class="field" placeholder="https://your-worker.example.workers.dev" value="'+esc(state.apiBase)+'"><div style="height:16px"></div><button class="btn primary" style="width:100%;padding:14px" id="startHost">建立線上課堂 →</button><div style="height:10px"></div><button class="btn ghost" style="width:100%" id="previewBtn">先玩單機示範</button><div style="height:10px"></div><button class="btn ghost" style="width:100%" id="soundTest">🔊 測試音效</button>';
     document.querySelector('.setup-card').insertAdjacentHTML('beforeend',qrHtml('homeQr'));
     document.querySelectorAll('[data-feature-action]').forEach(button=>{const activate=()=>{const action=button.dataset.featureAction;if(action==='student'){state.role='student';renderHome();document.getElementById('studentMode').classList.add('active');document.getElementById('hostMode').classList.remove('active');toast('已切換至學生加入');}if(action==='language')window.toggleLanguage();if(action==='sound')testSound();if(action==='report')toast('完成作答後，系統會自動產生個人學習診斷報告。')};button.onclick=activate;button.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate()}}});
@@ -178,10 +224,10 @@
     const changeText = isEnglish ? 'Correct +8 · Incorrect −12 · Timeout −16' : '答對 +8 · 答錯 −12 · 逾時 −16';
     return '<div class="vitality-hud' + (vitality <= 30 ? ' low' : '') + '" aria-label="' + label + '"><span class="vitality-bee" aria-hidden="true">🐝</span><div class="vitality-content"><div class="vitality-heading"><b>' + label + '</b><span>' + vitality + '%</span></div><div class="vitality-track" role="progressbar" aria-label="' + label + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + vitality + '"><span style="width:' + vitality + '%"></span></div><div class="vitality-note">' + changeText + '</div></div></div>';
   }
-  function renderHost(){const q=QUESTIONS[state.qIndex];if(state.phase==='lobby'){root.innerHTML='<section class="glass screen"><div class="stage-head"><div><div class="eyebrow">HOST LOBBY</div><h2 style="font-size:34px;margin:6px 0">準備開始全班搶答</h2><p class="small">請把加入碼投影給全班，學生在手機輸入後即可加入。</p></div><button class="btn danger" id="homeBtn">離開課堂</button></div><div class="grid two" style="margin-top:24px"><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">JOIN CODE</div><div class="join-code">'+esc(state.session?.code||'------')+'</div><div class="qr-note">學生開啟同一個遊戲頁面，選擇「學生加入」</div></div><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">CLASSROOM STATUS</div><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div><div class="stat"><div class="value">15</div><div class="caption">本局題目</div></div></div><div class="notice" style="margin-top:16px">建議：先說明每題有 20 秒，答案會在倒數結束後一起公布。</div></div></div>'+hostVitalityPreviewHtml()+'<div style="display:flex;gap:10px;justify-content:center;margin-top:26px"><button class="btn primary" style="padding:15px 28px" id="beginQuiz">開始第一題 →</button></div></section>';document.getElementById('beginQuiz').onclick=startQuiz;document.getElementById('homeBtn').onclick=()=>{clearInterval(state.timer);setScreen('home')};return}
+  function renderHost(){disposeCurrencyBeeScene();const q=QUESTIONS[state.qIndex];if(state.phase==='lobby'){root.innerHTML='<section class="glass screen"><div class="stage-head"><div><div class="eyebrow">HOST LOBBY</div><h2 style="font-size:34px;margin:6px 0">準備開始全班搶答</h2><p class="small">請把加入碼投影給全班，學生在手機輸入後即可加入。</p></div><button class="btn danger" id="homeBtn">離開課堂</button></div><div class="grid two" style="margin-top:24px"><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">JOIN CODE</div><div class="join-code">'+esc(state.session?.code||'------')+'</div><div class="qr-note">學生開啟同一個遊戲頁面，選擇「學生加入」</div></div><div class="side-card glass" style="background:rgba(255,255,255,.035)"><div class="eyebrow">CLASSROOM STATUS</div><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div><div class="stat"><div class="value">15</div><div class="caption">本局題目</div></div></div><div class="notice" style="margin-top:16px">建議：先說明每題有 20 秒，答案會在倒數結束後一起公布。</div></div></div>'+hostVitalityPreviewHtml()+'<div style="display:flex;gap:10px;justify-content:center;margin-top:26px"><button class="btn primary" style="padding:15px 28px" id="beginQuiz">開始第一題 →</button></div></section>';document.getElementById('beginQuiz').onclick=startQuiz;document.getElementById('homeBtn').onclick=()=>{clearInterval(state.timer);setScreen('home')};return}
     if(state.phase==='report'){renderReport();return}
     root.innerHTML='<section class="host-layout"><div class="glass screen question-stage"><div class="stage-head"><div><span class="pill">第 '+(state.qIndex+1)+'／'+QUESTIONS.length+' 題</span> <span class="pill gold">'+esc(levelText(q.level))+'</span></div><div style="display:flex;align-items:center;gap:10px"><span class="small">倒數</span><span class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer>'+state.timeLeft+'</span></div></div>'+hostVitalityPreviewHtml()+sceneHtml(q)+'<div><h2 class="q-text">'+esc(state.lang==='zh'?q.cn:q.en)+'</h2></div><div class="answers">'+q.options.map((o,i)=>'<button class="answer '+(state.showAnswer?(i===q.correct?'correct':'dim'):'')+'" data-host-answer="'+i+'"><span class="letter">'+LETTERS[i]+'</span><span class="answer-text">'+esc(state.lang==='zh'?o[0]:o[1])+'</span></button>').join('')+'</div>'+beeCombatHtml()+'<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn" id="hintBtn">💡 顯示提示</button><button class="btn gold" id="revealBtn">公布答案</button></div></div><aside class="side-stack"><div class="glass side-card"><div class="eyebrow">CLASSROOM STATUS</div><h3 style="margin:5px 0 15px">個人參與狀態</h3><div class="stats" style="margin-top:12px"><div class="stat"><div class="value" id="playerCount">'+(state.session?.players?.length||0)+'</div><div class="caption">已加入學生</div></div></div><div class="small" style="margin-top:12px">學生各自作答與計分，排行榜會依 Worker 回傳的個人分數更新。</div><div class="glass side-card"><div class="eyebrow">LEADERBOARD</div><h3 style="margin:5px 0 10px">即時排行榜</h3><div id="leaderboard">'+leaderboardHtml()+'</div></div></aside></section>';
-    document.querySelectorAll('[data-host-answer]').forEach(b=>b.onclick=revealHost);
+    initCurrencyBeeScene();document.querySelectorAll('[data-host-answer]').forEach(b=>b.onclick=revealHost);
     if(state.showAnswer){
       const revealButton=document.getElementById('revealBtn');
       if(revealButton){revealButton.textContent=state.lang==='zh'?'答案已公布':'Answer revealed';revealButton.disabled=true}
@@ -208,7 +254,7 @@
     fireBeeVolley(QUESTIONS[state.qIndex].correct);
   }
   function nextQuestion(){state.qIndex++;state.hintStep=0;state.showAnswer=false;state.phase='question';render();startTimer();if(!state.offline)api('/api/session/'+state.session.code+'/advance',{method:'POST',body:JSON.stringify({questionId:QUESTIONS[state.qIndex].id})}).catch(()=>{})}
-  function renderStudent(){window.requestAnimationFrame(()=>window.scrollTo(0,0));
+  function renderStudent(){disposeCurrencyBeeScene();window.requestAnimationFrame(()=>window.scrollTo(0,0));
     const q=QUESTIONS[state.qIndex];
     if(state.phase==='lobby'){
       root.innerHTML='<section class="student-shell glass screen"><div class="student-header"><div><div class="eyebrow">STUDENT PLAYER</div><p style="font-size:28px;margin:5px 0">等待老師開始</p></div><span class="pill">'+esc(state.player?.name||'學生')+'</span></div><div class="join-code" style="margin-top:55px">'+esc(state.session?.code||'------')+'</div><p class="qr-note">已加入課堂，請等待教師開始第一題。</p></section>';
@@ -224,7 +270,7 @@
     }
     const selected=state.playerAnswer;
     root.innerHTML='<section class="student-shell glass screen"><div class="student-header"><div><div class="eyebrow">'+(state.lang==='zh'?'題目 '+(state.qIndex+1)+'／'+QUESTIONS.length:'QUESTION '+(state.qIndex+1)+' / '+QUESTIONS.length)+'</div><h2 style="font-size:25px;margin:5px 0">'+esc(levelText(q.level))+'</h2></div><div style="text-align:right"><div class="timer '+(state.timeLeft<=5?'danger':'')+'" data-timer style="font-size:40px">'+state.timeLeft+'</div><div class="small">'+(state.lang==='zh'?'秒':'seconds')+'</div></div></div>'+vitalityHudHtml()+'<h2 class="q-text" style="font-size:clamp(22px,5vw,30px);line-height:1.3;margin:14px 0">'+esc(state.lang==='zh'?q.cn:q.en)+'</h2>'+sceneHtml(q)+'<div class="answers" style="margin-top:20px">'+q.options.map((option,index)=>'<button class="answer student-answer '+(selected===index?'selected':'')+'" data-student-answer="'+index+'"><span class="letter">'+LETTERS[index]+'</span><span class="answer-text">'+esc(state.lang==='zh'?option[0]:option[1])+'</span></button>').join('')+'</div>'+beeCombatHtml()+'<div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:17px"><button class="btn" id="studentHint">💡 Hint</button><button class="btn primary" id="submitBtn" '+(selected===undefined?'disabled':'')+'>'+ (state.lang==='zh'?'送出答案':'Submit Answer')+'</button></div><div class="small" style="margin-top:12px">'+(state.lang==='zh'?'送出後會顯示解析；線上課堂請等待教師進入下一題。':'After submission, review the explanation. In a live class, wait for the teacher to advance.')+'</div></section>';
-    document.querySelectorAll('[data-student-answer]').forEach(button=>button.onclick=()=>{
+    initCurrencyBeeScene();document.querySelectorAll('[data-student-answer]').forEach(button=>button.onclick=()=>{
       state.playerAnswer=Number(button.dataset.studentAnswer);
       beep('click');
       renderStudent();
@@ -332,7 +378,7 @@
     state.hostPolling=false;
     if(state.screen==='host'&&!state.offline)state.pollTimer=setTimeout(pollHostSession,2500);
   }
-  function renderReport(){
+  function renderReport(){disposeCurrencyBeeScene();
     if(state.role==='host'){
       const players=state.session?.players||[];
       root.innerHTML='<section class="glass screen"><div class="stage-head"><div><div class="eyebrow">CLASS LEADERBOARD</div><h2 style="font-size:35px;margin:5px 0">個人擂台排行榜</h2><p class="small">每位學生依自己的答題正確度與作答速度累積分數。</p></div><div class="toolbar"><button class="btn primary" id="againBtn">返回首頁</button></div></div><div class="stats" style="margin:24px 0"><div class="stat"><div class="value" id="playerCount">'+players.length+'</div><div class="caption">參與學生</div></div><div class="stat"><div class="value">'+QUESTIONS.length+'</div><div class="caption">題目總數</div></div></div><div class="glass side-card" style="background:rgba(255,255,255,.035)"><div class="eyebrow">INDIVIDUAL SCORES</div><h3 style="margin:5px 0 10px">個人累積分數</h3><div id="leaderboard">'+leaderboardHtml()+'</div><p class="small" style="margin-top:12px">學生可在自己的裝置查看知識點診斷與錯題。教師端排行榜顯示 Worker 回傳的個人總分。</p></div></section>';
