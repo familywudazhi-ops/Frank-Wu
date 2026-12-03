@@ -529,7 +529,7 @@
     render();
   }
   function nextQuestion(){state.qIndex++;state.hintStep=0;state.showAnswer=false;state.revealShotFired=false;state.phase='question';render();startTimer();if(!state.offline)api('/api/session/'+state.session.code+'/advance',{method:'POST',body:JSON.stringify({questionId:QUESTIONS[state.qIndex].id})}).catch(()=>{})}
-  function renderStudent(){
+  function renderStudent(){window.requestAnimationFrame(()=>window.scrollTo(0,0));
     disposeBeeArena();
     const q=QUESTIONS[state.qIndex];
     if(state.phase==='lobby'){
