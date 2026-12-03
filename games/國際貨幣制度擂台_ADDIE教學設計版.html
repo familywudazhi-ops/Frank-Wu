@@ -93,6 +93,7 @@
   function esc(value){return String(value??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
   function t(cn,en){return state.lang==='zh'?cn:en;}
   function levelText(level){const parts=String(level||'').split(' / ');return state.lang==='zh'?parts[0]:parts[parts.length-1];}
+  function languageText(text){const parts=String(text||'').split(' / ');return state.lang==='zh'?parts[0]:parts.length>1?parts.slice(1).join(' / '):parts[0]}
   function nodeText(id){const parts=NODE_NAMES[id]||['',''];return state.lang==='zh'?parts[0]:parts[1];}
   function toast(msg){toastRoot.innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(()=>toastRoot.innerHTML='',2600);}
   async function unlockAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;if(!state.audioContext)state.audioContext=new C();if(state.audioContext.state==='suspended')await state.audioContext.resume();state.soundUnlocked=state.audioContext.state==='running';return state.soundUnlocked}catch(_){return false}}
@@ -252,7 +253,7 @@
     if(!state.offline)api('/api/session/'+state.session.code+'/answer',{method:'POST',body:JSON.stringify({playerId:state.player.id,questionId:q.id,answer,responseTimeMs:(20-state.timeLeft)*1000})}).catch(()=>{});
     const resultTitle=auto&&answer<0?'⏰ '+(state.lang==='zh'?'時間到':'Time is up'):correct?'✅ '+(state.lang==='zh'?'答對了！':'Correct!'):'📘 '+(state.lang==='zh'?'看看解析':'Review the explanation');
     const vitalityText=state.lang==='zh'?'🐝 蜂蜂活力 '+(vitalityChange>0?'+':'')+vitalityChange+'% · 目前 '+state.vitality+'%' : '🐝 Bee vitality '+(vitalityChange>0?'+':'')+vitalityChange+'% · now '+state.vitality+'%';
-    modal('<h3>'+resultTitle+'</h3><p>'+esc(auto&&answer<0?(state.lang==='zh'?'本題未作答，仍會記錄為錯題。':'No answer was submitted. This item is recorded as incorrect.'):correct?q.explain:q.hints[0])+'</p><div class="notice" style="margin-top:12px">'+esc(q.explain)+'</div><div class="vitality-result">'+vitalityText+'</div><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn primary" id="closeResult">'+(state.qIndex===QUESTIONS.length-1?(state.lang==='zh'?'查看學習報告':'View report'):(state.lang==='zh'?'繼續':'Continue'))+'</button></div>');
+    modal('<h3>'+resultTitle+'</h3><p>'+esc(auto&&answer<0?(state.lang==='zh'?'本題未作答，仍會記錄為錯題。':'No answer was submitted. This item is recorded as incorrect.'):correct?languageText(q.explain):languageText(q.hints[0]))+'</p><div class="notice" style="margin-top:12px">'+esc(languageText(q.explain))+'</div><div class="vitality-result">'+vitalityText+'</div><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn primary" id="closeResult">'+(state.qIndex===QUESTIONS.length-1?(state.lang==='zh'?'查看學習報告':'View report'):(state.lang==='zh'?'繼續':'Continue'))+'</button></div>');
     document.getElementById('closeResult').onclick=()=>{
       closeModal();
       if(state.qIndex===QUESTIONS.length-1){
@@ -275,7 +276,7 @@
   function showHint(q,level){
     const index=Math.min(state.hintStep,q.hints.length-1);
     state.hintStep++;
-    const text=q.hints[index];
+    const text=languageText(q.hints[index]);
     modal('<h3>💡 '+(state.lang==='zh'?'概念提示 ':'Concept Hint ')+(index+1)+'</h3><p>'+esc(text)+'</p><div class="notice">'+esc(state.lang==='zh'?'提示不會直接公布答案，請回到題目重新判斷。':'The hint does not reveal the answer. Reconsider the question.')+'</div><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn primary" id="hintClose">'+(state.lang==='zh'?'繼續作答':'Continue')+'</button></div>');
     document.getElementById('hintClose').onclick=closeModal;
   }
