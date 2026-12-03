@@ -82,7 +82,12 @@
     @keyframes beeShotFlight{0%{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(var(--shot-angle))}12%{opacity:1}100%{left:var(--end-x);top:var(--end-y);opacity:.3;transform:translate(-50%,-50%) scale(.85) rotate(var(--shot-angle))}}
     @media(max-width:900px){.float-choices{top:48px;left:9px;right:9px;height:220px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:9px}.float-choice{min-height:100px;max-height:108px;padding:9px;gap:7px}.float-choice-text{font-size:10px;-webkit-line-clamp:6}.action-token{width:25px;height:25px;font-size:12px}.fire-instruction{font-size:9px;max-width:88%}.scene3d-firepower,.scene3d-badge{top:9px;font-size:9px;padding:6px 8px}}
     @media(prefers-reduced-motion:reduce){.scene3d.firing,.scene3d.firing::after,.float-choice.option-enter,.float-choice{animation:none;opacity:1;filter:none;transform:none}}
-</style>
+    @media(max-width:560px){
+      .scene3d.game-select-scene{height:clamp(660px,140vw,800px)}
+      .float-choices{height:auto;grid-template-rows:auto auto}
+      .float-choice{height:auto;max-height:none;align-self:stretch}
+      .float-choice-text{display:block;-webkit-line-clamp:unset;-webkit-box-orient:initial;overflow:visible;overflow-wrap:anywhere}
+    }</style>
   <meta name="teaching-design-model" content="ADDIE-aligned teaching design edition. The original source file is preserved.">
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" onerror="window.__THREE_LOAD_FAILED=true"></script>
 </head>
