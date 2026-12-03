@@ -522,6 +522,20 @@
     return '<div class="host-vitality-preview">' + vitalityHudHtml(70) + '<div class="small" style="margin-top:6px">' + note + '</div></div>';
   }
 
+  function speakCorrectAnswer(){
+    if(state.muted||!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined')return;
+    try{
+      const phrase=state.lang==='zh'?'答對了！':'You are right.';
+      const announcement=new SpeechSynthesisUtterance(phrase);
+      announcement.lang=state.lang==='zh'?'zh-TW':'en-US';
+      announcement.rate=.96;
+      announcement.pitch=1.04;
+      announcement.volume=.9;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(announcement);
+    }catch(_){}
+  }
+
   function renderHome(){disposeBeeArena();root.innerHTML='<section class="hero"><div class="glass hero-copy"><div class="eyebrow">CURRENCY SYSTEMS AND FX GAME</div><h1>國際貨幣制度<br><span style="color:var(--cyan)">搶答擂台</span></h1><p>15 題分三階段，從金本位與布雷敦森林制度，進入現代匯率分類及三元悖論，最後應用於進口成本與企業避險。教師可主持課堂，學生可用個人裝置作答，蜂蜂會依答題結果恢復或消耗活力。</p>'+vitalityHudHtml(70)+'<div class="feature-list"><button class="feature interactive" type="button" data-feature-action="student"><b>⚡ 個人同步作答</b>每位同學使用自己的裝置，獨立累積分數。</button><button class="feature interactive" type="button" data-feature-action="language"><b>🌐 中英文切換</b>題目與選項提供中英文版本。</button><button class="feature interactive" type="button" data-feature-action="sound"><b>🔊 即時音效</b>倒數、答對與答錯都有聲音回饋。</button><button class="feature interactive" type="button" data-feature-action="report"><b>📊 個人學習診斷</b>完成後查看知識點表現與錯題。</button></div></div><div class="glass setup-card"><div><div class="eyebrow">START A LIVE QUIZ</div><h2 style="font-size:26px;margin:8px 0 20px">選擇使用方式</h2><div class="mode-tabs"><button class="mode-tab active" id="hostMode">教師主持</button><button class="mode-tab" id="studentMode">學生加入</button></div><div id="homeForm"></div></div><div class="notice" style="margin-top:18px">可用單機示範預覽。多裝置同步需使用可用的 Cloudflare Worker API 與 D1。</div></div></section>';
     const form=document.getElementById('homeForm');form.innerHTML='<label class="label">教師名稱（選填）</label><input id="teacherName" class="field" placeholder="例如：授課教師" value=""> <div style="height:12px"></div><label class="label">Worker API Base（線上同步用）</label><input id="apiBase" class="field" placeholder="https://your-worker.example.workers.dev" value="'+esc(state.apiBase)+'"><div style="height:16px"></div><button class="btn primary" style="width:100%;padding:14px" id="startHost">建立線上課堂 →</button><div style="height:10px"></div><button class="btn ghost" style="width:100%" id="previewBtn">先玩單機示範</button><div style="height:10px"></div><button class="btn ghost" style="width:100%" id="soundTest">🔊 測試音效</button>';
     document.querySelector('.setup-card').insertAdjacentHTML('beforeend',qrHtml('homeQr'));
@@ -572,6 +586,7 @@
 
     render();
     beep('correct');
+    speakCorrectAnswer();
     fireBeeVolley(QUESTIONS[state.qIndex].correct,true);
 
   }
@@ -618,8 +633,9 @@
     const playerId=state.player?.id||'local';
     state.scores[playerId]={name:state.player?.name||'學生',score:(state.scores[playerId]?.score||0)+score};
     beep(correct?'correct':'wrong');
+    if(correct)speakCorrectAnswer();
     if(!state.offline)api('/api/session/'+state.session.code+'/answer',{method:'POST',body:JSON.stringify({playerId:state.player.id,questionId:q.id,answer,responseTimeMs:(20-state.timeLeft)*1000})}).catch(()=>{});
-    const resultTitle=auto&&answer<0?'⏰ '+(state.lang==='zh'?'時間到':'Time is up'):correct?'✅ '+(state.lang==='zh'?'答對了！':'Correct!'):'📘 '+(state.lang==='zh'?'看看解析':'Review the explanation');
+    const resultTitle=auto&&answer<0?'⏰ '+(state.lang==='zh'?'時間到':'Time is up'):correct?'✅ '+(state.lang==='zh'?'答對了！':'You are right.'):'📘 '+(state.lang==='zh'?'看看解析':'Review the explanation');
     const vitalityText=state.lang==='zh'?'🐝 蜂蜂活力 '+(vitalityChange>0?'+':'')+vitalityChange+'% · 目前 '+state.vitality+'%' : '🐝 Bee vitality '+(vitalityChange>0?'+':'')+vitalityChange+'% · now '+state.vitality+'%';
     modal('<h3>'+resultTitle+'</h3><p>'+esc(auto&&answer<0?(state.lang==='zh'?'本題未作答，仍會記錄為錯題。':'No answer was submitted. This item is recorded as incorrect.'):correct?languageText(q.explain):languageText(q.hints[0]))+'</p><div class="notice" style="margin-top:12px">'+esc(languageText(q.explain))+'</div><div class="vitality-result">'+vitalityText+'</div><div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn primary" id="closeResult">'+(state.qIndex===QUESTIONS.length-1?(state.lang==='zh'?'查看學習報告':'View report'):(state.lang==='zh'?'繼續':'Continue'))+'</button></div>');
     document.getElementById('closeResult').onclick=()=>{
