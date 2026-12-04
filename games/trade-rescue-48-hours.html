@@ -692,7 +692,8 @@
             station: "bank",
             title: "哪些證據顯示保險單據有瑕疵？",
             instruction: "可複選。找出所有與本案學習目標直接相關的判斷。",
-            dialoguePrompt: "請把信用狀、提單和保單放在一起，先比對裝船日期與保單生效日。",
+            dialoguePrompt: "我們把信用狀、提單和保單放在一起，好嗎？先找出實際裝船日，再看看保單從哪一天開始生效。",
+            dialogueReply: "好，我先從提單確認裝船日，再核對保單是否從那天起提供保障。",
             type: "multi",
             choices: [
               { id: "ship-policy-gap", text: "提單裝船日為 11/15，保單簽發日為 11/17，且沒有較早生效日註記。", correct: true },
@@ -713,7 +714,8 @@
             station: "office",
             title: "提交銀行前，應採取哪個處置？",
             instruction: "選擇能直接補上保障日期證據、再完成押匯檢核的行動。",
-            dialoguePrompt: "這份保單晚於裝船日。請說明要請保險公司補正哪項保障日期證據。",
+            dialoguePrompt: "保單日期比實際裝船日晚。你覺得該請保險公司補上什麼日期證明？",
+            dialogueReply: "我會請保險公司清楚註明生效日，確認保障不晚於 11/15，再重新檢查整套文件。",
             type: "single",
             choices: [
               { id: "amend-policy", text: "請保險公司更正或補發保險單據，明確顯示保障生效日不晚於 11/15，再重新覆核。", correct: true },
@@ -758,7 +760,8 @@
             station: "bank",
             title: "請圈出確定構成瑕疵的項目。",
             instruction: "可複選。注意數量、支款金額和 L/C 的要求各自代表不同判斷。",
-            dialoguePrompt: "請把信用狀和商業發票並排，分別核對品名、數量、金額與簽署。",
+            dialoguePrompt: "我們把信用狀和發票並排看一下，品名、數量、金額和簽署都分開核對，好嗎？",
+            dialogueReply: "好，我先把品名、金額和簽署分開看，找出真正不一致的地方。",
             type: "multi",
             choices: [
               { id: "description", text: "發票貨物描述改成 AUDIO HEADSET & ACCESSORIES，與 L/C 所列品名不相符。", correct: true },
@@ -779,7 +782,8 @@
             station: "office",
             title: "審單後要如何處理這張發票？",
             instruction: "選出同時處理品名與金額問題的實務行動。",
-            dialoguePrompt: "發票有品名差異，也超過信用狀金額。請告訴出口商如何修正後重新送審。",
+            dialoguePrompt: "這張發票的品名和金額都有差異。你會怎麼請出口商修正，再重新送審？",
+            dialogueReply: "我會請出口商修正品名，並把支款金額控制在信用狀上限內，再送來覆核。",
             type: "single",
             choices: [
               { id: "correct-invoice", text: "暫緩接受，請出口商修正貨物描述並將支款總額控制在 USD 80,000 以內，再重新比對。", correct: true },
@@ -824,7 +828,8 @@
             station: "buyer",
             title: "先把費用、裝船與事故時點排進正確關係。",
             instruction: "可複選。選出本案可以支持風險判斷的事實。",
-            dialoguePrompt: "請查看 CFR 契約、裝船紀錄與海損紀錄，分清運費責任和風險移轉時間。",
+            dialoguePrompt: "我們一起看 CFR 契約、裝船紀錄和海損報告，先分清運費由誰付、風險什麼時候轉移，好嗎？",
+            dialogueReply: "我先把裝船日和事故日排清楚，再核對 CFR 的費用與風險分工。",
             type: "multi",
             choices: [
               { id: "seller-freight", text: "CFR 下賣方負擔運費至指定目的港，費用終點不等於風險移轉點。", correct: true },
@@ -845,7 +850,8 @@
             station: "buyer",
             title: "面對買方要求免費補寄，怎麼回應？",
             instruction: "選擇能依據本案時間線與 CFR 分工提出的處置。",
-            dialoguePrompt: "買方要求免費補寄。請依裝船日和海損日說明責任及後續索賠方向。",
+            dialoguePrompt: "買方希望我們免費補寄。我們先對一下裝船日和事故日，再一起想想怎麼回覆、後續可以向誰理賠。",
+            dialogueReply: "我會說明裝船後風險已轉移，再建議買方聯絡自己的保險公司或承運人。",
             type: "single",
             choices: [
               { id: "cfr-response", text: "說明已於高雄完成裝船交貨，海上事故風險已移轉給買方；建議買方向其保險公司或運送人查詢索賠。", correct: true },
@@ -889,7 +895,8 @@
             station: "terminal",
             title: "CY 等候裝船期間，哪個風險落差需要避免？",
             instruction: "可複選。看交接地點、貨物控制權與上船時點是否一致。",
-            dialoguePrompt: "請對照買方承運人在 CY 接管貨櫃的時間，以及貨櫃實際上船的時間。",
+            dialoguePrompt: "貨櫃在 CY 交給買方承運人後，過幾天才上船。可以一起比對這兩個時間點嗎？",
+            dialogueReply: "我先記下 CY 交接和實際裝船時間，再判斷 FOB 等待期間的風險。",
             type: "multi",
             choices: [
               { id: "cy-before-onboard", text: "貨櫃先在 CY 交給運送人，數日後才上船，兩個事件之間有時間差。", correct: true },
@@ -910,7 +917,8 @@
             station: "customs",
             title: "哪一項報價條件與責任配置最符合需求？",
             instruction: "選擇條件並核對指定交接地點與雙方工作分工。",
-            dialoguePrompt: "報價要寫明 CY 交接點。請確認應選哪個條件，以及出口通關和主運輸由誰負責。",
+            dialoguePrompt: "報價要寫清楚 CY 交接地點。你會選哪個條件？也請一起確認出口通關和主運輸分別由誰負責。",
+            dialogueReply: "FCA 配合這個 CY 交接點較合適。我會把指定地點和雙方責任寫清楚。",
             type: "single",
             choices: [
               { id: "fca-cy", text: "FCA Keelung Container Terminal（指定 CY）；賣方辦理出口通關，買方安排主運輸，貨物交由買方指定運送人接管時完成交貨。", correct: true },
@@ -947,7 +955,8 @@
           {
             title: "Which evidence shows a discrepancy in the insurance documents?",
             instruction: "Select all statements supported by the documents.",
-            dialoguePrompt: "Please compare the credit, bill of lading, and insurance policy, especially shipment and coverage dates.",
+            dialoguePrompt: "Let's put the credit, bill of lading, and policy side by side. What are the on-board and coverage dates?",
+            dialogueReplyEn: "I'll check the on-board date first, then see whether the policy covers that date.",
             choices: [
               "The bill of lading shows shipment on Nov 15, while the policy was issued on Nov 17 and shows no earlier effective date.",
               "The insured amount of USD 165,000 is below the credit's 110% requirement.",
@@ -960,7 +969,8 @@
           {
             title: "What should you do before presenting the documents to the bank?",
             instruction: "Choose the action that directly corrects the coverage-date evidence.",
-            dialoguePrompt: "The policy is dated after shipment. Tell the insurer which coverage-date evidence needs correction.",
+            dialoguePrompt: "The policy is dated after loading. What date evidence should we ask the insurer to add?",
+            dialogueReplyEn: "I'll ask the insurer to state the effective date clearly, then recheck the full document set.",
             choices: [
               "Ask the insurer to amend or reissue the policy so it clearly shows coverage effective no later than Nov 15, then review the documents again.",
               "Present the policy as is because Nov 17 is before the credit's latest shipment date of Nov 20.",
@@ -987,7 +997,8 @@
           {
             title: "Select every item that is definitely a discrepancy.",
             instruction: "Compare the goods description, amount, quantity, and signature requirement separately.",
-            dialoguePrompt: "Place the credit and commercial invoice side by side. Check the description, quantity, amount, and signature.",
+            dialoguePrompt: "Let's compare the credit and invoice field by field: description, quantity, amount, and signature.",
+            dialogueReplyEn: "I'll check the description, amount, and signature separately so we can pinpoint the real mismatches.",
             choices: [
               "The invoice changes the goods description to AUDIO HEADSET & ACCESSORIES, which does not correspond to the credit's description.",
               "The invoice total of USD 81,000 exceeds the credit limit of USD 80,000.",
@@ -1000,7 +1011,8 @@
           {
             title: "How should the bank handle this invoice?",
             instruction: "Choose a practical action that addresses both discrepancies.",
-            dialoguePrompt: "The description differs and the invoice exceeds the credit. Tell the exporter how to correct and resubmit it.",
+            dialoguePrompt: "The description and total both need attention. How should we ask the exporter to correct and resubmit this invoice?",
+            dialogueReplyEn: "I'll ask them to correct the description and keep the drawing within the credit limit before resubmitting.",
             choices: [
               "Hold acceptance and ask the exporter to correct the description and keep the drawing within USD 80,000, then compare the revised invoice again.",
               "Accept USD 81,000 because the 5% quantity tolerance also increases the permitted amount.",
@@ -1027,7 +1039,8 @@
           {
             title: "Place the freight, loading, and incident facts in the right relationship.",
             instruction: "Select the facts that support the risk decision in this case.",
-            dialoguePrompt: "Review the CFR contract, loading record, and loss report. Separate freight cost from risk transfer.",
+            dialoguePrompt: "Let's review the CFR contract, loading record, and loss report. Who pays freight, and when does risk move?",
+            dialogueReplyEn: "I'll line up the loading and incident dates, then check how CFR separates cost and risk.",
             choices: [
               "Under CFR, the seller pays freight to the named destination, but the freight destination is not the risk-transfer point.",
               "The goods were loaded at Kaohsiung on Oct 12, before the at-sea incident on Oct 20.",
@@ -1040,7 +1053,8 @@
           {
             title: "How should you respond to the buyer's request for free replacements?",
             instruction: "Choose a response grounded in the timeline and CFR allocation.",
-            dialoguePrompt: "The buyer requests free replacements. Use the loading and loss dates to explain responsibility and the claim route.",
+            dialoguePrompt: "The buyer would like free replacements. Let's check the dates first, then decide how to respond and where a claim should go.",
+            dialogueReplyEn: "I'll explain that risk moved after loading, then suggest the buyer contact its insurer or carrier.",
             choices: [
               "Explain that delivery was completed on board at Kaohsiung. Transit risk had transferred to the buyer, who should consult its insurer or the carrier about the loss.",
               "Replace the cargo because CFR Los Angeles keeps risk with the seller until unloading in Los Angeles.",
@@ -1067,7 +1081,8 @@
           {
             title: "What risk gap should be avoided while the container waits at the CY?",
             instruction: "Select all facts about the handover point, control, and later loading time.",
-            dialoguePrompt: "Compare when the buyer's carrier takes over at the CY with the later on-board time.",
+            dialoguePrompt: "The container is handed over at the CY a few days before loading. Can we compare those two times?",
+            dialogueReplyEn: "I'll note the CY handover and on-board times, then check the risk during the wait.",
             choices: [
               "The carrier takes over the container at the CY before it is loaded on board, leaving a time gap between the two events.",
               "FOB risk transfers on board, which can leave the seller bearing risk after handing over control while the container waits.",
@@ -1080,7 +1095,8 @@
           {
             title: "Which quotation and responsibility split fit the requested handover?",
             instruction: "Select the term with the named CY handover and the case's responsibility split.",
-            dialoguePrompt: "Name the CY handover point, then confirm who handles export clearance and who arranges main carriage.",
+            dialoguePrompt: "The quote should name the CY handover. Which term fits, and who handles export clearance and main carriage?",
+            dialogueReplyEn: "FCA fits this CY handover. I'll make the named place and each party's responsibility clear.",
             choices: [
               "FCA Keelung Container Terminal. The seller handles export clearance, the buyer arranges main carriage, and delivery occurs when the nominated carrier takes over at the specified place.",
               "FOB Keelung Port. Delivery and risk transfer as soon as the container reaches the CY.",
@@ -1157,11 +1173,11 @@
     const gameView = $("gameView");
     const reportView = $("reportView");
     const stations = {
-      office: { name: "出口商辦公桌", nameEn: "Exporter desk", x: 19, y: 28, icon: "📄", staff: "出口商專員", staffEn: "Exporter specialist", greeting: "早安，專員！保險單剛送到，先一起核對裝船日期。", greetingEn: "Good morning! The insurance policy just arrived. Let's check its date against shipment.", reply: "收到，我先比對實際裝船日與保單生效日。", replyEn: "I'll compare the actual shipment date with the policy's effective date." },
-      bank: { name: "銀行審單窗口", nameEn: "Bank document window", x: 50, y: 28, icon: "🏦", staff: "銀行審單員", staffEn: "Bank examiner", greeting: "您好，請把信用狀和發票並排，我們逐欄檢核。", greetingEn: "Welcome. Place the credit and invoice side by side, and we'll check each field.", reply: "我會分開核對品名、數量與信用狀金額。", replyEn: "I'll compare the description, quantity, and credit amount separately." },
-      customs: { name: "海關申報窗口", nameEn: "Customs window", x: 81, y: 28, icon: "🛂", staff: "海關專員", staffEn: "Customs officer", greeting: "您好，出口申報窗口已開。請確認交貨條件和出口責任。", greetingEn: "Hello. The export declaration window is open. Let's confirm the delivery term and export responsibilities.", reply: "我會按指定 CY 交接點選 FCA，並確認賣方辦理出口通關。", replyEn: "I'll use FCA at the named CY handover and confirm the seller handles export clearance." },
-      buyer: { name: "越洋電話亭", nameEn: "Trade call booth", x: 25, y: 74, icon: "☎️", staff: "買方與承運人", staffEn: "Buyer and carrier", greeting: "您好，我是漢堡買方 Hans。關於海上貨損，我們先核對裝船時間。", greetingEn: "Hello, this is Hans in Hamburg. Let's review the loading date before discussing the sea loss.", reply: "貨損發生在裝船後，我先依 CFR 的風險移轉點判斷。", replyEn: "The loss happened after loading, so I'll apply CFR's risk-transfer point." },
-      terminal: { name: "貨櫃場 CY", nameEn: "Container yard · CY", x: 75, y: 74, icon: "🚢", staff: "場站承運人", staffEn: "Terminal carrier", greeting: "您好，貨櫃已到 CY。請確認場站交接和實際上船的時間差。", greetingEn: "Welcome to the CY. Let's confirm the handover time and the later on-board time.", reply: "我會分開看 CY 承運人接管與實際上船，確認 FOB 的風險點。", replyEn: "I'll separate carrier handover at the CY from loading on board when checking the FOB risk point." }
+      office: { name: "出口商辦公桌", nameEn: "Exporter desk", x: 19, y: 28, icon: "📄", staff: "出口商專員", staffEn: "Exporter specialist", greeting: "早安，專員。資料剛送到，我陪你一起把重點核對清楚。", greetingEn: "Morning. The paperwork just came in. Let's go over the key details together.", reply: "好，我先把文件上的日期和條件核對清楚。", replyEn: "I'll check the dates and terms on the documents first." },
+      bank: { name: "銀行審單窗口", nameEn: "Bank document window", x: 50, y: 28, icon: "🏦", staff: "銀行審單員", staffEn: "Bank examiner", greeting: "您好，文件先放在這裡吧。我們一起把信用狀和單據對一遍。", greetingEn: "Hi, let's lay out the credit and documents and check the important fields together.", reply: "我會把各個欄位分開核對，找出需要留意的地方。", replyEn: "I'll check the fields one by one and flag anything that needs attention." },
+      customs: { name: "海關申報窗口", nameEn: "Customs window", x: 81, y: 28, icon: "🛂", staff: "海關專員", staffEn: "Customs officer", greeting: "您好，這票貨要辦出口申報。我們先對一下交貨地點和責任分工，好嗎？", greetingEn: "Hello. Before we file the export declaration, let's confirm the handover point and each party's responsibilities.", reply: "我會先確認指定交接地點，再核對出口通關由誰辦理。", replyEn: "I'll confirm the named handover point and who handles export clearance." },
+      buyer: { name: "越洋電話亭", nameEn: "Trade call booth", x: 25, y: 74, icon: "☎️", staff: "買方與承運人", staffEn: "Buyer and carrier", greeting: "嗨，我是漢堡的 Hans。貨物在海上受損了，咱們先把裝船和事故時間對一下，好嗎？", greetingEn: "Hi, this is Hans in Hamburg. The cargo was damaged at sea. Shall we check the loading and incident dates together?", reply: "我會先把時間線整理好，再一起確認後續怎麼處理。", replyEn: "I'll lay out the timeline first, then we can work through the next steps." },
+      terminal: { name: "貨櫃場 CY", nameEn: "Container yard · CY", x: 75, y: 74, icon: "🚢", staff: "場站承運人", staffEn: "Terminal carrier", greeting: "您好，貨櫃剛到場站。我們先記下交接時間，再確認什麼時候裝船。", greetingEn: "Welcome to the yard. Let's note the handover time and check when the container is scheduled to go on board.", reply: "我會把 CY 交接和實際裝船時間分開記錄。", replyEn: "I'll record the CY handover and the actual on-board time separately." }
     };
     const uiCopy = {
       zh: {
@@ -1201,7 +1217,7 @@
         worldArrived: (name, staff, greeting) => `${name} · ${staff}：「${greeting}」`, worldWalk: name => `本關核定站：${name}。點擊站點或地板移動，也可按 WASD / 方向鍵。`,
         emptySelection: "先選出你認為有證據支持的判斷，再提交。", hintTitles: ["第一層・概念線索", "第二層・迷思排除", "第三層・證據定位"],
         answerGood: "判斷成立・學習目標已驗證", answerTry: "還有線索沒有對上，再檢查一次。",
-        staffPraise: "窗口人員：做得很好，判斷正確。", staffRetry: "窗口人員：再核對一次文件證據，我們一起找出差異。",
+        staffPraise: "窗口人員：「對，這樣就抓到重點了。」", staffRetry: "窗口人員：「還差一點，我們再對照一次文件，一起找出關鍵差異。」",
         submitDecision: "提交判斷", showHint: "💡 給我一點線索", continueStep: "已理解，前往下一步 →",
         reportIntro: (name) => `${name} 已透過文件檢核與實務決策，完成四個案件。每個通關條件都對應一項可觀察的學習表現。`,
         reportElapsed: (time, hints) => `演練時間 ${time} · 使用線索 ${hints} 次`, downloadReport: "下載學習歷程 CSV", restartGame: "重新演練",
@@ -1244,7 +1260,7 @@
         worldArrived: (name, staff, greeting) => `${name} · ${staff}: “${greeting}”`, worldWalk: name => `This case is reviewed at ${name}. Click a station or floor tile, or use WASD / arrow keys.`,
         emptySelection: "Choose the evidence-based decision you want to submit.", hintTitles: ["Tier 1 · Concept clue", "Tier 2 · Misconception check", "Tier 3 · Evidence pinpoint"],
         answerGood: "Decision confirmed · learning objective verified", answerTry: "Some evidence is still unmatched. Review the case and try again.",
-        staffPraise: "Window staff: Well done. That's the right decision.", staffRetry: "Window staff: Let's check the documents again and find the mismatch.",
+        staffPraise: "Window staff: Exactly. You've picked out the key point.", staffRetry: "Not quite yet. Let's compare the documents once more and find the detail that doesn't match.",
         submitDecision: "Submit decision", showHint: "💡 Give me a clue", continueStep: "I understand · Continue →",
         reportIntro: (name) => `${name} completed all four cases through document review and practical decisions. Each win condition measures an observable learning performance.`,
         reportElapsed: (time, hints) => `Practice time ${time} · Clues used ${hints}`, downloadReport: "Download learning record CSV", restartGame: "Play again",
@@ -1450,17 +1466,18 @@
       try {
         const step = getCurrentStep();
         const taskRequest = step.dialoguePrompt || step.title + (language === "zh" ? "。" : ". ") + step.instruction;
+        const agentReply = language === "zh" ? step.dialogueReply || station.reply : step.dialogueReplyEn || station.replyEn;
         const lines = [
           language === "zh" ? station.greeting : station.greetingEn,
           taskRequest,
-          language === "zh" ? station.reply : station.replyEn
+          agentReply
         ];
         lines.forEach((line, index) => {
           const utterance = new SpeechSynthesisUtterance(line);
           utterance.lang = languageTag;
           if (voice) utterance.voice = voice;
-          utterance.rate = index === 1 ? .9 : .96;
-          utterance.pitch = index === 0 ? 1.04 : index === 1 ? 1 : .94;
+          utterance.rate = index === 1 ? .9 : .95;
+          utterance.pitch = index === 0 ? 1.06 : index === 1 ? 1.01 : 1.04;
           utterance.volume = .95;
           if (index === 0) {
             utterance.onerror = () => {
@@ -1485,8 +1502,8 @@
       const utterance = new SpeechSynthesisUtterance(uiCopy[language][isCorrect ? "staffPraise" : "staffRetry"]);
       utterance.lang = languageTag;
       if (voice) utterance.voice = voice;
-      utterance.rate = .96;
-      utterance.pitch = .96;
+      utterance.rate = .94;
+      utterance.pitch = 1.02;
       utterance.volume = .95;
       window.speechSynthesis.speak(utterance);
     }
@@ -1587,7 +1604,7 @@
       const destinationPosition = stationApproaches[getCurrentStep().station];
       const destinationName = language === "zh" ? destination.name : destination.nameEn;
       const destinationStaff = language === "zh" ? destination.staff : destination.staffEn;
-      const agentReply = language === "zh" ? destination.reply : destination.replyEn;
+      const agentReply = language === "zh" ? step.dialogueReply || destination.reply : step.dialogueReplyEn || destination.replyEn;
       const staffRequest = step.dialoguePrompt || step.title + " " + step.instruction;
       const distanceToDestination = Math.hypot(playerPosition.x - destinationPosition.x, playerPosition.y - destinationPosition.y);
       arrivedAtStation = !walking && distanceToDestination <= 3;
