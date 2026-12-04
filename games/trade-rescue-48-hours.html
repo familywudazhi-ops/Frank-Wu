@@ -358,7 +358,7 @@
     .buyer-icon { background: #fff1cb; }
     .terminal-icon { background: #daf3ed; }
     .station-name { display: flex; align-items: center; justify-content: center; height: 2.3em; color: #24455e; font-size: 13px; font-weight: 900; line-height: 1.2; text-align: center; white-space: normal; }
-    .station-sub { display: flex; align-items: center; justify-content: center; width: 100%; height: 2.3em; max-width: 100%; margin: 0; color: #617681; text-align: center; font: 800 12px/1.2 ui-monospace, monospace; letter-spacing: .02em; white-space: nowrap; }
+    .station-sub { display: flex; align-items: center; justify-content: center; width: 100%; height: 2.3em; max-width: 100%; margin: 0; color: #617681; text-align: center; font: 800 13px/1.2 ui-monospace, monospace; letter-spacing: .02em; white-space: nowrap; }
     .npc { position: absolute; top: -22px; right: -25px; display: grid; width: 60px; height: 60px; place-items: center; border: 3px solid #fff; border-radius: 50%; background: #ffe2ce; box-shadow: 0 4px 10px rgba(31,57,75,.18); font-size: 34px; animation: npc-bob 2.8s ease-in-out infinite; }
     .npc-banker { background: #dceeff; animation-delay: -.7s; }
     .npc-customs { background: #eee8ff; animation-delay: -.3s; }
@@ -425,9 +425,9 @@
       .progress-track { width: min(55vw, 300px); }
       .world-panel { padding: 10px; border-radius: 16px; }
       .room-map { height: 440px; border-width: 2px; }
-      .station-button { grid-template-rows: 44px 2.3em 2.3em; width: clamp(96px, 27vw, 120px); min-width: 0; height: 124px; padding: 7px 4px; border-radius: 13px; }
+      .station-button { grid-template-rows: 44px 2.3em 2.6em; width: clamp(96px, 27vw, 120px); min-width: 0; height: 124px; padding: 7px 4px; border-radius: 13px; }
       .station-icon { width: 44px; height: 44px; font-size: 24px; }
-      .station-sub { font-size: 11px; }
+      .station-sub { height: 2.6em; font-size: 12px; line-height: 1.15; letter-spacing: 0; white-space: normal; }
       .npc { width: 58px; height: 58px; top: -22px; right: -18px; font-size: 32px; }
       .player-character { width: 94px; }
       .player-sprite { font-size: 58px; }
@@ -563,17 +563,17 @@
           </div>
           <div class="room-station" data-station="bank" style="--x:50%;--y:22%">
             <button class="station-button" type="button" aria-label="走到銀行審單窗口">
-              <span class="station-icon bank-icon">🏦</span><span class="station-name" id="stationBankName">銀行審單窗口</span><span class="station-sub" id="stationBankSub">L/C DOCUMENT CHECK</span>
+              <span class="station-icon bank-icon">🏦</span><span class="station-name" id="stationBankName">銀行審單窗口</span><span class="station-sub" id="stationBankSub">L/C REVIEW</span>
             </button><span class="npc npc-banker" aria-hidden="true">👩‍💼</span>
           </div>
           <div class="room-station" data-station="customs" style="--x:81%;--y:22%">
             <button class="station-button" type="button" aria-label="走到海關申報窗口">
-              <span class="station-icon customs-icon">🛂</span><span class="station-name" id="stationCustomsName">海關申報窗口</span><span class="station-sub" id="stationCustomsSub">EXPORT CLEARANCE</span>
+              <span class="station-icon customs-icon">🛂</span><span class="station-name" id="stationCustomsName">海關申報窗口</span><span class="station-sub" id="stationCustomsSub">EXPORT DESK</span>
             </button><span class="npc npc-customs" aria-hidden="true">🧑‍✈️</span>
           </div>
           <div class="room-station" data-station="buyer" style="--x:19%;--y:78%">
             <button class="station-button" type="button" aria-label="走到國際協調站">
-              <span class="station-icon buyer-icon">☎️</span><span class="station-name" id="stationBuyerName">國際協調站</span><span class="station-sub" id="stationBuyerSub">BUYER / CARRIER</span>
+              <span class="station-icon buyer-icon">☎️</span><span class="station-name" id="stationBuyerName">國際協調站</span><span class="station-sub" id="stationBuyerSub">TRADE CONTACT</span>
             </button><span class="npc npc-buyer" aria-hidden="true">🧑🏻‍💼</span>
           </div>
           <div class="room-station" data-station="terminal" style="--x:81%;--y:78%">
@@ -1193,8 +1193,8 @@
         startNote: "本遊戲依指定教材中的四個案例改編，採自我步調練習。答錯會得到漸進線索，沒有倒數扣分或排行榜。",
         routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "通關規則", routeGoalText: "案件要先找出教材證據，再選擇合理處置。用提示也能完成學習目標，提示使用情形會列入學習紀錄。",
         worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "戰情室空間", legendPlayer: "你的專員", legendTarget: "本關核定站",
-        stationOfficeName: "出口商辦公桌", stationOfficeSub: "DOCUMENT DESK", stationBankName: "銀行審單窗口", stationBankSub: "L/C DOCUMENT CHECK",
-        stationCustomsName: "海關申報窗口", stationCustomsSub: "EXPORT CLEARANCE", stationBuyerName: "國際協調站", stationBuyerSub: "BUYER / CARRIER",
+        stationOfficeName: "出口商辦公桌", stationOfficeSub: "DOCUMENT DESK", stationBankName: "銀行審單窗口", stationBankSub: "L/C REVIEW",
+        stationCustomsName: "海關申報窗口", stationCustomsSub: "EXPORT DESK", stationBuyerName: "國際協調站", stationBuyerSub: "TRADE CONTACT",
         stationTerminalName: "貨櫃場 CY", stationTerminalSub: "CY HANDOVER", playerNameTag: "你", roomStampTitle: "出口作業中心", roomStampSub: "TAIPEI · TRADEOPS",
         controlsMove: "移動專員", controlsClick: "點工作站可直接走過去", missionGoalTag: "本關學習目標", evidenceTitle: "案件證據・逐項比對", evidenceLabel: "CASE FILE",
         goalNoteTitle: "遊戲目標 = 學習目標。", goalNoteText: "你要完成的每個操作，正是貿易專員在真實文件與交易情境中需要做的判斷。",
@@ -1236,8 +1236,8 @@
         startNote: "Adapted from the four cases in the supplied material. Play at your own pace. Incorrect answers reveal progressive clues. No countdown penalties or leaderboard.",
         routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "MISSION RULE", routeGoalText: "Find evidence in the case file, then choose a practical response. Hints are allowed and recorded in the learning report.",
         worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "War-room floor", legendPlayer: "Your agent", legendTarget: "Current review station",
-        stationOfficeName: "Exporter desk", stationOfficeSub: "DOCUMENT DESK", stationBankName: "Bank review window", stationBankSub: "L/C DOCUMENT CHECK",
-        stationCustomsName: "Customs window", stationCustomsSub: "EXPORT CLEARANCE", stationBuyerName: "Trade liaison", stationBuyerSub: "BUYER / CARRIER",
+        stationOfficeName: "Exporter desk", stationOfficeSub: "DOCUMENT DESK", stationBankName: "Bank review window", stationBankSub: "L/C REVIEW",
+        stationCustomsName: "Customs window", stationCustomsSub: "EXPORT DESK", stationBuyerName: "Trade liaison", stationBuyerSub: "TRADE CONTACT",
         stationTerminalName: "Container yard · CY", stationTerminalSub: "CY HANDOVER", playerNameTag: "YOU", roomStampTitle: "EXPORT OPERATIONS CENTER", roomStampSub: "TAIPEI · TRADEOPS",
         controlsMove: "Move your agent", controlsClick: "Click a station to walk there", missionGoalTag: "LEARNING OBJECTIVE", evidenceTitle: "Case evidence · compare each field", evidenceLabel: "CASE FILE",
         goalNoteTitle: "Game goal = learning goal.", goalNoteText: "Every action you complete models a decision a trade professional makes with real documents and transaction details.",
