@@ -1679,7 +1679,7 @@
       const deltaX = (waypoint.x - playerPosition.x) * bounds.width / 100;
       const deltaY = (waypoint.y - playerPosition.y) * bounds.height / 100;
       const distance = Math.hypot(deltaX, deltaY);
-      const duration = Math.max(650, Math.min(1500, Math.round(distance / 230 * 1000)));
+      const duration = Math.max(1300, Math.min(2600, Math.round(distance / 130 * 1000)));
       avatar.style.setProperty("--walk-duration", duration + "ms");
       avatar.style.left = waypoint.x + "%";
       avatar.style.top = waypoint.y + "%";
