@@ -187,6 +187,15 @@
     .intro-chip:nth-child(3) i { background: var(--teal-soft); }
     .intro-chip b { display: block; color: var(--navy); font-size: 11px; }
     .intro-chip small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .student-qr { display: flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 470px; margin: 16px auto 0; padding: 13px 16px; border: 1px solid #dce5e8; border-radius: 16px; background: rgba(255,255,255,.9); box-shadow: 0 7px 18px rgba(44,66,84,.06); }
+    .student-qr-copy { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
+    .student-qr-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: #e8f3ff; font-size: 18px; }
+    .student-qr strong { display: block; color: var(--navy); font-size: 13px; }
+    .student-qr p { margin: 4px 0 7px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .student-qr a { color: #126a79; font-size: 11px; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+    .student-qr img { display: block; width: 164px; height: 164px; flex: 0 0 auto; border-radius: 8px; background: #fff; }
+    @media (max-width: 680px) { .student-qr { display: none; } }
+    @media print { .student-qr { display: flex !important; box-shadow: none; break-inside: avoid; } }
 
     .game-topline { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
     .progress-copy { display: flex; align-items: center; gap: 11px; color: var(--muted); font-size: 11px; font-weight: 750; }
@@ -386,7 +395,12 @@
     .world-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 9px; color: #71818d; font-size: 10px; }
     .key-cap { display: inline-grid; min-width: 20px; height: 20px; place-items: center; border: 1px solid #d6e0e3; border-radius: 5px; color: #61798a; background: #fff; box-shadow: 0 1px 0 #cfd9dc; font: 800 9px/1 ui-monospace, monospace; }
     .controls-sep { padding: 0 3px; color: #c1a873; }
-    .world-message { min-height: 42px; margin-top: 8px; border: 1px solid #d7e5e8; border-radius: 12px; padding: 10px 12px; color: #425f6e; background: #f5fafb; font-size: 13px; line-height: 1.6; white-space: pre-line; }
+    .world-message { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: 42px; margin-top: 8px; color: #425f6e; font-size: 13px; line-height: 1.5; }
+    .world-dialogue-turn { min-width: 0; padding: 9px 11px; border: 1px solid #d7e5e8; border-radius: 12px; background: #f5fafb; }
+    .world-dialogue-turn.agent { border-color: #d6e9dc; background: #f1f8f3; }
+    .world-dialogue-speaker { display: block; margin-bottom: 4px; color: #24566a; font-size: 11px; font-weight: 850; }
+    .world-dialogue-turn p { margin: 0; font-size: 12px; line-height: 1.5; }
+    .world-message.walking-message { display: block; border: 1px solid #d7e5e8; border-radius: 12px; padding: 10px 12px; background: #f5fafb; white-space: pre-line; }
     .travel-gate { display: flex; align-items: center; gap: 11px; margin: 12px 0; border: 1px solid #d7e6e7; border-radius: 14px; padding: 12px; background: linear-gradient(100deg, #edf8f6, #f5f8fb); }
     .travel-gate[hidden], #decisionControls[hidden] { display: none !important; }
     .travel-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: #dceff0; font-size: 19px; }
@@ -459,6 +473,7 @@
       .feedback, .hint-content { font-size: 13px; }
       .feedback-status { font-size: 12px; }
       .world-message { font-size: 12px; }
+      .world-message { grid-template-columns: 1fr; }
       .report-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -534,6 +549,10 @@
         <div class="intro-chip"><i>🌊</i><div><b id="chipTwoTitle">Incoterms 風險判斷</b><small id="chipTwoDesc">分清費用、交貨與風險移轉點</small></div></div>
         <div class="intro-chip"><i>🧭</i><div><b id="chipThreeTitle">做出可執行的處置</b><small id="chipThreeDesc">完成決策才算證明學會</small></div></div>
       </div>
+      <aside class="student-qr" aria-labelledby="studentQrTitle">
+        <div class="student-qr-copy"><span class="student-qr-icon" aria-hidden="true">📱</span><div><strong id="studentQrTitle">學生手機掃碼加入</strong><p id="studentQrDescription">老師可投影或列印此碼，學生掃描後即可進入練習。</p><a id="studentQrLink" href="https://familywudazhi-ops.github.io/Frank-Wu/games/trade-rescue-48-hours.html" target="_blank" rel="noreferrer">直接開啟遊戲</a></div></div>
+        <img id="studentQrImage" src="trade-rescue-48-hours-qr.svg" alt="掃描 QR Code 從手機開啟遊戲" width="164" height="164">
+      </aside>
       <p class="footer-note" id="startNote">本遊戲依指定教材中的四個案例改編，採自我步調練習。答錯會得到漸進線索，沒有倒數扣分或排行榜。</p>
     </section>
 
@@ -692,8 +711,8 @@
             station: "bank",
             title: "哪些證據顯示保險單據有瑕疵？",
             instruction: "可複選。找出所有與本案學習目標直接相關的判斷。",
-            dialoguePrompt: "我們把信用狀、提單和保單放在一起，好嗎？先找出實際裝船日，再看看保單從哪一天開始生效。",
-            dialogueReply: "好，我先從提單確認裝船日，再核對保單是否從那天起提供保障。",
+            dialoguePrompt: "我們先看提單上的裝船日期，再對一下保單從哪天開始生效，日期有沒有接上？",
+            dialogueReply: "好，我先看提單上的裝船日，再確認保單有沒有從那天開始保障。",
             type: "multi",
             choices: [
               { id: "ship-policy-gap", text: "提單裝船日為 11/15，保單簽發日為 11/17，且沒有較早生效日註記。", correct: true },
@@ -714,8 +733,8 @@
             station: "office",
             title: "提交銀行前，應採取哪個處置？",
             instruction: "選擇能直接補上保障日期證據、再完成押匯檢核的行動。",
-            dialoguePrompt: "保單日期比實際裝船日晚。你覺得該請保險公司補上什麼日期證明？",
-            dialogueReply: "我會請保險公司清楚註明生效日，確認保障不晚於 11/15，再重新檢查整套文件。",
+            dialoguePrompt: "這張保單開得比實際裝船日晚。你覺得要請保險公司補上什麼證明？",
+            dialogueReply: "我會請保險公司把生效日寫清楚，再把整套文件重新檢查一次。",
             type: "single",
             choices: [
               { id: "amend-policy", text: "請保險公司更正或補發保險單據，明確顯示保障生效日不晚於 11/15，再重新覆核。", correct: true },
@@ -760,8 +779,8 @@
             station: "bank",
             title: "請圈出確定構成瑕疵的項目。",
             instruction: "可複選。注意數量、支款金額和 L/C 的要求各自代表不同判斷。",
-            dialoguePrompt: "我們把信用狀和發票並排看一下，品名、數量、金額和簽署都分開核對，好嗎？",
-            dialogueReply: "好，我先把品名、金額和簽署分開看，找出真正不一致的地方。",
+            dialoguePrompt: "把信用狀和發票放一起看一下，品名、數量、金額和簽名有沒有對得上？",
+            dialogueReply: "好，我先把每個欄位分開比對，找出真正不一樣的地方。",
             type: "multi",
             choices: [
               { id: "description", text: "發票貨物描述改成 AUDIO HEADSET & ACCESSORIES，與 L/C 所列品名不相符。", correct: true },
@@ -782,8 +801,8 @@
             station: "office",
             title: "審單後要如何處理這張發票？",
             instruction: "選出同時處理品名與金額問題的實務行動。",
-            dialoguePrompt: "這張發票的品名和金額都有差異。你會怎麼請出口商修正，再重新送審？",
-            dialogueReply: "我會請出口商修正品名，並把支款金額控制在信用狀上限內，再送來覆核。",
+            dialoguePrompt: "這張發票的品名和金額都不太對。要請出口商怎麼改，才能再送審？",
+            dialogueReply: "先請他把品名修正、金額調回信用狀上限內，再送來覆核。",
             type: "single",
             choices: [
               { id: "correct-invoice", text: "暫緩接受，請出口商修正貨物描述並將支款總額控制在 USD 80,000 以內，再重新比對。", correct: true },
@@ -828,8 +847,8 @@
             station: "buyer",
             title: "先把費用、裝船與事故時點排進正確關係。",
             instruction: "可複選。選出本案可以支持風險判斷的事實。",
-            dialoguePrompt: "我們一起看 CFR 契約、裝船紀錄和海損報告，先分清運費由誰付、風險什麼時候轉移，好嗎？",
-            dialogueReply: "我先把裝船日和事故日排清楚，再核對 CFR 的費用與風險分工。",
+            dialoguePrompt: "我們把契約、裝船紀錄和海損報告攤開來看。運費誰付？風險又是什麼時候轉移？",
+            dialogueReply: "我先排出時間順序，貨物 10/12 裝船、10/20 才出事，再來判斷 CFR 的費用和風險。",
             type: "multi",
             choices: [
               { id: "seller-freight", text: "CFR 下賣方負擔運費至指定目的港，費用終點不等於風險移轉點。", correct: true },
@@ -850,8 +869,8 @@
             station: "buyer",
             title: "面對買方要求免費補寄，怎麼回應？",
             instruction: "選擇能依據本案時間線與 CFR 分工提出的處置。",
-            dialoguePrompt: "買方希望我們免費補寄。我們先對一下裝船日和事故日，再一起想想怎麼回覆、後續可以向誰理賠。",
-            dialogueReply: "我會說明裝船後風險已轉移，再建議買方聯絡自己的保險公司或承運人。",
+            dialoguePrompt: "買方希望我們免費補寄。先比對裝船日和事故日，再想想怎麼回覆、後續該找誰理賠。",
+            dialogueReply: "貨物是在裝船後才受損，我會說明風險已轉移，並請買方聯絡保險公司或承運人。",
             type: "single",
             choices: [
               { id: "cfr-response", text: "說明已於高雄完成裝船交貨，海上事故風險已移轉給買方；建議買方向其保險公司或運送人查詢索賠。", correct: true },
@@ -895,8 +914,8 @@
             station: "terminal",
             title: "CY 等候裝船期間，哪個風險落差需要避免？",
             instruction: "可複選。看交接地點、貨物控制權與上船時點是否一致。",
-            dialoguePrompt: "貨櫃在 CY 交給買方承運人後，過幾天才上船。可以一起比對這兩個時間點嗎？",
-            dialogueReply: "我先記下 CY 交接和實際裝船時間，再判斷 FOB 等待期間的風險。",
+            dialoguePrompt: "貨櫃在 CY 交給承運人，幾天後才上船。先把這兩個時間點對起來，好嗎？",
+            dialogueReply: "我先確認承運人接手的時間，再看看貨櫃實際哪天裝船。",
             type: "multi",
             choices: [
               { id: "cy-before-onboard", text: "貨櫃先在 CY 交給運送人，數日後才上船，兩個事件之間有時間差。", correct: true },
@@ -917,8 +936,8 @@
             station: "customs",
             title: "哪一項報價條件與責任配置最符合需求？",
             instruction: "選擇條件並核對指定交接地點與雙方工作分工。",
-            dialoguePrompt: "報價要寫清楚 CY 交接地點。你會選哪個條件？也請一起確認出口通關和主運輸分別由誰負責。",
-            dialogueReply: "FCA 配合這個 CY 交接點較合適。我會把指定地點和雙方責任寫清楚。",
+            dialoguePrompt: "這份報價要在 CY 交貨。哪個條件比較合適？出口通關和主運輸各由誰負責？",
+            dialogueReply: "這個情況用 FCA 比較合適。賣方辦出口，買方安排主運輸，我再把 CY 地點寫清楚。",
             type: "single",
             choices: [
               { id: "fca-cy", text: "FCA Keelung Container Terminal（指定 CY）；賣方辦理出口通關，買方安排主運輸，貨物交由買方指定運送人接管時完成交貨。", correct: true },
@@ -1174,11 +1193,11 @@
     const gameView = $("gameView");
     const reportView = $("reportView");
     const stations = {
-      office: { name: "出口商辦公桌", nameEn: "Exporter desk", x: 19, y: 28, icon: "📄", staff: "出口商專員", staffEn: "Exporter specialist", greeting: "早安，專員。資料剛送到，我陪你一起把重點核對清楚。", greetingEn: "Morning. The paperwork just came in. Let's go over the key details together.", reply: "好，我先把文件上的日期和條件核對清楚。", replyEn: "I'll check the dates and terms on the documents first." },
-      bank: { name: "銀行審單窗口", nameEn: "Bank document window", x: 50, y: 28, icon: "🏦", staff: "銀行審單員", staffEn: "Bank examiner", greeting: "您好，文件先放在這裡吧。我們一起把信用狀和單據對一遍。", greetingEn: "Hi, let's lay out the credit and documents and check the important fields together.", reply: "我會把各個欄位分開核對，找出需要留意的地方。", replyEn: "I'll check the fields one by one and flag anything that needs attention." },
-      customs: { name: "海關申報窗口", nameEn: "Customs window", x: 81, y: 28, icon: "🛂", staff: "海關專員", staffEn: "Customs officer", greeting: "您好，這票貨要辦出口申報。我們先對一下交貨地點和責任分工，好嗎？", greetingEn: "Hello. Before we file the export declaration, let's confirm the handover point and each party's responsibilities.", reply: "我會先確認指定交接地點，再核對出口通關由誰辦理。", replyEn: "I'll confirm the named handover point and who handles export clearance." },
-      buyer: { name: "國際協調站", nameEn: "Trade liaison", x: 25, y: 74, icon: "☎️", staff: "買方與承運人", staffEn: "Buyer and carrier", greeting: "嗨，我是漢堡的 Hans。貨物在海上受損了，咱們先把裝船和事故時間對一下，好嗎？", greetingEn: "Hi, this is Hans in Hamburg. The cargo was damaged at sea. Shall we check the loading and incident dates together?", reply: "我會先把時間線整理好，再一起確認後續怎麼處理。", replyEn: "I'll lay out the timeline first, then we can work through the next steps." },
-      terminal: { name: "貨櫃場 CY", nameEn: "Container yard · CY", x: 75, y: 74, icon: "🚢", staff: "場站承運人", staffEn: "Terminal carrier", greeting: "您好，貨櫃剛到場站。我們先記下交接時間，再確認什麼時候裝船。", greetingEn: "Welcome to the yard. Let's note the handover time and check when the container is scheduled to go on board.", reply: "我會把 CY 交接和實際裝船時間分開記錄。", replyEn: "I'll record the CY handover and the actual on-board time separately." }
+      office: { name: "出口商辦公桌", nameEn: "Exporter desk", x: 19, y: 28, icon: "📄", staff: "出口商專員", staffEn: "Exporter specialist", greeting: "早，文件剛送來。我們一起把重要的地方看一下。", greetingEn: "Morning. The paperwork just came in. Let's go over the key details together.", generalPrompt: "要核對文件的話，把信用狀和發票拿出來，我們一起看。", generalPromptEn: "Let's put the credit, invoice, and shipping documents together so we can check them side by side.", reply: "好，我先從日期和條件開始看。", replyEn: "I'll check the dates and terms on the documents first." },
+      bank: { name: "銀行審單窗口", nameEn: "Bank document window", x: 50, y: 28, icon: "🏦", staff: "銀行審單員", staffEn: "Bank examiner", greeting: "你好，文件給我看看。我們一起對一下信用狀和單據。", greetingEn: "Hi, let's lay out the credit and documents and check the important fields together.", generalPrompt: "先看日期、品名和金額，這幾項最容易漏。", generalPromptEn: "Place the credit and documents together, and we'll compare the dates, description, and amount.", reply: "好，我一項一項比對，有不一樣的地方就跟你說。", replyEn: "I'll check the fields one by one and flag anything that needs attention." },
+      customs: { name: "海關申報窗口", nameEn: "Customs window", x: 81, y: 28, icon: "🛂", staff: "海關專員", staffEn: "Customs officer", greeting: "你好，這票要辦出口申報。我們先確認交貨點和出口責任。", greetingEn: "Hello. Before we file the export declaration, let's confirm the handover point and each party's responsibilities.", generalPrompt: "報關前先把交貨點、貿易條件和出口責任對清楚。", generalPromptEn: "Before export clearance, confirm the handover place, trade term, and clearance responsibilities.", reply: "我先確認指定地點，再看出口通關由哪一方辦理。", replyEn: "I'll confirm the named handover point and who handles export clearance." },
+      buyer: { name: "國際協調站", nameEn: "Trade liaison", x: 25, y: 74, icon: "☎️", staff: "買方與承運人", staffEn: "Buyer and carrier", greeting: "嗨，我是漢堡的 Hans。聽說貨物在海上受損了，我們先把裝船和事故時間對一下。", greetingEn: "Hi, this is Hans in Hamburg. The cargo was damaged at sea. Shall we check the loading and incident dates together?", generalPrompt: "可以跟買方和承運人確認裝船時間、海損紀錄和後續理賠。", generalPromptEn: "Use this desk to confirm loading times, loss records, and claim options with the overseas buyer and carrier.", reply: "我先把時間點整理好，再跟買方確認接下來怎麼處理。", replyEn: "I'll lay out the timeline first, then we can work through the next steps." },
+      terminal: { name: "貨櫃場 CY", nameEn: "Container yard · CY", x: 75, y: 74, icon: "🚢", staff: "場站承運人", staffEn: "Terminal carrier", greeting: "你好，貨櫃剛到 CY。我們先記下交接時間，再確認實際裝船時間。", greetingEn: "Welcome to the yard. Let's note the handover time and check when the container is scheduled to go on board.", generalPrompt: "先對一下承運人何時接手，還有貨櫃哪一天上船。", generalPromptEn: "Compare the CY handover and on-board times to confirm when the carrier takes control of the container.", reply: "好，我把 CY 交接和裝船時間分開記下來。", replyEn: "I'll record the CY handover and the actual on-board time separately." }
     };
     const uiCopy = {
       zh: {
@@ -1191,6 +1210,7 @@
         chipTwoTitle: "Incoterms 風險判斷", chipTwoDesc: "分清費用、交貨與風險移轉點",
         chipThreeTitle: "做出可執行的處置", chipThreeDesc: "完成決策才算證明學會",
         startNote: "本遊戲依指定教材中的四個案例改編，採自我步調練習。答錯會得到漸進線索，沒有倒數扣分或排行榜。",
+        studentQrTitle: "學生手機掃碼加入", studentQrDescription: "老師可投影或列印此碼，學生掃描後即可進入練習。", studentQrLink: "直接開啟遊戲",
         routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "通關規則", routeGoalText: "案件要先找出教材證據，再選擇合理處置。用提示也能完成學習目標，提示使用情形會列入學習紀錄。",
         worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "戰情室空間", legendPlayer: "你的專員", legendTarget: "本關核定站",
         stationOfficeName: "出口商辦公桌", stationOfficeSub: "DOCUMENT DESK", stationBankName: "銀行審單窗口", stationBankSub: "L/C REVIEW",
@@ -1211,7 +1231,7 @@
         topStatusActive: name => `專員 ${name} · 本機演練`, progressDone: "所有實務目標均已驗證", progressWork: "找證據 → 做判斷 → 解決案件",
         routeVerified: "學習目標已驗證", routeCurrent: "目前案件", routeNext: "待處理",
         currentLocation: name => `目前位置：${name}`, destination: name => `　｜　目的地：${name}`,
-        walkingLocation: "目前位置：移動中…", playerWalking: "移動中…", playerReady: "到站！開始核定",
+        walkingLocation: "目前位置：移動中…", playerWalking: "移動中…", playerReady: "到站！開始核定", stationStopLabel: "已到站",
         walkButton: name => `步行前往 ${name} →`, arrivedButton: name => `已抵達 ${name} ✓`, walkingButton: "專員移動中…",
         arrivedTitle: "已抵達核定站", travelTitle: name => `先到${name}`,
         arrivedDesc: staff => `${staff}已就位，查看證據後開始核定。`, travelDesc: (name, staff) => `請走到${name}，由${staff}協助本關核定。`,
@@ -1234,6 +1254,7 @@
         chipTwoTitle: "Incoterms risk decisions", chipTwoDesc: "Separate cost, delivery, and risk transfer",
         chipThreeTitle: "Take practical action", chipThreeDesc: "A decision proves the learning objective",
         startNote: "Adapted from the four cases in the supplied material. Play at your own pace. Incorrect answers reveal progressive clues. No countdown penalties or leaderboard.",
+        studentQrTitle: "Scan to join on mobile", studentQrDescription: "Project or print this code so students can open the practice on their phones.", studentQrLink: "Open the game directly",
         routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "MISSION RULE", routeGoalText: "Find evidence in the case file, then choose a practical response. Hints are allowed and recorded in the learning report.",
         worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "War-room floor", legendPlayer: "Your agent", legendTarget: "Current review station",
         stationOfficeName: "Exporter desk", stationOfficeSub: "DOCUMENT DESK", stationBankName: "Bank review window", stationBankSub: "L/C REVIEW",
@@ -1254,7 +1275,7 @@
         topStatusActive: name => `Agent ${name} · Local session`, progressDone: "All practical objectives verified", progressWork: "Find evidence → decide → resolve the case",
         routeVerified: "Objective verified", routeCurrent: "Current case", routeNext: "Up next",
         currentLocation: name => `Location: ${name}`, destination: name => `　｜　Destination: ${name}`,
-        walkingLocation: "Location: walking…", playerWalking: "On the move…", playerReady: "Arrived! Ready to review",
+        walkingLocation: "Location: walking…", playerWalking: "On the move…", playerReady: "Arrived! Ready to review", stationStopLabel: "At this station",
         walkButton: name => `Walk to ${name} →`, arrivedButton: name => `At ${name} ✓`, walkingButton: "Agent is walking…",
         arrivedTitle: "You reached the review station", travelTitle: name => `Walk to ${name}`,
         arrivedDesc: staff => `${staff} is ready. Review the evidence to continue.`, travelDesc: (name, staff) => `Go to ${name}. ${staff} will help you review this case.`,
@@ -1324,6 +1345,8 @@
     let walking = false;
     let walkingTimer = 0;
     let arrivedAtStation = false;
+    let atStation = false;
+    let currentStationId = null;
     let footstepTimer = 0;
     let footstepCount = 0;
     let footstepNoiseBuffer = null;
@@ -1451,6 +1474,21 @@
       }
     }
 
+    function getStationConversation(stationId) {
+      const station = stations[stationId];
+      const step = getCurrentStep();
+      const isTaskStation = stationId === step.station;
+      return {
+        greeting: language === "zh" ? station.greeting : station.greetingEn,
+        prompt: isTaskStation
+          ? step.dialoguePrompt || step.title + (language === "zh" ? "。" : ". ") + step.instruction
+          : language === "zh" ? station.generalPrompt : station.generalPromptEn,
+        reply: isTaskStation
+          ? language === "zh" ? step.dialogueReply || station.reply : step.dialogueReplyEn || station.replyEn
+          : language === "zh" ? station.reply : station.replyEn
+      };
+    }
+
     function speakStationGreeting(stationId) {
       if (!soundEnabled) return;
       const station = stations[stationId];
@@ -1475,13 +1513,10 @@
         return;
       }
       try {
-        const step = getCurrentStep();
-        const taskRequest = step.dialoguePrompt || step.title + (language === "zh" ? "。" : ". ") + step.instruction;
-        const greeting = language === "zh" ? station.greeting : station.greetingEn;
-        const agentReply = language === "zh" ? step.dialogueReply || station.reply : step.dialogueReplyEn || station.replyEn;
+        const conversation = getStationConversation(stationId);
         const staffVoice = stationId === "buyer" ? maleVoice : femaleVoice;
         const agentVoice = stationId === "buyer" ? femaleVoice : maleVoice;
-        const staffUtterance = new SpeechSynthesisUtterance(`${greeting} ${taskRequest}`);
+        const staffUtterance = new SpeechSynthesisUtterance(`${conversation.greeting} ${conversation.prompt}`);
         staffUtterance.lang = languageTag;
         if (staffVoice) staffUtterance.voice = staffVoice;
         staffUtterance.rate = .98;
@@ -1492,7 +1527,7 @@
           playStationGreetingAudio(stationId);
         };
 
-        const agentUtterance = new SpeechSynthesisUtterance(agentReply);
+        const agentUtterance = new SpeechSynthesisUtterance(conversation.reply);
         agentUtterance.lang = languageTag;
         if (agentVoice) agentUtterance.voice = agentVoice;
         agentUtterance.rate = 1;
@@ -1546,6 +1581,7 @@
       gameView.classList.add("active");
       $("topStatus").textContent = `專員 ${$("playerName").value.trim() || "TradeOps"} · 本機演練`;
       renderMission();
+      if (atStation && currentStationId) window.setTimeout(() => speakStationGreeting(currentStationId), 180);
       $("roomMap").focus({ preventScroll: true });
       updateProgress();
       clearInterval(timerId);
@@ -1618,14 +1654,10 @@
     function renderWorld() {
       const text = uiCopy[language];
       const step = getCurrentStep();
-      const destination = stations[getCurrentStep().station];
-      const destinationPosition = stationApproaches[getCurrentStep().station];
+      const destination = stations[step.station];
+      const destinationPosition = stationApproaches[step.station];
       const destinationName = language === "zh" ? destination.name : destination.nameEn;
       const destinationStaff = language === "zh" ? destination.staff : destination.staffEn;
-      const agentReply = language === "zh" ? step.dialogueReply || destination.reply : step.dialogueReplyEn || destination.replyEn;
-      const staffRequest = step.dialoguePrompt || step.title + " " + step.instruction;
-      const distanceToDestination = Math.hypot(playerPosition.x - destinationPosition.x, playerPosition.y - destinationPosition.y);
-      arrivedAtStation = !walking && distanceToDestination <= 3;
       const avatar = $("playerAvatar");
       avatar.style.left = `${playerPosition.x}%`;
       avatar.style.top = `${playerPosition.y}%`;
@@ -1633,19 +1665,32 @@
 
       let nearestName = text.locationHall;
       let nearestDistance = Infinity;
+      let nearestStationId = null;
       Object.entries(stationApproaches).forEach(([stationId, position]) => {
         const station = stations[stationId];
         const distance = Math.hypot(playerPosition.x - position.x, playerPosition.y - position.y);
         if (distance < nearestDistance) {
           nearestDistance = distance;
+          nearestStationId = stationId;
           nearestName = distance <= 10 ? (language === "zh" ? station.name : station.nameEn) : text.locationHall;
         }
       });
+      atStation = !walking && nearestDistance <= 3;
+      currentStationId = atStation ? nearestStationId : null;
+      arrivedAtStation = atStation && currentStationId === step.station;
+      const currentStation = currentStationId ? stations[currentStationId] : null;
+      const conversation = currentStation ? getStationConversation(currentStationId) : null;
 
       $("locationText").textContent = walking ? text.walkingLocation : text.currentLocation(nearestName);
       $("targetText").textContent = text.destination(destinationName);
-      $("locationDot").classList.toggle("arrived", arrivedAtStation);
-      $("playerBubble").textContent = walking ? text.playerWalking : arrivedAtStation ? text.greetingLabel : `${language === "zh" ? "前往" : "To "}${destinationName}`;
+      $("locationDot").classList.toggle("arrived", atStation);
+      $("playerBubble").textContent = walking
+        ? text.playerWalking
+        : arrivedAtStation
+          ? text.greetingLabel
+          : atStation
+            ? text.stationStopLabel
+            : `${language === "zh" ? "前往" : "To "}${destinationName}`;
       $("walkToTarget").textContent = walking ? text.walkingButton : arrivedAtStation ? text.arrivedButton(destinationName) : text.walkButton(destinationName);
       $("walkToTarget").disabled = walking || arrivedAtStation;
       $("travelGate").hidden = arrivedAtStation;
@@ -1655,11 +1700,31 @@
       $("travelDescription").textContent = arrivedAtStation
         ? text.arrivedDesc(destinationStaff)
         : text.travelDesc(destinationName, destinationStaff);
-      $("worldMessage").textContent = arrivedAtStation
-        ? text.worldArrived(destinationName, destinationStaff, language === "zh" ? destination.greeting : destination.greetingEn)
-          + "\n" + (language === "zh" ? "工作人員：「" : "Staff: “") + staffRequest + (language === "zh" ? "」" : "”")
-          + "\n" + (language === "zh" ? "專員：「" : "Trade specialist: “") + agentReply + (language === "zh" ? "」" : "”")
-        : text.worldWalk(destinationName);
+      const worldMessage = $("worldMessage");
+      worldMessage.replaceChildren();
+      worldMessage.classList.toggle("walking-message", !atStation);
+      if (atStation) {
+        const staffTurn = document.createElement("div");
+        staffTurn.className = "world-dialogue-turn staff";
+        const staffSpeaker = document.createElement("strong");
+        staffSpeaker.className = "world-dialogue-speaker";
+        staffSpeaker.textContent = language === "zh" ? `工作人員 · ${currentStation.staff}` : `Staff · ${currentStation.staffEn}`;
+        const staffLine = document.createElement("p");
+        staffLine.textContent = `${conversation.greeting} ${conversation.prompt}`;
+        staffTurn.append(staffSpeaker, staffLine);
+
+        const agentTurn = document.createElement("div");
+        agentTurn.className = "world-dialogue-turn agent";
+        const agentSpeaker = document.createElement("strong");
+        agentSpeaker.className = "world-dialogue-speaker";
+        agentSpeaker.textContent = language === "zh" ? "專員" : "Trade specialist";
+        const agentLine = document.createElement("p");
+        agentLine.textContent = conversation.reply;
+        agentTurn.append(agentSpeaker, agentLine);
+        worldMessage.append(staffTurn, agentTurn);
+      } else {
+        worldMessage.textContent = text.worldWalk(destinationName);
+      }
 
       document.querySelectorAll(".room-station").forEach(node => {
         const id = node.dataset.station;
@@ -1731,9 +1796,9 @@
         avatar.style.removeProperty("--walk-duration");
         renderWorld();
         playTone(490, .07, "triangle", .025);
-        if (arrivedAtStation) window.setTimeout(() => {
+        if (atStation && currentStationId) window.setTimeout(() => {
           playTone(620, .08, "sine", .026);
-          speakStationGreeting(getCurrentStep().station);
+          speakStationGreeting(currentStationId);
         }, 70);
       }, duration + 30);
     }
