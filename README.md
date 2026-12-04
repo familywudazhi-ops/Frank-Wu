@@ -4,6 +4,9 @@
 
 ## 立即試玩
 
+[直接遊玩「貿易救援戰情室｜搶救 48 小時」](https://familywudazhi-ops.github.io/Frank-Wu/games/trade-rescue-48-hours.html) · [瀏覽全部遊戲](https://familywudazhi-ops.github.io/Frank-Wu/games/)
+
+
 直接開啟 `index.html`：
 
 - 選擇「教師主持」→「先玩單機示範」：在同一個瀏覽器檢視完整遊戲流程。
