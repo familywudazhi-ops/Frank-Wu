@@ -218,8 +218,8 @@
     .mission-label { color: #bde7e6; font: 800 9px/1 ui-monospace, monospace; letter-spacing: .12em; }
     .role-pill { border: 1px solid rgba(255,255,255,.24); border-radius: 999px; padding: 6px 9px; color: #f9e7bb; background: rgba(255,255,255,.1); font-size: 9px; font-weight: 750; }
     .mission-banner h1 { position: relative; z-index: 1; max-width: 850px; margin: 10px 0 7px; font-size: clamp(20px, 2.4vw, 29px); line-height: 1.2; letter-spacing: -.03em; }
-    .mission-banner p { position: relative; z-index: 1; max-width: 850px; margin: 0; color: #e0eff3; font-size: 11px; line-height: 1.7; }
-    .briefing-footer { display: flex; align-items: center; gap: 9px; padding: 11px 20px; color: #607386; background: #fffefa; font-size: 10px; }
+    .mission-banner p { position: relative; z-index: 1; max-width: 850px; margin: 0; color: #e0eff3; font-size: 14px; line-height: 1.7; }
+    .briefing-footer { display: flex; align-items: center; gap: 9px; padding: 11px 20px; color: #607386; background: #fffefa; font-size: 13px; }
     .goal-tag { border-radius: 999px; padding: 5px 9px; color: #14694f; background: #e3f6ed; font-weight: 850; white-space: nowrap; }
 
     .panel { min-width: 0; padding: 17px; }
@@ -229,22 +229,22 @@
     .evidence-grid { display: grid; gap: 9px; }
     .evidence-card { overflow: hidden; border: 1px solid #dce3e8; border-radius: 13px; background: #fff; }
     .evidence-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid #e7ecee; padding: 8px 10px; background: linear-gradient(90deg, #eff6fb, #fbfaf5); }
-    .evidence-head b { color: #294761; font: 850 9px/1.35 ui-monospace, monospace; }
-    .evidence-head span { border-radius: 999px; padding: 4px 7px; color: #557087; background: #fff; font-size: 8px; font-weight: 750; }
+    .evidence-head b { color: #294761; font: 850 11px/1.35 ui-monospace, monospace; }
+    .evidence-head span { border-radius: 999px; padding: 4px 7px; color: #557087; background: #fff; font-size: 10px; font-weight: 750; }
     .evidence-body { padding: 8px 10px; }
-    .evidence-row { display: grid; grid-template-columns: minmax(95px, .82fr) minmax(0, 1.18fr); gap: 9px; border-bottom: 1px dashed #e7ebed; padding: 6px 0; font-size: 9px; line-height: 1.55; }
+    .evidence-row { display: grid; grid-template-columns: minmax(110px, .82fr) minmax(0, 1.18fr); gap: 10px; border-bottom: 1px dashed #e7ebed; padding: 7px 0; font-size: 12px; line-height: 1.55; }
     .evidence-row:last-child { border-bottom: 0; }
-    .evidence-key { color: #708091; font: 800 8px/1.55 ui-monospace, monospace; overflow-wrap: anywhere; }
+    .evidence-key { color: #708091; font: 800 10px/1.55 ui-monospace, monospace; overflow-wrap: anywhere; }
     .evidence-value { color: #233c52; font-weight: 700; overflow-wrap: anywhere; }
     .evidence-value.alert { color: #bd563d; }
     .evidence-value.good { color: #177557; }
-    .evidence-mark { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 7px; color: #8a5820; background: #fff3d6; font-size: 8px; font-weight: 850; }
+    .evidence-mark { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 7px; color: #8a5820; background: #fff3d6; font-size: 10px; font-weight: 850; }
 
     .decision-panel { padding: 18px; }
-    .decision-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #c46245; font: 850 9px/1 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .decision-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #c46245; font: 850 11px/1 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
     .decision-kicker span { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 8px; color: #98492f; background: #ffe6d7; font-size: 11px; }
-    .decision-panel h2 { margin: 0 0 6px; color: #1a354f; font-size: 17px; line-height: 1.4; }
-    .decision-instruction { margin: 0 0 12px; color: #647589; font-size: 10px; line-height: 1.65; }
+    .decision-panel h2 { margin: 0 0 8px; color: #1a354f; font-size: 20px; line-height: 1.4; }
+    .decision-instruction { margin: 0 0 14px; color: #53697e; font-size: 14px; line-height: 1.65; }
     .choice-list { display: grid; gap: 7px; }
     .choice {
       display: grid;
@@ -253,7 +253,7 @@
       align-items: start;
       border: 1px solid #dbe3e8;
       border-radius: 12px;
-      padding: 10px;
+      padding: 12px;
       color: #364d60;
       background: #fff;
       cursor: pointer;
@@ -261,27 +261,28 @@
     }
     .choice:hover { transform: translateY(-1px); border-color: #8db9cc; background: #f7fbfd; box-shadow: 0 4px 10px rgba(29, 77, 105, .07); }
     .choice:has(input:checked) { border-color: #17947d; background: #eefaf4; box-shadow: inset 0 0 0 1px rgba(15,146,127,.12); }
-    .choice input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: #0f927f; }
-    .choice span { font-size: 10px; line-height: 1.6; }
+    .choice input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: #0f927f; }
+    .choice span { font-size: 14px; line-height: 1.6; }
     .choice strong { color: #163f5c; }
     .hint-box { margin-top: 11px; border: 1px solid #ead7a6; border-radius: 13px; padding: 10px; background: #fff9e8; }
     .hint-box[hidden], .feedback[hidden], .continue-btn[hidden], .download-row[hidden] { display: none; }
-    .hint-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #825b1f; font-size: 9px; font-weight: 850; }
-    .hint-count { color: #9b7b42; font: 800 8px/1 ui-monospace, monospace; }
-    .hint-content { margin: 7px 0 0; color: #695b3d; font-size: 10px; line-height: 1.65; }
-    .feedback { margin-top: 10px; border-radius: 13px; padding: 11px; font-size: 10px; line-height: 1.7; animation: arrive .2s ease both; }
+    .hint-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #825b1f; font-size: 12px; font-weight: 850; }
+    .hint-count { color: #9b7b42; font: 800 10px/1 ui-monospace, monospace; }
+    .hint-content { margin: 7px 0 0; color: #695b3d; font-size: 13px; line-height: 1.65; }
+    .feedback { margin-top: 10px; border-radius: 13px; padding: 13px; font-size: 13px; line-height: 1.7; animation: arrive .2s ease both; }
     .feedback.good { border: 1px solid #b5dfc5; color: #245c45; background: #eaf8ee; }
     .feedback.try { border: 1px solid #f0c2a8; color: #814d35; background: #fff2e9; }
-    .feedback b { display: block; margin-bottom: 3px; font-size: 11px; }
+    .feedback b { display: block; margin-bottom: 4px; font-size: 14px; }
+    .feedback-status { display: block; margin-bottom: 4px; color: #476b75; font-size: 12px; font-weight: 850; }
     .decision-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .submit-btn { flex: 1 1 150px; border: 0; border-radius: 11px; padding: 11px 14px; color: #fff; background: #143d5e; box-shadow: 0 5px 13px rgba(20,61,94,.17); font-size: 10px; font-weight: 850; transition: transform .15s, background .15s; }
+    .submit-btn { flex: 1 1 150px; border: 0; border-radius: 11px; padding: 12px 15px; color: #fff; background: #143d5e; box-shadow: 0 5px 13px rgba(20,61,94,.17); font-size: 12px; font-weight: 850; transition: transform .15s, background .15s; }
     .submit-btn:hover { transform: translateY(-1px); background: #205b7d; }
-    .hint-btn { border: 1px solid #ead8aa; border-radius: 11px; padding: 10px 12px; color: #7b5a24; background: #fff9e8; font-size: 9px; font-weight: 850; }
+    .hint-btn { border: 1px solid #ead8aa; border-radius: 11px; padding: 11px 13px; color: #7b5a24; background: #fff9e8; font-size: 11px; font-weight: 850; }
     .hint-btn:hover { background: #fff1cb; }
     .hint-btn:disabled { opacity: .55; cursor: default; }
-    .continue-btn { flex: 1 1 160px; border: 0; border-radius: 11px; padding: 11px 14px; color: #fff; background: linear-gradient(120deg, #118c78, #24a27b); box-shadow: 0 5px 13px rgba(17,140,120,.17); font-size: 10px; font-weight: 850; animation: pulse-shadow 1.8s infinite; }
+    .continue-btn { flex: 1 1 160px; border: 0; border-radius: 11px; padding: 12px 15px; color: #fff; background: linear-gradient(120deg, #118c78, #24a27b); box-shadow: 0 5px 13px rgba(17,140,120,.17); font-size: 12px; font-weight: 850; animation: pulse-shadow 1.8s infinite; }
     @keyframes pulse-shadow { 50% { box-shadow: 0 6px 20px rgba(17,140,120,.3); } }
-    .learning-note { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; border: 1px solid #d7e6e9; border-radius: 14px; padding: 11px 13px; color: #4b6879; background: rgba(244, 251, 251, .92); font-size: 9px; line-height: 1.6; }
+    .learning-note { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; border: 1px solid #d7e6e9; border-radius: 14px; padding: 12px 14px; color: #4b6879; background: rgba(244, 251, 251, .92); font-size: 12px; line-height: 1.6; }
     .learning-note i { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: #dff3f0; font-style: normal; }
     .learning-note strong { color: #16695e; }
 
@@ -302,15 +303,15 @@
 
     .world-panel { margin-bottom: 15px; padding: 15px; }
     .world-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-    .world-eyebrow { color: #8a98a5; font: 850 8px/1 ui-monospace, monospace; letter-spacing: .14em; }
-    .world-heading h2 { margin: 5px 0 0; color: #1b405d; font-size: 15px; }
-    .world-legend { display: flex; gap: 12px; color: #778796; font-size: 8px; font-weight: 750; }
+    .world-eyebrow { color: #8a98a5; font: 850 10px/1 ui-monospace, monospace; letter-spacing: .14em; }
+    .world-heading h2 { margin: 5px 0 0; color: #1b405d; font-size: 17px; }
+    .world-legend { display: flex; gap: 12px; color: #778796; font-size: 10px; font-weight: 750; }
     .world-legend span { display: inline-flex; align-items: center; gap: 5px; }
     .world-legend i { width: 9px; height: 9px; border-radius: 50%; background: #f17655; box-shadow: 0 0 0 3px #fff0e9; }
     .world-legend .legend-target { background: #0f927f; box-shadow: 0 0 0 3px #e2f6ef; }
     .room-map {
       position: relative;
-      height: clamp(390px, 40vw, 480px);
+      height: clamp(420px, 43vw, 520px);
       overflow: hidden;
       border: 3px solid #d7c7a7;
       border-radius: 18px;
@@ -327,16 +328,16 @@
     .walkways path:first-child { animation: route-flow 17s linear infinite; }
     @keyframes route-flow { to { stroke-dashoffset: -128; } }
     .room-sunlight { position: absolute; top: -24%; left: 36%; width: 36%; height: 68%; border-radius: 50%; background: rgba(255,255,255,.42); filter: blur(25px); pointer-events: none; }
-    .room-window { position: absolute; top: 5%; right: 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 88px; height: 32px; padding: 3px; border: 3px solid #afc7ce; border-radius: 7px; background: #ccebf1; box-shadow: 0 4px 0 rgba(55,88,101,.09); }
+    .room-window { position: absolute; top: 5%; right: 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 108px; height: 42px; padding: 4px; border: 3px solid #afc7ce; border-radius: 8px; background: #ccebf1; box-shadow: 0 4px 0 rgba(55,88,101,.09); }
     .room-window span { border-radius: 3px; background: linear-gradient(145deg, #bfe7f0, #f6fdff); }
     .room-station { position: absolute; z-index: 2; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
     .station-button {
       display: grid;
       justify-items: center;
-      min-width: 138px;
+      min-width: 168px;
       border: 1px solid #d8e0e2;
       border-radius: 15px;
-      padding: 10px 11px 9px;
+      padding: 13px 13px 12px;
       color: #41596b;
       background: rgba(255,254,250,.96);
       box-shadow: 0 6px 13px rgba(41,66,79,.12);
@@ -346,45 +347,45 @@
     .room-station.target .station-button { border: 2px solid #0f927f; background: #f2fff8; box-shadow: 0 0 0 5px rgba(15,146,127,.12), 0 8px 17px rgba(18,111,95,.17); animation: station-glow 1.8s ease-in-out infinite; }
     .room-station.current .station-button { border-color: #f17655; }
     @keyframes station-glow { 50% { box-shadow: 0 0 0 8px rgba(15,146,127,.08), 0 10px 20px rgba(18,111,95,.19); } }
-    .station-icon { display: grid; width: 44px; height: 44px; place-items: center; margin: -28px 0 6px; border: 2px solid #fffefa; border-radius: 12px; background: #ffe4d6; box-shadow: 0 3px 8px rgba(38,64,81,.1); font-size: 23px; }
+    .station-icon { display: grid; width: 56px; height: 56px; place-items: center; margin: -36px 0 8px; border: 2px solid #fffefa; border-radius: 15px; background: #ffe4d6; box-shadow: 0 3px 8px rgba(38,64,81,.1); font-size: 29px; }
     .bank-icon { background: #e2f1ff; }
     .customs-icon { background: #f4edff; }
     .buyer-icon { background: #fff1cb; }
     .terminal-icon { background: #daf3ed; }
-    .station-name { color: #24455e; font-size: 10px; font-weight: 900; white-space: nowrap; }
-    .station-sub { margin-top: 3px; color: #91a0a9; font: 750 7px/1.1 ui-monospace, monospace; letter-spacing: .08em; }
-    .npc { position: absolute; top: -27px; right: -17px; display: grid; width: 38px; height: 38px; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #ffe2ce; box-shadow: 0 3px 8px rgba(31,57,75,.14); font-size: 21px; animation: npc-bob 2.8s ease-in-out infinite; }
+    .station-name { color: #24455e; font-size: 13px; font-weight: 900; white-space: nowrap; }
+    .station-sub { margin-top: 4px; color: #71828e; font: 750 9px/1.2 ui-monospace, monospace; letter-spacing: .06em; }
+    .npc { position: absolute; top: -40px; right: -25px; display: grid; width: 60px; height: 60px; place-items: center; border: 3px solid #fff; border-radius: 50%; background: #ffe2ce; box-shadow: 0 4px 10px rgba(31,57,75,.18); font-size: 34px; animation: npc-bob 2.8s ease-in-out infinite; }
     .npc-banker { background: #dceeff; animation-delay: -.7s; }
     .npc-customs { background: #eee8ff; animation-delay: -.3s; }
     .npc-buyer { background: #fff0c8; animation-delay: -1.2s; }
     .npc-carrier { background: #d9f1e8; animation-delay: -.9s; }
     @keyframes npc-bob { 50% { transform: translateY(-3px); } }
-    .player-character { position: absolute; z-index: 4; left: 19%; top: 28%; display: grid; justify-items: center; width: 86px; transform: translate(-50%, -90%); transition: left .72s cubic-bezier(.2,.75,.2,1), top .72s cubic-bezier(.2,.75,.2,1); pointer-events: none; }
-    .player-shadow { position: absolute; z-index: -1; bottom: 5px; width: 60px; height: 16px; border-radius: 50%; background: rgba(39,68,82,.2); filter: blur(2px); }
-    .player-sprite { position: relative; font-size: 48px; filter: drop-shadow(0 4px 2px rgba(32,58,74,.16)); }
-    .player-name { margin-top: -2px; border: 1px solid #f4d9ac; border-radius: 999px; padding: 2px 7px; color: #81542a; background: #fff9ec; font-size: 9px; font-weight: 900; }
-    .player-bubble { position: absolute; top: -24px; left: 50%; width: max-content; max-width: 170px; transform: translateX(-50%); border: 1px solid #dce8eb; border-radius: 999px; padding: 5px 9px; color: #446071; background: #fff; box-shadow: 0 3px 8px rgba(41,66,79,.08); font-size: 9px; font-weight: 850; }
+    .player-character { position: absolute; z-index: 4; left: 19%; top: 28%; display: grid; justify-items: center; width: 110px; transform: translate(-50%, -90%); transition: left var(--walk-duration, 1.1s) cubic-bezier(.2,.75,.2,1), top var(--walk-duration, 1.1s) cubic-bezier(.2,.75,.2,1); pointer-events: none; }
+    .player-shadow { position: absolute; z-index: -1; bottom: 5px; width: 76px; height: 19px; border-radius: 50%; background: rgba(39,68,82,.2); filter: blur(2px); }
+    .player-sprite { position: relative; font-size: 64px; filter: drop-shadow(0 4px 2px rgba(32,58,74,.16)); }
+    .player-name { margin-top: -2px; border: 1px solid #f4d9ac; border-radius: 999px; padding: 3px 8px; color: #81542a; background: #fff9ec; font-size: 11px; font-weight: 900; }
+    .player-bubble { position: absolute; top: -28px; left: 50%; width: max-content; max-width: 210px; transform: translateX(-50%); border: 1px solid #dce8eb; border-radius: 999px; padding: 6px 10px; color: #446071; background: #fff; box-shadow: 0 3px 8px rgba(41,66,79,.08); font-size: 11px; font-weight: 850; }
     .player-character.walking .player-sprite { animation: walk-bounce .18s ease-in-out infinite alternate; }
-    @keyframes walk-bounce { to { transform: translateY(-3px) rotate(3deg); } }
-    .room-stamp { position: absolute; right: 3%; bottom: 4%; color: rgba(69,99,108,.44); text-align: right; font: 850 8px/1.6 ui-monospace, monospace; letter-spacing: .12em; pointer-events: none; }
-    .room-stamp b { font-size: 6px; }
+    @keyframes walk-bounce { to { transform: translateY(-6px) rotate(5deg); } }
+    .room-stamp { position: absolute; right: 3%; bottom: 4%; color: rgba(69,99,108,.58); text-align: right; font: 850 10px/1.6 ui-monospace, monospace; letter-spacing: .12em; pointer-events: none; }
+    .room-stamp b { font-size: 8px; }
     .world-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-    .world-location { display: flex; align-items: center; gap: 7px; color: #5c7281; font-size: 9px; font-weight: 800; }
-    .world-location small { color: #8a99a4; font-size: 8px; font-weight: 650; }
+    .world-location { display: flex; align-items: center; gap: 8px; color: #5c7281; font-size: 12px; font-weight: 800; }
+    .world-location small { color: #738491; font-size: 10px; font-weight: 650; }
     .location-dot { width: 8px; height: 8px; border-radius: 50%; background: #f17655; box-shadow: 0 0 0 4px #fff0e9; }
     .location-dot.arrived { background: #0f927f; box-shadow: 0 0 0 4px #e2f6ef; }
-    .walk-button { border: 0; border-radius: 10px; padding: 9px 12px; color: #fff; background: #176c70; box-shadow: 0 4px 10px rgba(23,108,112,.17); font-size: 9px; font-weight: 850; transition: transform .15s, background .15s; }
+    .walk-button { border: 0; border-radius: 10px; padding: 11px 14px; color: #fff; background: #176c70; box-shadow: 0 4px 10px rgba(23,108,112,.17); font-size: 12px; font-weight: 850; transition: transform .15s, background .15s; }
     .walk-button:hover:not(:disabled) { transform: translateY(-1px); background: #0f827f; }
     .walk-button:disabled { opacity: .7; cursor: default; }
-    .world-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 8px; color: #8a98a2; font-size: 8px; }
-    .key-cap { display: inline-grid; min-width: 17px; height: 17px; place-items: center; border: 1px solid #d6e0e3; border-radius: 5px; color: #61798a; background: #fff; box-shadow: 0 1px 0 #cfd9dc; font: 800 7px/1 ui-monospace, monospace; }
+    .world-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 9px; color: #71818d; font-size: 10px; }
+    .key-cap { display: inline-grid; min-width: 20px; height: 20px; place-items: center; border: 1px solid #d6e0e3; border-radius: 5px; color: #61798a; background: #fff; box-shadow: 0 1px 0 #cfd9dc; font: 800 9px/1 ui-monospace, monospace; }
     .controls-sep { padding: 0 3px; color: #c1a873; }
-    .world-message { min-height: 14px; margin-top: 5px; color: #7b8c98; font-size: 8px; }
+    .world-message { min-height: 42px; margin-top: 8px; border: 1px solid #d7e5e8; border-radius: 12px; padding: 10px 12px; color: #425f6e; background: #f5fafb; font-size: 13px; line-height: 1.6; white-space: pre-line; }
     .travel-gate { display: flex; align-items: center; gap: 11px; margin: 12px 0; border: 1px solid #d7e6e7; border-radius: 14px; padding: 12px; background: linear-gradient(100deg, #edf8f6, #f5f8fb); }
     .travel-gate[hidden], #decisionControls[hidden] { display: none !important; }
     .travel-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: #dceff0; font-size: 19px; }
-    .travel-gate b { color: #1e5b5d; font-size: 10px; }
-    .travel-gate p { margin: 3px 0 0; color: #687f88; font-size: 9px; line-height: 1.5; }
+    .travel-gate b { color: #1e5b5d; font-size: 13px; }
+    .travel-gate p { margin: 4px 0 0; color: #536b76; font-size: 12px; line-height: 1.5; }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr minmax(240px, .8fr); padding: 28px; }
@@ -417,19 +418,20 @@
       .game-topline { align-items: start; flex-direction: column; }
       .progress-track { width: min(55vw, 300px); }
       .world-panel { padding: 10px; border-radius: 16px; }
-      .room-map { height: 400px; border-width: 2px; }
-      .station-button { width: clamp(86px, 28vw, 104px); min-width: 0; padding: 8px 5px; border-radius: 13px; }
-      .station-icon { width: 36px; height: 36px; margin-top: -22px; font-size: 20px; }
-      .station-name { font-size: 8px; }
-      .station-sub { font-size: 5.5px; }
-      .npc { width: 31px; height: 31px; top: -22px; right: -11px; font-size: 17px; }
-      .player-character { width: 72px; }
-      .player-sprite { font-size: 41px; }
-      .player-bubble { max-width: 132px; font-size: 7px; }
+      .room-map { height: 440px; border-width: 2px; }
+      .station-button { width: clamp(96px, 27vw, 120px); min-width: 0; padding: 10px 5px; border-radius: 13px; }
+      .station-icon { width: 44px; height: 44px; margin-top: -28px; font-size: 24px; }
+      .station-name { font-size: 11px; }
+      .station-sub { font-size: 7px; }
+      .npc { width: 48px; height: 48px; top: -31px; right: -15px; font-size: 27px; }
+      .player-character { width: 88px; }
+      .player-sprite { font-size: 53px; }
+      .player-name { font-size: 10px; }
+      .player-bubble { max-width: 158px; font-size: 9px; }
       .world-heading { align-items: start; }
       .world-legend { flex-direction: column; gap: 5px; }
       .world-footer { align-items: start; flex-direction: column; }
-      .walk-button { width: 100%; padding: 10px; }
+      .walk-button { width: 100%; padding: 12px; font-size: 11px; }
       .game-layout { gap: 10px; }
       .rail { padding: 11px; border-radius: 15px; }
       .route-list { gap: 4px; }
@@ -440,10 +442,18 @@
       .briefing-panel, .learning-note { grid-column: auto; }
       .mission-banner { padding: 15px; }
       .mission-banner h1 { max-width: 95%; font-size: 21px; }
-      .mission-banner p { font-size: 10px; }
-      .briefing-footer { align-items: start; padding: 10px 13px; font-size: 9px; }
+      .mission-banner p { font-size: 12px; }
+      .briefing-footer { align-items: start; padding: 11px 13px; font-size: 11px; }
       .panel { padding: 13px; border-radius: 16px; }
-      .evidence-row { grid-template-columns: minmax(90px, .75fr) minmax(0, 1.25fr); }
+      .evidence-row { grid-template-columns: minmax(92px, .75fr) minmax(0, 1.25fr); gap: 7px; font-size: 11px; }
+      .evidence-key { font-size: 9px; }
+      .decision-panel h2 { font-size: 18px; }
+      .decision-instruction { font-size: 12px; }
+      .choice { grid-template-columns: 20px 1fr; gap: 8px; padding: 11px; }
+      .choice span { font-size: 12px; }
+      .feedback, .hint-content { font-size: 12px; }
+      .feedback-status { font-size: 11px; }
+      .world-message { font-size: 11px; }
       .report-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -535,9 +545,9 @@
         </div>
         <div class="room-map" id="roomMap" tabindex="0" role="application" aria-label="戰情室地圖。點擊工作站移動，或使用 W A S D 和方向鍵走動。">
           <svg class="walkways" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M190 112 H500 H810 V310 H750 H250 V112" fill="none" stroke="#8bb9c5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".8"/>
-            <path d="M190 112 H500 H810 V310 H750 H250 V112" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".95"/>
-            <circle cx="190" cy="112" r="7" fill="#f17655"/><circle cx="500" cy="112" r="7" fill="#f5be4f"/><circle cx="810" cy="112" r="7" fill="#398fd1"/><circle cx="750" cy="310" r="7" fill="#0f927f"/><circle cx="250" cy="310" r="7" fill="#7a65c7"/>
+            <path d="M190 118 H500 H810 V311 H750 H250 V118 H190" fill="none" stroke="#8bb9c5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".8"/>
+            <path d="M190 118 H500 H810 V311 H750 H250 V118 H190" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".95"/>
+            <circle cx="190" cy="118" r="7" fill="#f17655"/><circle cx="500" cy="118" r="7" fill="#f5be4f"/><circle cx="810" cy="118" r="7" fill="#398fd1"/><circle cx="750" cy="311" r="7" fill="#0f927f"/><circle cx="250" cy="311" r="7" fill="#7a65c7"/>
           </svg>
           <div class="room-sunlight" aria-hidden="true"></div>
           <div class="room-window" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -677,6 +687,7 @@
             station: "bank",
             title: "哪些證據顯示保險單據有瑕疵？",
             instruction: "可複選。找出所有與本案學習目標直接相關的判斷。",
+            dialoguePrompt: "請把信用狀、提單和保單放在一起，先比對裝船日期與保單生效日。",
             type: "multi",
             choices: [
               { id: "ship-policy-gap", text: "提單裝船日為 11/15，保單簽發日為 11/17，且沒有較早生效日註記。", correct: true },
@@ -697,6 +708,7 @@
             station: "office",
             title: "提交銀行前，應採取哪個處置？",
             instruction: "選擇能直接補上保障日期證據、再完成押匯檢核的行動。",
+            dialoguePrompt: "這份保單晚於裝船日。請說明要請保險公司補正哪項保障日期證據。",
             type: "single",
             choices: [
               { id: "amend-policy", text: "請保險公司更正或補發保險單據，明確顯示保障生效日不晚於 11/15，再重新覆核。", correct: true },
@@ -741,6 +753,7 @@
             station: "bank",
             title: "請圈出確定構成瑕疵的項目。",
             instruction: "可複選。注意數量、支款金額和 L/C 的要求各自代表不同判斷。",
+            dialoguePrompt: "請把信用狀和商業發票並排，分別核對品名、數量、金額與簽署。",
             type: "multi",
             choices: [
               { id: "description", text: "發票貨物描述改成 AUDIO HEADSET & ACCESSORIES，與 L/C 所列品名不相符。", correct: true },
@@ -761,6 +774,7 @@
             station: "office",
             title: "審單後要如何處理這張發票？",
             instruction: "選出同時處理品名與金額問題的實務行動。",
+            dialoguePrompt: "發票有品名差異，也超過信用狀金額。請告訴出口商如何修正後重新送審。",
             type: "single",
             choices: [
               { id: "correct-invoice", text: "暫緩接受，請出口商修正貨物描述並將支款總額控制在 USD 80,000 以內，再重新比對。", correct: true },
@@ -805,6 +819,7 @@
             station: "buyer",
             title: "先把費用、裝船與事故時點排進正確關係。",
             instruction: "可複選。選出本案可以支持風險判斷的事實。",
+            dialoguePrompt: "請查看 CFR 契約、裝船紀錄與海損紀錄，分清運費責任和風險移轉時間。",
             type: "multi",
             choices: [
               { id: "seller-freight", text: "CFR 下賣方負擔運費至指定目的港，費用終點不等於風險移轉點。", correct: true },
@@ -825,6 +840,7 @@
             station: "buyer",
             title: "面對買方要求免費補寄，怎麼回應？",
             instruction: "選擇能依據本案時間線與 CFR 分工提出的處置。",
+            dialoguePrompt: "買方要求免費補寄。請依裝船日和海損日說明責任及後續索賠方向。",
             type: "single",
             choices: [
               { id: "cfr-response", text: "說明已於高雄完成裝船交貨，海上事故風險已移轉給買方；建議買方向其保險公司或運送人查詢索賠。", correct: true },
@@ -868,6 +884,7 @@
             station: "terminal",
             title: "CY 等候裝船期間，哪個風險落差需要避免？",
             instruction: "可複選。看交接地點、貨物控制權與上船時點是否一致。",
+            dialoguePrompt: "請對照買方承運人在 CY 接管貨櫃的時間，以及貨櫃實際上船的時間。",
             type: "multi",
             choices: [
               { id: "cy-before-onboard", text: "貨櫃先在 CY 交給運送人，數日後才上船，兩個事件之間有時間差。", correct: true },
@@ -888,6 +905,7 @@
             station: "customs",
             title: "哪一項報價條件與責任配置最符合需求？",
             instruction: "選擇條件並核對指定交接地點與雙方工作分工。",
+            dialoguePrompt: "報價要寫明 CY 交接點。請確認應選哪個條件，以及出口通關和主運輸由誰負責。",
             type: "single",
             choices: [
               { id: "fca-cy", text: "FCA Keelung Container Terminal（指定 CY）；賣方辦理出口通關，買方安排主運輸，貨物交由買方指定運送人接管時完成交貨。", correct: true },
@@ -924,6 +942,7 @@
           {
             title: "Which evidence shows a discrepancy in the insurance documents?",
             instruction: "Select all statements supported by the documents.",
+            dialoguePrompt: "Please compare the credit, bill of lading, and insurance policy, especially shipment and coverage dates.",
             choices: [
               "The bill of lading shows shipment on Nov 15, while the policy was issued on Nov 17 and shows no earlier effective date.",
               "The insured amount of USD 165,000 is below the credit's 110% requirement.",
@@ -936,6 +955,7 @@
           {
             title: "What should you do before presenting the documents to the bank?",
             instruction: "Choose the action that directly corrects the coverage-date evidence.",
+            dialoguePrompt: "The policy is dated after shipment. Tell the insurer which coverage-date evidence needs correction.",
             choices: [
               "Ask the insurer to amend or reissue the policy so it clearly shows coverage effective no later than Nov 15, then review the documents again.",
               "Present the policy as is because Nov 17 is before the credit's latest shipment date of Nov 20.",
@@ -962,6 +982,7 @@
           {
             title: "Select every item that is definitely a discrepancy.",
             instruction: "Compare the goods description, amount, quantity, and signature requirement separately.",
+            dialoguePrompt: "Place the credit and commercial invoice side by side. Check the description, quantity, amount, and signature.",
             choices: [
               "The invoice changes the goods description to AUDIO HEADSET & ACCESSORIES, which does not correspond to the credit's description.",
               "The invoice total of USD 81,000 exceeds the credit limit of USD 80,000.",
@@ -974,6 +995,7 @@
           {
             title: "How should the bank handle this invoice?",
             instruction: "Choose a practical action that addresses both discrepancies.",
+            dialoguePrompt: "The description differs and the invoice exceeds the credit. Tell the exporter how to correct and resubmit it.",
             choices: [
               "Hold acceptance and ask the exporter to correct the description and keep the drawing within USD 80,000, then compare the revised invoice again.",
               "Accept USD 81,000 because the 5% quantity tolerance also increases the permitted amount.",
@@ -1000,6 +1022,7 @@
           {
             title: "Place the freight, loading, and incident facts in the right relationship.",
             instruction: "Select the facts that support the risk decision in this case.",
+            dialoguePrompt: "Review the CFR contract, loading record, and loss report. Separate freight cost from risk transfer.",
             choices: [
               "Under CFR, the seller pays freight to the named destination, but the freight destination is not the risk-transfer point.",
               "The goods were loaded at Kaohsiung on Oct 12, before the at-sea incident on Oct 20.",
@@ -1012,6 +1035,7 @@
           {
             title: "How should you respond to the buyer's request for free replacements?",
             instruction: "Choose a response grounded in the timeline and CFR allocation.",
+            dialoguePrompt: "The buyer requests free replacements. Use the loading and loss dates to explain responsibility and the claim route.",
             choices: [
               "Explain that delivery was completed on board at Kaohsiung. Transit risk had transferred to the buyer, who should consult its insurer or the carrier about the loss.",
               "Replace the cargo because CFR Los Angeles keeps risk with the seller until unloading in Los Angeles.",
@@ -1038,6 +1062,7 @@
           {
             title: "What risk gap should be avoided while the container waits at the CY?",
             instruction: "Select all facts about the handover point, control, and later loading time.",
+            dialoguePrompt: "Compare when the buyer's carrier takes over at the CY with the later on-board time.",
             choices: [
               "The carrier takes over the container at the CY before it is loaded on board, leaving a time gap between the two events.",
               "FOB risk transfers on board, which can leave the seller bearing risk after handing over control while the container waits.",
@@ -1050,6 +1075,7 @@
           {
             title: "Which quotation and responsibility split fit the requested handover?",
             instruction: "Select the term with the named CY handover and the case's responsibility split.",
+            dialoguePrompt: "Name the CY handover point, then confirm who handles export clearance and who arranges main carriage.",
             choices: [
               "FCA Keelung Container Terminal. The seller handles export clearance, the buyer arranges main carriage, and delivery occurs when the nominated carrier takes over at the specified place.",
               "FOB Keelung Port. Delivery and risk transfer as soon as the container reaches the CY.",
@@ -1126,11 +1152,11 @@
     const gameView = $("gameView");
     const reportView = $("reportView");
     const stations = {
-      office: { name: "出口商辦公桌", nameEn: "Exporter desk", x: 19, y: 28, icon: "📄", staff: "出口商專員", staffEn: "Exporter specialist", greeting: "早安，專員！保險單剛送到，先一起核對裝船日期。", greetingEn: "Good morning! The insurance policy just arrived. Let's check its date against shipment." },
-      bank: { name: "銀行審單窗口", nameEn: "Bank document window", x: 50, y: 28, icon: "🏦", staff: "銀行審單員", staffEn: "Bank examiner", greeting: "您好，請把信用狀和發票並排，我們逐欄檢核。", greetingEn: "Welcome. Place the credit and invoice side by side, and we'll check each field." },
-      customs: { name: "海關申報窗口", nameEn: "Customs window", x: 81, y: 28, icon: "🛂", staff: "海關專員", staffEn: "Customs officer", greeting: "您好，出口申報窗口已開。請確認交貨條件和出口責任。", greetingEn: "Hello. The export declaration window is open. Let's confirm the delivery term and export responsibilities." },
-      buyer: { name: "越洋電話亭", nameEn: "Trade call booth", x: 25, y: 74, icon: "☎️", staff: "買方與承運人", staffEn: "Buyer and carrier", greeting: "您好，我是漢堡買方 Hans。關於海上貨損，我們先核對裝船時間。", greetingEn: "Hello, this is Hans in Hamburg. Let's review the loading date before discussing the sea loss." },
-      terminal: { name: "貨櫃場 CY", nameEn: "Container yard · CY", x: 75, y: 74, icon: "🚢", staff: "場站承運人", staffEn: "Terminal carrier", greeting: "您好，貨櫃已到 CY。請確認場站交接和實際上船的時間差。", greetingEn: "Welcome to the CY. Let's confirm the handover time and the later on-board time." }
+      office: { name: "出口商辦公桌", nameEn: "Exporter desk", x: 19, y: 28, icon: "📄", staff: "出口商專員", staffEn: "Exporter specialist", greeting: "早安，專員！保險單剛送到，先一起核對裝船日期。", greetingEn: "Good morning! The insurance policy just arrived. Let's check its date against shipment.", reply: "收到，我先比對實際裝船日與保單生效日。", replyEn: "I'll compare the actual shipment date with the policy's effective date." },
+      bank: { name: "銀行審單窗口", nameEn: "Bank document window", x: 50, y: 28, icon: "🏦", staff: "銀行審單員", staffEn: "Bank examiner", greeting: "您好，請把信用狀和發票並排，我們逐欄檢核。", greetingEn: "Welcome. Place the credit and invoice side by side, and we'll check each field.", reply: "我會分開核對品名、數量與信用狀金額。", replyEn: "I'll compare the description, quantity, and credit amount separately." },
+      customs: { name: "海關申報窗口", nameEn: "Customs window", x: 81, y: 28, icon: "🛂", staff: "海關專員", staffEn: "Customs officer", greeting: "您好，出口申報窗口已開。請確認交貨條件和出口責任。", greetingEn: "Hello. The export declaration window is open. Let's confirm the delivery term and export responsibilities.", reply: "我會按指定 CY 交接點選 FCA，並確認賣方辦理出口通關。", replyEn: "I'll use FCA at the named CY handover and confirm the seller handles export clearance." },
+      buyer: { name: "越洋電話亭", nameEn: "Trade call booth", x: 25, y: 74, icon: "☎️", staff: "買方與承運人", staffEn: "Buyer and carrier", greeting: "您好，我是漢堡買方 Hans。關於海上貨損，我們先核對裝船時間。", greetingEn: "Hello, this is Hans in Hamburg. Let's review the loading date before discussing the sea loss.", reply: "貨損發生在裝船後，我先依 CFR 的風險移轉點判斷。", replyEn: "The loss happened after loading, so I'll apply CFR's risk-transfer point." },
+      terminal: { name: "貨櫃場 CY", nameEn: "Container yard · CY", x: 75, y: 74, icon: "🚢", staff: "場站承運人", staffEn: "Terminal carrier", greeting: "您好，貨櫃已到 CY。請確認場站交接和實際上船的時間差。", greetingEn: "Welcome to the CY. Let's confirm the handover time and the later on-board time.", reply: "我會分開看 CY 承運人接管與實際上船，確認 FOB 的風險點。", replyEn: "I'll separate carrier handover at the CY from loading on board when checking the FOB risk point." }
     };
     const uiCopy = {
       zh: {
@@ -1170,6 +1196,7 @@
         worldArrived: (name, staff, greeting) => `${name} · ${staff}：「${greeting}」`, worldWalk: name => `本關核定站：${name}。點擊站點或地板移動，也可按 WASD / 方向鍵。`,
         emptySelection: "先選出你認為有證據支持的判斷，再提交。", hintTitles: ["第一層・概念線索", "第二層・迷思排除", "第三層・證據定位"],
         answerGood: "判斷成立・學習目標已驗證", answerTry: "還有線索沒有對上，再檢查一次。",
+        staffPraise: "窗口人員：做得很好，判斷正確。", staffRetry: "窗口人員：再核對一次文件證據，我們一起找出差異。",
         submitDecision: "提交判斷", showHint: "💡 給我一點線索", continueStep: "已理解，前往下一步 →",
         reportIntro: (name) => `${name} 已透過文件檢核與實務決策，完成四個案件。每個通關條件都對應一項可觀察的學習表現。`,
         reportElapsed: (time, hints) => `演練時間 ${time} · 使用線索 ${hints} 次`, downloadReport: "下載學習歷程 CSV", restartGame: "重新演練",
@@ -1212,6 +1239,7 @@
         worldArrived: (name, staff, greeting) => `${name} · ${staff}: “${greeting}”`, worldWalk: name => `This case is reviewed at ${name}. Click a station or floor tile, or use WASD / arrow keys.`,
         emptySelection: "Choose the evidence-based decision you want to submit.", hintTitles: ["Tier 1 · Concept clue", "Tier 2 · Misconception check", "Tier 3 · Evidence pinpoint"],
         answerGood: "Decision confirmed · learning objective verified", answerTry: "Some evidence is still unmatched. Review the case and try again.",
+        staffPraise: "Window staff: Well done. That's the right decision.", staffRetry: "Window staff: Let's check the documents again and find the mismatch.",
         submitDecision: "Submit decision", showHint: "💡 Give me a clue", continueStep: "I understand · Continue →",
         reportIntro: (name) => `${name} completed all four cases through document review and practical decisions. Each win condition measures an observable learning performance.`,
         reportElapsed: (time, hints) => `Practice time ${time} · Clues used ${hints}`, downloadReport: "Download learning record CSV", restartGame: "Play again",
@@ -1269,6 +1297,16 @@
     let arrivedAtStation = false;
     let footstepTimer = 0;
     let footstepCount = 0;
+    let footstepNoiseBuffer = null;
+    const walkingRouteNodes = [
+      { stationId: "office", x: stations.office.x, y: stations.office.y },
+      { stationId: "bank", x: stations.bank.x, y: stations.bank.y },
+      { stationId: "customs", x: stations.customs.x, y: stations.customs.y },
+      { x: stations.customs.x, y: stations.terminal.y },
+      { stationId: "terminal", x: stations.terminal.x, y: stations.terminal.y },
+      { stationId: "buyer", x: stations.buyer.x, y: stations.buyer.y },
+      { x: stations.buyer.x, y: stations.office.y }
+    ];
 
     function playTone(frequency, duration = .11, type = "sine", volume = .035) {
       if (!soundEnabled) return;
@@ -1290,15 +1328,51 @@
 
     function playFootstep() {
       if (!soundEnabled) return;
-      const pitch = footstepCount++ % 2 === 0 ? 118 : 96;
-      playTone(pitch, .075, "triangle", .026);
-      playTone(pitch * 1.8, .032, "sine", .008);
+      try {
+        audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+        if (audioContext.state === "suspended") audioContext.resume();
+        if (!footstepNoiseBuffer) {
+          const frameCount = Math.floor(audioContext.sampleRate * .12);
+          footstepNoiseBuffer = audioContext.createBuffer(1, frameCount, audioContext.sampleRate);
+          const samples = footstepNoiseBuffer.getChannelData(0);
+          for (let index = 0; index < samples.length; index++) {
+            samples[index] = (Math.random() * 2 - 1) * (1 - index / samples.length);
+          }
+        }
+
+        const now = audioContext.currentTime;
+        const noise = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        const noiseGain = audioContext.createGain();
+        noise.buffer = footstepNoiseBuffer;
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(620, now);
+        noiseGain.gain.setValueAtTime(.16, now);
+        noiseGain.gain.exponentialRampToValueAtTime(.001, now + .11);
+        noise.connect(filter).connect(noiseGain).connect(audioContext.destination);
+        noise.start(now);
+        noise.stop(now + .12);
+
+        const thump = audioContext.createOscillator();
+        const thumpGain = audioContext.createGain();
+        thump.type = "triangle";
+        thump.frequency.setValueAtTime(footstepCount++ % 2 === 0 ? 105 : 88, now);
+        thump.frequency.exponentialRampToValueAtTime(52, now + .13);
+        thumpGain.gain.setValueAtTime(.11, now);
+        thumpGain.gain.exponentialRampToValueAtTime(.001, now + .14);
+        thump.connect(thumpGain).connect(audioContext.destination);
+        thump.start(now);
+        thump.stop(now + .14);
+      } catch {
+        const pitch = footstepCount++ % 2 === 0 ? 105 : 88;
+        playTone(pitch, .13, "triangle", .08);
+      }
     }
 
     function startFootsteps() {
       window.clearInterval(footstepTimer);
       playFootstep();
-      footstepTimer = window.setInterval(playFootstep, 185);
+      footstepTimer = window.setInterval(playFootstep, 290);
     }
 
     function stopFootsteps() {
@@ -1359,22 +1433,52 @@
       const languagePrefix = language === "zh" ? "zh" : "en";
       const voice = voices.find(candidate => candidate.lang.toLowerCase() === languageTag.toLowerCase())
         || voices.find(candidate => candidate.lang.toLowerCase().startsWith(languagePrefix));
-      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined" || !voice) {
+      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
         playStationGreetingAudio(stationId);
         return;
       }
       try {
-        const utterance = new SpeechSynthesisUtterance(language === "zh" ? station.greeting : station.greetingEn);
-        utterance.lang = languageTag;
-        utterance.voice = voice;
-        utterance.rate = .96;
-        utterance.pitch = 1.04;
-        utterance.volume = .92;
-        utterance.onerror = () => playStationGreetingAudio(stationId);
-        window.speechSynthesis.speak(utterance);
+        const step = getCurrentStep();
+        const taskRequest = step.dialoguePrompt || step.title + (language === "zh" ? "。" : ". ") + step.instruction;
+        const lines = [
+          language === "zh" ? station.greeting : station.greetingEn,
+          taskRequest,
+          language === "zh" ? station.reply : station.replyEn
+        ];
+        lines.forEach((line, index) => {
+          const utterance = new SpeechSynthesisUtterance(line);
+          utterance.lang = languageTag;
+          if (voice) utterance.voice = voice;
+          utterance.rate = index === 1 ? .9 : .96;
+          utterance.pitch = index === 0 ? 1.04 : index === 1 ? 1 : .94;
+          utterance.volume = .95;
+          if (index === 0) {
+            utterance.onerror = () => {
+              window.speechSynthesis.cancel();
+              playStationGreetingAudio(stationId);
+            };
+          }
+          window.speechSynthesis.speak(utterance);
+        });
       } catch {
         playStationGreetingAudio(stationId);
       }
+    }
+
+    function speakStaffFeedback(isCorrect) {
+      if (!soundEnabled || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+      const voices = window.speechSynthesis.getVoices();
+      const languageTag = language === "zh" ? "zh-TW" : "en-US";
+      const languagePrefix = language === "zh" ? "zh" : "en";
+      const voice = voices.find(candidate => candidate.lang.toLowerCase() === languageTag.toLowerCase())
+        || voices.find(candidate => candidate.lang.toLowerCase().startsWith(languagePrefix));
+      const utterance = new SpeechSynthesisUtterance(uiCopy[language][isCorrect ? "staffPraise" : "staffRetry"]);
+      utterance.lang = languageTag;
+      if (voice) utterance.voice = voice;
+      utterance.rate = .96;
+      utterance.pitch = .96;
+      utterance.volume = .95;
+      window.speechSynthesis.speak(utterance);
     }
     function elapsedSeconds() {
       return startedAt.value ? Math.max(0, Math.floor((Date.now() - startedAt.value) / 1000)) : 0;
@@ -1468,9 +1572,12 @@
 
     function renderWorld() {
       const text = uiCopy[language];
+      const step = getCurrentStep();
       const destination = stations[getCurrentStep().station];
       const destinationName = language === "zh" ? destination.name : destination.nameEn;
       const destinationStaff = language === "zh" ? destination.staff : destination.staffEn;
+      const agentReply = language === "zh" ? destination.reply : destination.replyEn;
+      const staffRequest = step.dialoguePrompt || step.title + " " + step.instruction;
       const distanceToDestination = Math.hypot(playerPosition.x - destination.x, playerPosition.y - destination.y);
       arrivedAtStation = !walking && distanceToDestination <= 3;
       const avatar = $("playerAvatar");
@@ -1502,6 +1609,8 @@
         : text.travelDesc(destinationName, destinationStaff);
       $("worldMessage").textContent = arrivedAtStation
         ? text.worldArrived(destinationName, destinationStaff, language === "zh" ? destination.greeting : destination.greetingEn)
+          + "\n" + (language === "zh" ? "工作人員：「" : "Staff: “") + staffRequest + (language === "zh" ? "」" : "”")
+          + "\n" + (language === "zh" ? "專員：「" : "Trade specialist: “") + agentReply + (language === "zh" ? "」" : "”")
         : text.worldWalk(destinationName);
 
       document.querySelectorAll(".room-station").forEach(node => {
@@ -1513,7 +1622,75 @@
       });
     }
 
-    function movePlayerTo(x, y) {
+    function getStationWalkWaypoints(destinationStationId) {
+      const destination = stations[destinationStationId];
+      const destinationIndex = walkingRouteNodes.findIndex(node => node.stationId === destinationStationId);
+      const startIndex = walkingRouteNodes.findIndex(node => node.stationId
+        && Math.hypot(playerPosition.x - node.x, playerPosition.y - node.y) <= 3);
+      if (!destination || destinationIndex < 0 || startIndex < 0) {
+        return destination ? [{ x: destination.x, y: destination.y }] : [];
+      }
+      if (startIndex === destinationIndex) return [{ x: destination.x, y: destination.y }];
+
+      const createRoute = direction => {
+        const route = [walkingRouteNodes[startIndex]];
+        let index = startIndex;
+        while (index !== destinationIndex) {
+          index = (index + direction + walkingRouteNodes.length) % walkingRouteNodes.length;
+          route.push(walkingRouteNodes[index]);
+        }
+        return route;
+      };
+      const routeDistance = route => {
+        const bounds = $("roomMap").getBoundingClientRect();
+        let distance = 0;
+        for (let index = 1; index < route.length; index++) {
+          const deltaX = (route[index].x - route[index - 1].x) * bounds.width / 100;
+          const deltaY = (route[index].y - route[index - 1].y) * bounds.height / 100;
+          distance += Math.hypot(deltaX, deltaY);
+        }
+        return distance;
+      };
+      const forwardRoute = createRoute(1);
+      const backwardRoute = createRoute(-1);
+      const chosenRoute = routeDistance(forwardRoute) <= routeDistance(backwardRoute)
+        ? forwardRoute
+        : backwardRoute;
+      return chosenRoute.slice(1).map(({ x, y }) => ({ x, y }));
+    }
+
+    function walkToWaypoint(waypoints, waypointIndex) {
+      const waypoint = waypoints[waypointIndex];
+      const avatar = $("playerAvatar");
+      const bounds = $("roomMap").getBoundingClientRect();
+      const deltaX = (waypoint.x - playerPosition.x) * bounds.width / 100;
+      const deltaY = (waypoint.y - playerPosition.y) * bounds.height / 100;
+      const distance = Math.hypot(deltaX, deltaY);
+      const duration = Math.max(650, Math.min(1500, Math.round(distance / 230 * 1000)));
+      avatar.style.setProperty("--walk-duration", duration + "ms");
+      avatar.style.left = waypoint.x + "%";
+      avatar.style.top = waypoint.y + "%";
+      window.clearTimeout(walkingTimer);
+      walkingTimer = window.setTimeout(() => {
+        playerPosition = { x: waypoint.x, y: waypoint.y };
+        if (waypointIndex < waypoints.length - 1) {
+          walkToWaypoint(waypoints, waypointIndex + 1);
+          return;
+        }
+        walking = false;
+        stopFootsteps();
+        avatar.classList.remove("walking");
+        avatar.style.removeProperty("--walk-duration");
+        renderWorld();
+        playTone(490, .07, "triangle", .025);
+        if (arrivedAtStation) window.setTimeout(() => {
+          playTone(620, .08, "sine", .026);
+          speakStationGreeting(getCurrentStep().station);
+        }, 70);
+      }, duration + 30);
+    }
+
+    function movePlayerTo(x, y, stationId = null) {
       if (walking) return;
       const destination = stations[getCurrentStep().station];
       if (Math.hypot(x - destination.x, y - destination.y) <= 6) {
@@ -1522,32 +1699,21 @@
       }
       x = Math.max(8, Math.min(92, x));
       y = Math.max(17, Math.min(84, y));
+      const waypoints = stationId ? getStationWalkWaypoints(stationId) : [{ x, y }];
+      if (waypoints.length === 0) return;
       walking = true;
-      playTone(270, .055, "triangle", .018);
+      document.querySelector(".world-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      playTone(270, .055, "triangle", .035);
       startFootsteps();
       $("playerAvatar").classList.add("walking");
-      $("playerAvatar").style.left = `${x}%`;
-      $("playerAvatar").style.top = `${y}%`;
       $("locationText").textContent = uiCopy[language].walkingLocation;
       $("walkToTarget").disabled = true;
-      window.clearTimeout(walkingTimer);
-      walkingTimer = window.setTimeout(() => {
-        playerPosition = { x, y };
-        walking = false;
-        stopFootsteps();
-        $("playerAvatar").classList.remove("walking");
-        renderWorld();
-        playTone(490, .07, "triangle", .025);
-        if (arrivedAtStation) window.setTimeout(() => {
-          playTone(620, .08, "sine", .026);
-          speakStationGreeting(getCurrentStep().station);
-        }, 70);
-      }, 740);
+      walkToWaypoint(waypoints, 0);
     }
 
     function goToStation(stationId) {
       const station = stations[stationId];
-      if (station) movePlayerTo(station.x, station.y);
+      if (station) movePlayerTo(station.x, station.y, stationId);
     }
 
     function renderChoices(step, stepProgress) {
@@ -1594,18 +1760,21 @@
       box.hidden = false;
       box.className = `feedback ${stepProgress.solved ? "good" : "try"}`;
       const title = document.createElement("b");
+      const status = document.createElement("span");
       const message = document.createElement("span");
       if (stepProgress.solved) {
-        title.textContent = uiCopy[language].answerGood;
+        title.textContent = uiCopy[language].staffPraise;
+        status.textContent = uiCopy[language].answerGood;
         message.textContent = step.explanation;
       } else {
-        title.textContent = uiCopy[language].answerTry;
+        title.textContent = uiCopy[language].staffRetry;
+        status.textContent = uiCopy[language].answerTry;
         const hint = step.hints[Math.max(0, stepProgress.hints - 1)];
         const detail = stepProgress.errors >= 3 ? ` ${step.explanation}` : "";
         message.textContent = `${hint}${detail}`;
-        playTone(220, .15, "triangle", .03);
       }
-      box.replaceChildren(title, message);
+      status.className = "feedback-status";
+      box.replaceChildren(title, status, message);
     }
 
     function updateProgress() {
@@ -1680,6 +1849,7 @@
       } else {
         playTone(220, .15, "triangle", .03);
       }
+      speakStaffFeedback(correct);
       updateProgress();
     }
 
@@ -1773,6 +1943,8 @@
       playerPosition = { x: stations.office.x, y: stations.office.y };
       walking = false;
       stopFootsteps();
+      $("playerAvatar").classList.remove("walking");
+      $("playerAvatar").style.removeProperty("--walk-duration");
       if (window.speechSynthesis) window.speechSynthesis.cancel();
       stopStationGreetingAudio();
       window.clearTimeout(walkingTimer);
