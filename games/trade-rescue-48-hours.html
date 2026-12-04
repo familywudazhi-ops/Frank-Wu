@@ -333,11 +333,16 @@
     .room-station { position: absolute; z-index: 2; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
     .station-button {
       display: grid;
+      grid-template-rows: 56px 2.3em 2.3em;
+      align-content: center;
       justify-items: center;
-      min-width: 168px;
+      width: 182px;
+      min-width: 182px;
+      height: 142px;
+      box-sizing: border-box;
       border: 1px solid #d8e0e2;
       border-radius: 15px;
-      padding: 13px 13px 12px;
+      padding: 8px 12px;
       color: #41596b;
       background: rgba(255,254,250,.96);
       box-shadow: 0 6px 13px rgba(41,66,79,.12);
@@ -347,20 +352,20 @@
     .room-station.target .station-button { border: 2px solid #0f927f; background: #f2fff8; box-shadow: 0 0 0 5px rgba(15,146,127,.12), 0 8px 17px rgba(18,111,95,.17); animation: station-glow 1.8s ease-in-out infinite; }
     .room-station.current .station-button { border-color: #f17655; }
     @keyframes station-glow { 50% { box-shadow: 0 0 0 8px rgba(15,146,127,.08), 0 10px 20px rgba(18,111,95,.19); } }
-    .station-icon { display: grid; width: 56px; height: 56px; place-items: center; margin: -36px 0 8px; border: 2px solid #fffefa; border-radius: 15px; background: #ffe4d6; box-shadow: 0 3px 8px rgba(38,64,81,.1); font-size: 29px; }
+    .station-icon { display: grid; width: 56px; height: 56px; place-items: center; margin: 0; border: 2px solid #fffefa; border-radius: 15px; background: #ffe4d6; box-shadow: 0 3px 8px rgba(38,64,81,.1); font-size: 29px; }
     .bank-icon { background: #e2f1ff; }
     .customs-icon { background: #f4edff; }
     .buyer-icon { background: #fff1cb; }
     .terminal-icon { background: #daf3ed; }
-    .station-name { color: #24455e; font-size: 13px; font-weight: 900; white-space: nowrap; }
-    .station-sub { max-width: 100%; margin-top: 4px; color: #617681; text-align: center; font: 800 12px/1.2 ui-monospace, monospace; letter-spacing: .02em; }
-    .npc { position: absolute; top: -40px; right: -25px; display: grid; width: 60px; height: 60px; place-items: center; border: 3px solid #fff; border-radius: 50%; background: #ffe2ce; box-shadow: 0 4px 10px rgba(31,57,75,.18); font-size: 34px; animation: npc-bob 2.8s ease-in-out infinite; }
+    .station-name { display: flex; align-items: center; justify-content: center; height: 2.3em; color: #24455e; font-size: 13px; font-weight: 900; line-height: 1.2; text-align: center; white-space: normal; }
+    .station-sub { display: flex; align-items: center; justify-content: center; width: 100%; height: 2.3em; max-width: 100%; margin: 0; color: #617681; text-align: center; font: 800 12px/1.2 ui-monospace, monospace; letter-spacing: .02em; }
+    .npc { position: absolute; top: -22px; right: -25px; display: grid; width: 60px; height: 60px; place-items: center; border: 3px solid #fff; border-radius: 50%; background: #ffe2ce; box-shadow: 0 4px 10px rgba(31,57,75,.18); font-size: 34px; animation: npc-bob 2.8s ease-in-out infinite; }
     .npc-banker { background: #dceeff; animation-delay: -.7s; }
     .npc-customs { background: #eee8ff; animation-delay: -.3s; }
     .npc-buyer { background: #fff0c8; animation-delay: -1.2s; }
     .npc-carrier { background: #d9f1e8; animation-delay: -.9s; }
     @keyframes npc-bob { 50% { transform: translateY(-3px); } }
-    .player-character { position: absolute; z-index: 4; left: 19%; top: 28%; display: grid; justify-items: center; width: 110px; transform: translate(-50%, -90%); transition: left var(--walk-duration, 1.1s) cubic-bezier(.2,.75,.2,1), top var(--walk-duration, 1.1s) cubic-bezier(.2,.75,.2,1); pointer-events: none; }
+    .player-character { position: absolute; z-index: 4; left: 19%; top: 45%; display: grid; justify-items: center; width: 110px; transform: translate(-50%, -50%); transition: left var(--walk-duration, 1.1s) cubic-bezier(.2,.75,.2,1), top var(--walk-duration, 1.1s) cubic-bezier(.2,.75,.2,1); pointer-events: none; }
     .player-shadow { position: absolute; z-index: -1; bottom: 5px; width: 76px; height: 19px; border-radius: 50%; background: rgba(39,68,82,.2); filter: blur(2px); }
     .player-sprite { position: relative; font-size: 64px; filter: drop-shadow(0 4px 2px rgba(32,58,74,.16)); }
     .player-name { margin-top: -2px; border: 1px solid #f4d9ac; border-radius: 999px; padding: 3px 8px; color: #81542a; background: #fff9ec; font-size: 11px; font-weight: 900; }
@@ -419,11 +424,10 @@
       .progress-track { width: min(55vw, 300px); }
       .world-panel { padding: 10px; border-radius: 16px; }
       .room-map { height: 440px; border-width: 2px; }
-      .station-button { width: clamp(96px, 27vw, 120px); min-width: 0; padding: 10px 5px; border-radius: 13px; }
-      .station-icon { width: 44px; height: 44px; margin-top: -28px; font-size: 24px; }
-      .station-name { font-size: 13px; }
+      .station-button { grid-template-rows: 44px 2.3em 2.3em; width: clamp(96px, 27vw, 120px); min-width: 0; height: 124px; padding: 7px 4px; border-radius: 13px; }
+      .station-icon { width: 44px; height: 44px; font-size: 24px; }
       .station-sub { font-size: 12px; }
-      .npc { width: 58px; height: 58px; top: -36px; right: -18px; font-size: 32px; }
+      .npc { width: 58px; height: 58px; top: -22px; right: -18px; font-size: 32px; }
       .player-character { width: 94px; }
       .player-sprite { font-size: 58px; }
       .player-name { font-size: 11px; }
@@ -545,33 +549,33 @@
         </div>
         <div class="room-map" id="roomMap" tabindex="0" role="application" aria-label="戰情室地圖。點擊工作站移動，或使用 W A S D 和方向鍵走動。">
           <svg class="walkways" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M190 118 H500 H810 V311 H750 H250 V118 H190" fill="none" stroke="#8bb9c5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".8"/>
-            <path d="M190 118 H500 H810 V311 H750 H250 V118 H190" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".95"/>
-            <circle cx="190" cy="118" r="7" fill="#f17655"/><circle cx="500" cy="118" r="7" fill="#f5be4f"/><circle cx="810" cy="118" r="7" fill="#398fd1"/><circle cx="750" cy="311" r="7" fill="#0f927f"/><circle cx="250" cy="311" r="7" fill="#7a65c7"/>
+            <path d="M190 189 H500 H810 V231 H750 H250 V189 H190" fill="none" stroke="#8bb9c5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".8"/>
+            <path d="M190 189 H500 H810 V231 H750 H250 V189 H190" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".95"/>
+            <circle cx="190" cy="189" r="7" fill="#f17655"/><circle cx="500" cy="189" r="7" fill="#f5be4f"/><circle cx="810" cy="189" r="7" fill="#398fd1"/><circle cx="750" cy="231" r="7" fill="#0f927f"/><circle cx="250" cy="231" r="7" fill="#7a65c7"/>
           </svg>
           <div class="room-sunlight" aria-hidden="true"></div>
           <div class="room-window" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <div class="room-station" data-station="office" style="--x:19%;--y:28%">
+          <div class="room-station" data-station="office" style="--x:19%;--y:22%">
             <button class="station-button" type="button" aria-label="走到出口商辦公桌">
               <span class="station-icon office-icon">📄</span><span class="station-name" id="stationOfficeName">出口商辦公桌</span><span class="station-sub" id="stationOfficeSub">DOCUMENT DESK</span>
             </button><span class="npc npc-exporter" aria-hidden="true">🧑‍💼</span>
           </div>
-          <div class="room-station" data-station="bank" style="--x:50%;--y:28%">
+          <div class="room-station" data-station="bank" style="--x:50%;--y:22%">
             <button class="station-button" type="button" aria-label="走到銀行審單窗口">
               <span class="station-icon bank-icon">🏦</span><span class="station-name" id="stationBankName">銀行審單窗口</span><span class="station-sub" id="stationBankSub">L/C DOCUMENT CHECK</span>
             </button><span class="npc npc-banker" aria-hidden="true">👩‍💼</span>
           </div>
-          <div class="room-station" data-station="customs" style="--x:81%;--y:28%">
+          <div class="room-station" data-station="customs" style="--x:81%;--y:22%">
             <button class="station-button" type="button" aria-label="走到海關申報窗口">
               <span class="station-icon customs-icon">🛂</span><span class="station-name" id="stationCustomsName">海關申報窗口</span><span class="station-sub" id="stationCustomsSub">EXPORT CLEARANCE</span>
             </button><span class="npc npc-customs" aria-hidden="true">🧑‍✈️</span>
           </div>
-          <div class="room-station" data-station="buyer" style="--x:25%;--y:74%">
+          <div class="room-station" data-station="buyer" style="--x:25%;--y:78%">
             <button class="station-button" type="button" aria-label="走到越洋電話亭">
               <span class="station-icon buyer-icon">☎️</span><span class="station-name" id="stationBuyerName">越洋電話亭</span><span class="station-sub" id="stationBuyerSub">BUYER / CARRIER</span>
             </button><span class="npc npc-buyer" aria-hidden="true">🧑🏻‍💼</span>
           </div>
-          <div class="room-station" data-station="terminal" style="--x:75%;--y:74%">
+          <div class="room-station" data-station="terminal" style="--x:75%;--y:78%">
             <button class="station-button" type="button" aria-label="走到貨櫃場 CY">
               <span class="station-icon terminal-icon">🚢</span><span class="station-name" id="stationTerminalName">貨櫃場 CY</span><span class="station-sub" id="stationTerminalSub">CARRIER HANDOVER</span>
             </button><span class="npc npc-carrier" aria-hidden="true">🧑🏽‍🔧</span>
@@ -1291,7 +1295,14 @@
       }
     }
 
-    let playerPosition = { x: stations.office.x, y: stations.office.y };
+    const stationApproaches = {
+      office: { x: stations.office.x, y: 45 },
+      bank: { x: stations.bank.x, y: 45 },
+      customs: { x: stations.customs.x, y: 45 },
+      buyer: { x: stations.buyer.x, y: 55 },
+      terminal: { x: stations.terminal.x, y: 55 }
+    };
+    let playerPosition = { ...stationApproaches.office };
     let walking = false;
     let walkingTimer = 0;
     let arrivedAtStation = false;
@@ -1299,13 +1310,13 @@
     let footstepCount = 0;
     let footstepNoiseBuffer = null;
     const walkingRouteNodes = [
-      { stationId: "office", x: stations.office.x, y: stations.office.y },
-      { stationId: "bank", x: stations.bank.x, y: stations.bank.y },
-      { stationId: "customs", x: stations.customs.x, y: stations.customs.y },
-      { x: stations.customs.x, y: stations.terminal.y },
-      { stationId: "terminal", x: stations.terminal.x, y: stations.terminal.y },
-      { stationId: "buyer", x: stations.buyer.x, y: stations.buyer.y },
-      { x: stations.buyer.x, y: stations.office.y }
+      { stationId: "office", ...stationApproaches.office },
+      { stationId: "bank", ...stationApproaches.bank },
+      { stationId: "customs", ...stationApproaches.customs },
+      { x: stationApproaches.customs.x, y: stationApproaches.terminal.y },
+      { stationId: "terminal", ...stationApproaches.terminal },
+      { stationId: "buyer", ...stationApproaches.buyer },
+      { x: stationApproaches.buyer.x, y: stationApproaches.office.y }
     ];
 
     function playTone(frequency, duration = .11, type = "sine", volume = .035) {
@@ -1496,7 +1507,7 @@
       startedAt.value = Date.now();
       missionIndex = 0;
       stepIndex = 0;
-      playerPosition = { x: stations.office.x, y: stations.office.y };
+      playerPosition = { ...stationApproaches.office };
       document.querySelectorAll("#startView, #gameView, #reportView").forEach(view => view.classList.remove("active"));
       gameView.classList.add("active");
       $("topStatus").textContent = `專員 ${$("playerName").value.trim() || "TradeOps"} · 本機演練`;
@@ -1574,11 +1585,12 @@
       const text = uiCopy[language];
       const step = getCurrentStep();
       const destination = stations[getCurrentStep().station];
+      const destinationPosition = stationApproaches[getCurrentStep().station];
       const destinationName = language === "zh" ? destination.name : destination.nameEn;
       const destinationStaff = language === "zh" ? destination.staff : destination.staffEn;
       const agentReply = language === "zh" ? destination.reply : destination.replyEn;
       const staffRequest = step.dialoguePrompt || step.title + " " + step.instruction;
-      const distanceToDestination = Math.hypot(playerPosition.x - destination.x, playerPosition.y - destination.y);
+      const distanceToDestination = Math.hypot(playerPosition.x - destinationPosition.x, playerPosition.y - destinationPosition.y);
       arrivedAtStation = !walking && distanceToDestination <= 3;
       const avatar = $("playerAvatar");
       avatar.style.left = `${playerPosition.x}%`;
@@ -1586,8 +1598,9 @@
 
       let nearestName = text.locationHall;
       let nearestDistance = Infinity;
-      Object.values(stations).forEach(station => {
-        const distance = Math.hypot(playerPosition.x - station.x, playerPosition.y - station.y);
+      Object.entries(stationApproaches).forEach(([stationId, position]) => {
+        const station = stations[stationId];
+        const distance = Math.hypot(playerPosition.x - position.x, playerPosition.y - position.y);
         if (distance < nearestDistance) {
           nearestDistance = distance;
           nearestName = distance <= 10 ? (language === "zh" ? station.name : station.nameEn) : text.locationHall;
@@ -1615,15 +1628,15 @@
 
       document.querySelectorAll(".room-station").forEach(node => {
         const id = node.dataset.station;
-        const station = stations[id];
-        const distance = Math.hypot(playerPosition.x - station.x, playerPosition.y - station.y);
+        const position = stationApproaches[id];
+        const distance = Math.hypot(playerPosition.x - position.x, playerPosition.y - position.y);
         node.classList.toggle("target", id === getCurrentStep().station);
         node.classList.toggle("current", distance <= 5);
       });
     }
 
     function getStationWalkWaypoints(destinationStationId) {
-      const destination = stations[destinationStationId];
+      const destination = stationApproaches[destinationStationId];
       const destinationIndex = walkingRouteNodes.findIndex(node => node.stationId === destinationStationId);
       const startIndex = walkingRouteNodes.findIndex(node => node.stationId
         && Math.hypot(playerPosition.x - node.x, playerPosition.y - node.y) <= 3);
@@ -1692,7 +1705,7 @@
 
     function movePlayerTo(x, y, stationId = null) {
       if (walking) return;
-      const destination = stations[getCurrentStep().station];
+      const destination = stationApproaches[getCurrentStep().station];
       if (Math.hypot(x - destination.x, y - destination.y) <= 6) {
         x = destination.x;
         y = destination.y;
@@ -1712,8 +1725,8 @@
     }
 
     function goToStation(stationId) {
-      const station = stations[stationId];
-      if (station) movePlayerTo(station.x, station.y, stationId);
+      const approach = stationApproaches[stationId];
+      if (approach) movePlayerTo(approach.x, approach.y, stationId);
     }
 
     function renderChoices(step, stepProgress) {
@@ -1940,7 +1953,7 @@
       startedAt.value = 0;
       missionIndex = 0;
       stepIndex = 0;
-      playerPosition = { x: stations.office.x, y: stations.office.y };
+      playerPosition = { ...stationApproaches.office };
       walking = false;
       stopFootsteps();
       $("playerAvatar").classList.remove("walking");
