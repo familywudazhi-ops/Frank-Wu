@@ -369,7 +369,8 @@
     .player-shadow { position: absolute; z-index: -1; bottom: 5px; width: 76px; height: 19px; border-radius: 50%; background: rgba(39,68,82,.2); filter: blur(2px); }
     .player-sprite { position: relative; font-size: 64px; filter: drop-shadow(0 4px 2px rgba(32,58,74,.16)); }
     .player-name { margin-top: -2px; border: 1px solid #f4d9ac; border-radius: 999px; padding: 3px 8px; color: #81542a; background: #fff9ec; font-size: 11px; font-weight: 900; }
-    .player-bubble { position: absolute; top: -28px; left: 50%; width: max-content; max-width: 210px; transform: translateX(-50%); border: 1px solid #dce8eb; border-radius: 999px; padding: 6px 10px; color: #446071; background: #fff; box-shadow: 0 3px 8px rgba(41,66,79,.08); font-size: 11px; font-weight: 850; }
+    .player-bubble { position: absolute; top: 50%; left: calc(100% + 7px); width: max-content; max-width: 210px; transform: translateY(-50%); border: 1px solid #dce8eb; border-radius: 999px; padding: 6px 10px; color: #446071; background: #fff; box-shadow: 0 3px 8px rgba(41,66,79,.08); font-size: 11px; font-weight: 850; }
+    .player-character.bubble-left .player-bubble { right: calc(100% + 7px); left: auto; }
     .player-character.walking .player-sprite { animation: walk-bounce .18s ease-in-out infinite alternate; }
     @keyframes walk-bounce { to { transform: translateY(-6px) rotate(5deg); } }
     .room-stamp { position: absolute; right: 3%; bottom: 4%; color: rgba(69,99,108,.58); text-align: right; font: 850 11px/1.6 ui-monospace, monospace; letter-spacing: .1em; pointer-events: none; }
@@ -1593,6 +1594,7 @@
       const avatar = $("playerAvatar");
       avatar.style.left = `${playerPosition.x}%`;
       avatar.style.top = `${playerPosition.y}%`;
+      avatar.classList.toggle("bubble-left", playerPosition.x >= 60);
 
       let nearestName = text.locationHall;
       let nearestDistance = Infinity;
