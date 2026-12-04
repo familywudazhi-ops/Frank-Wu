@@ -572,8 +572,8 @@
             </button><span class="npc npc-customs" aria-hidden="true">🧑‍✈️</span>
           </div>
           <div class="room-station" data-station="buyer" style="--x:19%;--y:78%">
-            <button class="station-button" type="button" aria-label="走到越洋電話亭">
-              <span class="station-icon buyer-icon">☎️</span><span class="station-name" id="stationBuyerName">越洋電話亭</span><span class="station-sub" id="stationBuyerSub">BUYER / CARRIER</span>
+            <button class="station-button" type="button" aria-label="走到國際協調站">
+              <span class="station-icon buyer-icon">☎️</span><span class="station-name" id="stationBuyerName">國際協調站</span><span class="station-sub" id="stationBuyerSub">BUYER / CARRIER</span>
             </button><span class="npc npc-buyer" aria-hidden="true">🧑🏻‍💼</span>
           </div>
           <div class="room-station" data-station="terminal" style="--x:81%;--y:78%">
@@ -1176,7 +1176,7 @@
       office: { name: "出口商辦公桌", nameEn: "Exporter desk", x: 19, y: 28, icon: "📄", staff: "出口商專員", staffEn: "Exporter specialist", greeting: "早安，專員。資料剛送到，我陪你一起把重點核對清楚。", greetingEn: "Morning. The paperwork just came in. Let's go over the key details together.", reply: "好，我先把文件上的日期和條件核對清楚。", replyEn: "I'll check the dates and terms on the documents first." },
       bank: { name: "銀行審單窗口", nameEn: "Bank document window", x: 50, y: 28, icon: "🏦", staff: "銀行審單員", staffEn: "Bank examiner", greeting: "您好，文件先放在這裡吧。我們一起把信用狀和單據對一遍。", greetingEn: "Hi, let's lay out the credit and documents and check the important fields together.", reply: "我會把各個欄位分開核對，找出需要留意的地方。", replyEn: "I'll check the fields one by one and flag anything that needs attention." },
       customs: { name: "海關申報窗口", nameEn: "Customs window", x: 81, y: 28, icon: "🛂", staff: "海關專員", staffEn: "Customs officer", greeting: "您好，這票貨要辦出口申報。我們先對一下交貨地點和責任分工，好嗎？", greetingEn: "Hello. Before we file the export declaration, let's confirm the handover point and each party's responsibilities.", reply: "我會先確認指定交接地點，再核對出口通關由誰辦理。", replyEn: "I'll confirm the named handover point and who handles export clearance." },
-      buyer: { name: "越洋電話亭", nameEn: "Trade call booth", x: 25, y: 74, icon: "☎️", staff: "買方與承運人", staffEn: "Buyer and carrier", greeting: "嗨，我是漢堡的 Hans。貨物在海上受損了，咱們先把裝船和事故時間對一下，好嗎？", greetingEn: "Hi, this is Hans in Hamburg. The cargo was damaged at sea. Shall we check the loading and incident dates together?", reply: "我會先把時間線整理好，再一起確認後續怎麼處理。", replyEn: "I'll lay out the timeline first, then we can work through the next steps." },
+      buyer: { name: "國際協調站", nameEn: "Trade liaison", x: 25, y: 74, icon: "☎️", staff: "買方與承運人", staffEn: "Buyer and carrier", greeting: "嗨，我是漢堡的 Hans。貨物在海上受損了，咱們先把裝船和事故時間對一下，好嗎？", greetingEn: "Hi, this is Hans in Hamburg. The cargo was damaged at sea. Shall we check the loading and incident dates together?", reply: "我會先把時間線整理好，再一起確認後續怎麼處理。", replyEn: "I'll lay out the timeline first, then we can work through the next steps." },
       terminal: { name: "貨櫃場 CY", nameEn: "Container yard · CY", x: 75, y: 74, icon: "🚢", staff: "場站承運人", staffEn: "Terminal carrier", greeting: "您好，貨櫃剛到場站。我們先記下交接時間，再確認什麼時候裝船。", greetingEn: "Welcome to the yard. Let's note the handover time and check when the container is scheduled to go on board.", reply: "我會把 CY 交接和實際裝船時間分開記錄。", replyEn: "I'll record the CY handover and the actual on-board time separately." }
     };
     const uiCopy = {
@@ -1193,7 +1193,7 @@
         routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "通關規則", routeGoalText: "案件要先找出教材證據，再選擇合理處置。用提示也能完成學習目標，提示使用情形會列入學習紀錄。",
         worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "戰情室空間", legendPlayer: "你的專員", legendTarget: "本關核定站",
         stationOfficeName: "出口商辦公桌", stationOfficeSub: "DOCUMENT DESK", stationBankName: "銀行審單窗口", stationBankSub: "L/C DOCUMENT CHECK",
-        stationCustomsName: "海關申報窗口", stationCustomsSub: "EXPORT CLEARANCE", stationBuyerName: "越洋電話亭", stationBuyerSub: "BUYER / CARRIER",
+        stationCustomsName: "海關申報窗口", stationCustomsSub: "EXPORT CLEARANCE", stationBuyerName: "國際協調站", stationBuyerSub: "BUYER / CARRIER",
         stationTerminalName: "貨櫃場 CY", stationTerminalSub: "CARRIER HANDOVER", playerNameTag: "你", roomStampTitle: "出口作業區", roomStampSub: "TAIPEI · TRADEOPS",
         controlsMove: "移動專員", controlsClick: "點工作站可直接走過去", missionGoalTag: "本關學習目標", evidenceTitle: "案件證據・逐項比對", evidenceLabel: "CASE FILE",
         goalNoteTitle: "遊戲目標 = 學習目標。", goalNoteText: "你要完成的每個操作，正是貿易專員在真實文件與交易情境中需要做的判斷。",
@@ -1236,7 +1236,7 @@
         routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "MISSION RULE", routeGoalText: "Find evidence in the case file, then choose a practical response. Hints are allowed and recorded in the learning report.",
         worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "War-room floor", legendPlayer: "Your agent", legendTarget: "Current review station",
         stationOfficeName: "Exporter desk", stationOfficeSub: "DOCUMENT DESK", stationBankName: "Bank review window", stationBankSub: "L/C DOCUMENT CHECK",
-        stationCustomsName: "Customs window", stationCustomsSub: "EXPORT CLEARANCE", stationBuyerName: "Trade call booth", stationBuyerSub: "BUYER / CARRIER",
+        stationCustomsName: "Customs window", stationCustomsSub: "EXPORT CLEARANCE", stationBuyerName: "Trade liaison", stationBuyerSub: "BUYER / CARRIER",
         stationTerminalName: "Container yard · CY", stationTerminalSub: "CARRIER HANDOVER", playerNameTag: "YOU", roomStampTitle: "EXPORT OPERATIONS", roomStampSub: "TAIPEI · TRADEOPS",
         controlsMove: "Move your agent", controlsClick: "Click a station to walk there", missionGoalTag: "LEARNING OBJECTIVE", evidenceTitle: "Case evidence · compare each field", evidenceLabel: "CASE FILE",
         goalNoteTitle: "Game goal = learning goal.", goalNoteText: "Every action you complete models a decision a trade professional makes with real documents and transaction details.",
