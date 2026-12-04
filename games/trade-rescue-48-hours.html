@@ -549,9 +549,9 @@
         </div>
         <div class="room-map" id="roomMap" tabindex="0" role="application" aria-label="戰情室地圖。點擊工作站移動，或使用 W A S D 和方向鍵走動。">
           <svg class="walkways" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M190 189 H500 H810 V231 H750 H250 V189 H190" fill="none" stroke="#8bb9c5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".8"/>
-            <path d="M190 189 H500 H810 V231 H750 H250 V189 H190" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".95"/>
-            <circle cx="190" cy="189" r="7" fill="#f17655"/><circle cx="500" cy="189" r="7" fill="#f5be4f"/><circle cx="810" cy="189" r="7" fill="#398fd1"/><circle cx="750" cy="231" r="7" fill="#0f927f"/><circle cx="250" cy="231" r="7" fill="#7a65c7"/>
+            <path d="M190 189 H500 H810 V231 H190 V189" fill="none" stroke="#8bb9c5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".8"/>
+            <path d="M190 189 H500 H810 V231 H190 V189" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".95"/>
+            <circle cx="190" cy="189" r="7" fill="#f17655"/><circle cx="500" cy="189" r="7" fill="#f5be4f"/><circle cx="810" cy="189" r="7" fill="#398fd1"/><circle cx="810" cy="231" r="7" fill="#0f927f"/><circle cx="190" cy="231" r="7" fill="#7a65c7"/>
           </svg>
           <div class="room-sunlight" aria-hidden="true"></div>
           <div class="room-window" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -570,12 +570,12 @@
               <span class="station-icon customs-icon">🛂</span><span class="station-name" id="stationCustomsName">海關申報窗口</span><span class="station-sub" id="stationCustomsSub">EXPORT CLEARANCE</span>
             </button><span class="npc npc-customs" aria-hidden="true">🧑‍✈️</span>
           </div>
-          <div class="room-station" data-station="buyer" style="--x:25%;--y:78%">
+          <div class="room-station" data-station="buyer" style="--x:19%;--y:78%">
             <button class="station-button" type="button" aria-label="走到越洋電話亭">
               <span class="station-icon buyer-icon">☎️</span><span class="station-name" id="stationBuyerName">越洋電話亭</span><span class="station-sub" id="stationBuyerSub">BUYER / CARRIER</span>
             </button><span class="npc npc-buyer" aria-hidden="true">🧑🏻‍💼</span>
           </div>
-          <div class="room-station" data-station="terminal" style="--x:75%;--y:78%">
+          <div class="room-station" data-station="terminal" style="--x:81%;--y:78%">
             <button class="station-button" type="button" aria-label="走到貨櫃場 CY">
               <span class="station-icon terminal-icon">🚢</span><span class="station-name" id="stationTerminalName">貨櫃場 CY</span><span class="station-sub" id="stationTerminalSub">CARRIER HANDOVER</span>
             </button><span class="npc npc-carrier" aria-hidden="true">🧑🏽‍🔧</span>
@@ -1313,10 +1313,8 @@
       { stationId: "office", ...stationApproaches.office },
       { stationId: "bank", ...stationApproaches.bank },
       { stationId: "customs", ...stationApproaches.customs },
-      { x: stationApproaches.customs.x, y: stationApproaches.terminal.y },
       { stationId: "terminal", ...stationApproaches.terminal },
-      { stationId: "buyer", ...stationApproaches.buyer },
-      { x: stationApproaches.buyer.x, y: stationApproaches.office.y }
+      { stationId: "buyer", ...stationApproaches.buyer }
     ];
 
     function playTone(frequency, duration = .11, type = "sine", volume = .035) {
