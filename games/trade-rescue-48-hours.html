@@ -1499,9 +1499,9 @@
         lowpass.type = "lowpass";
         lowpass.frequency.setValueAtTime(430, now);
         volume.gain.setValueAtTime(.0001, now);
-        volume.gain.linearRampToValueAtTime(.014, now + 1.1);
+        volume.gain.linearRampToValueAtTime(.022, now + 1.1);
         swell.frequency.setValueAtTime(.12, now);
-        swellDepth.gain.setValueAtTime(.004, now);
+        swellDepth.gain.setValueAtTime(.006, now);
         source.connect(highpass).connect(lowpass).connect(volume).connect(audioContext.destination);
         swell.connect(swellDepth).connect(volume.gain);
         source.start(now);
@@ -1568,7 +1568,8 @@
           const source = audioContext.createBufferSource();
           const volume = audioContext.createGain();
           source.buffer = buffer;
-          volume.gain.setValueAtTime(.92, audioContext.currentTime);
+          source.playbackRate.setValueAtTime(language === "zh" ? 1.02 : 1, audioContext.currentTime);
+          volume.gain.setValueAtTime(.86, audioContext.currentTime);
           source.connect(volume).connect(audioContext.destination);
           stationGreetingSource = source;
           source.onended = () => {
