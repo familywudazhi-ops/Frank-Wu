@@ -1165,7 +1165,6 @@
     let audioContext = null;
     let introSoundscapeStarted = false;
     let introSoundscapeStarting = false;
-    let seagullCallTimer = 0;
     let stationGreetingSource = null;
     let stationSpeechTimer = 0;
     let stationSpeechRequest = 0;
@@ -1483,36 +1482,13 @@
         const playAttempt = seaWash.play();
         if (playAttempt?.catch) playAttempt.catch(() => {});
       }
-      playSeagullCall();
-    }
-
-    function playSeagullCall() {
-      if (!soundEnabled || terminalDialogueActive) return;
-      const gull = $("cySeagullAudio");
-      if (!gull) return;
-      gull.volume = .34;
-      gull.currentTime = 0;
-      const playAttempt = gull.play();
-      if (playAttempt?.then) {
-        playAttempt.then(() => {
-          window.clearTimeout(seagullCallTimer);
-          seagullCallTimer = window.setTimeout(playSeagullCall, 16000 + Math.random() * 5000);
-        }).catch(() => {});
-      }
     }
 
     function stopSeaWash() {
-      window.clearTimeout(seagullCallTimer);
-      seagullCallTimer = 0;
       const seaWash = $("cySeaWashAudio");
-      const gull = $("cySeagullAudio");
       if (seaWash) {
         seaWash.pause();
         seaWash.currentTime = 0;
-      }
-      if (gull) {
-        gull.pause();
-        gull.currentTime = 0;
       }
     }
 
@@ -2386,9 +2362,9 @@
     });
     setLanguage("zh");
   </script>
-<!-- Separate harbor sound recordings, stored as individual files for playback and review. -->
-<audio id="cyShipHornAudio" preload="auto" playsinline hidden src="audio/Steamboat_horn.ogg"></audio>
-<audio id="cySeaWashAudio" preload="auto" loop playsinline hidden src="audio/Water_over_rocks_as_tide_recedes.ogg"></audio>
-<audio id="cySeagullAudio" preload="auto" playsinline hidden src="audio/Laughing_gull.ogg"></audio>
+<!-- Cargo Ship Horn by Universfield, from Pixabay under the Pixabay Content License. https://pixabay.com/ja/sound-effects/%E6%98%A0%E7%94%BB%E3%81%A8%E7%89%B9%E6%AE%8A%E5%8A%B9%E6%9E%9C-cargo-ship-horn-352063/ -->
+<!-- Ocean waves with gulls by freesound_community, from Pixabay under the Pixabay Content License. https://pixabay.com/sound-effects/nature-ocean-waves-with-gulls-27161/ -->
+<audio id="cyShipHornAudio" preload="auto" playsinline hidden src="audio/universfield-cargo-ship-horn-352063.mp3"></audio>
+<audio id="cySeaWashAudio" preload="auto" loop playsinline hidden src="audio/freesound_community-ocean-waves-with-gulls-27161.mp3"></audio>
 </body>
 </html>
