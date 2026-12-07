@@ -2004,6 +2004,7 @@
             if (!atStation || currentStationId !== arrivedStationId) return;
             playTone(620, .08, "sine", .026);
             speakStationGreeting(arrivedStationId);
+            document.querySelector(".decision-panel").scrollIntoView({ behavior: "smooth", block: "start" });
           }, terminalArrival && soundEnabled ? 1750 : 70);
         } else {
           stopMaritimeAudio();
