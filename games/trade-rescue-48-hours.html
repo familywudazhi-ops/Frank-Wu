@@ -1940,6 +1940,7 @@
 
       document.querySelectorAll(".room-station").forEach(node => {
         const id = node.dataset.station;
+        const station = stations[id];
         const position = stationApproaches[id];
         const distance = Math.hypot(playerPosition.x - position.x, playerPosition.y - position.y);
         node.classList.toggle("target", id === getCurrentStep().station);
