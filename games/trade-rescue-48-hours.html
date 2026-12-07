@@ -2317,6 +2317,9 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       if (stepIndex < mission.steps.length - 1) {
         stepIndex += 1;
         renderMission();
+        if (arrivedAtStation && currentStationId) {
+          window.setTimeout(() => speakStationGreeting(currentStationId), 180);
+        }
         scrollToCurrentWorkArea();
         return;
       }
@@ -2325,6 +2328,9 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
         missionIndex += 1;
         stepIndex = 0;
         renderMission();
+        if (arrivedAtStation && currentStationId) {
+          window.setTimeout(() => speakStationGreeting(currentStationId), 180);
+        }
         scrollToCurrentWorkArea();
         return;
       }
