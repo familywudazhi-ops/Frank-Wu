@@ -510,6 +510,7 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
 
+    .qr-fallback-note{font-size:13px;color:#6b7280;max-width:164px;text-align:center}
     .mission-visuals{display:flex;align-items:center;gap:16px;margin:16px 0 4px;min-height:128px}
     #staffAvatar{width:96px;height:96px;flex:0 0 96px;border-radius:24px;object-fit:cover;background:#eef4f6;border:2px solid #d7e4e8}
     #missionVisual{margin:0;flex:1;min-width:0}
@@ -603,8 +604,8 @@
         </ol>
       </section>
       <aside class="student-qr" aria-labelledby="studentQrTitle">
-        <div class="student-qr-copy"><span class="student-qr-icon" aria-hidden="true">📱</span><div><strong id="studentQrTitle">學生手機掃碼加入</strong><p id="studentQrDescription">老師可投影或列印此碼，學生掃描後即可進入練習。</p><a id="studentQrLink" href="https://familywudazhi-ops.github.io/Frank-Wu/games/trade-rescue-48-hours.html" target="_blank" rel="noreferrer">直接開啟遊戲</a></div></div>
-        <img id="studentQrImage" src="trade-rescue-48-hours-qr.svg" alt="掃描 QR Code 從手機開啟遊戲" width="164" height="164">
+        <div class="student-qr-copy"><span class="student-qr-icon" aria-hidden="true">📱</span><div><strong id="studentQrTitle">學生手機掃碼加入</strong><p id="studentQrDescription">老師可投影或列印此碼，學生掃描後即可進入練習。</p><a id="studentQrLink" href="https://familywudazhi-ops.github.io/Frank-Wu/games/trade-route-rescue-week11-14.html" target="_blank" rel="noreferrer">直接開啟遊戲</a></div></div>
+        <img id="studentQrImage" src="" alt="掃描 QR Code 從手機開啟遊戲" width="164" height="164"><p class="qr-fallback-note" id="qrUnavailable" hidden></p>
       </aside>
       <p class="footer-note" id="startNote">本遊戲依指定教材中的四個案例改編，採自我步調練習。答錯會得到漸進線索，沒有倒數扣分或排行榜。</p>
     </section>
@@ -620,7 +621,7 @@
           <div><div class="world-eyebrow" id="worldEyebrow">TRADEOPS FLOOR · 2D WALK-THROUGH</div><h2 id="worldTitle">貿易航線工作區</h2></div>
           <div class="world-legend"><span><i class="legend-player"></i><b id="legendPlayer">你的專員</b></span><span><i class="legend-target"></i><b id="legendTarget">本關核定站</b></span></div>
         </div>
-        <div class="room-map" id="roomMap" role="group" aria-label="依序從成本核算桌前往銀行審單、海關申報、CY 貨櫃場，最後至買方交付區。">
+        <div class="room-map" id="roomMap" role="group" aria-label="依序從成本核算桌前往裝運港碼頭、運費報價窗口、目的地通關窗口，再到買方交付區。">
           <svg class="walkways" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
             <path d="M190 189 H500 H810 V231 H190 V189" fill="none" stroke="#8bb9c5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".8"/>
             <path d="M190 189 H500 H810 V231 H190 V189" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".95"/>
@@ -718,7 +719,7 @@
 
     <section class="view" id="reportView" aria-labelledby="reportTitle">
       <div class="report-hero">
-        <div class="eyebrow" id="reportEyebrow"><i></i> CASE CLOSED · LEARNING PROVEN</div>
+        <div class="eyebrow" id="reportEyebrow"><i></i> ROUTE COMPLETE · LEARNING PROVEN</div>
         <h1 id="reportTitle">四週任務，全部完成。</h1>
         <p id="reportIntro"></p>
         <div class="mastery-line"><span class="mastery-number" id="masteryNumber">4/4</span><span class="mastery-label"><span id="masteryCaption">學習目標已由實際決策驗證</span><br><span id="reportElapsed"></span></span></div>
@@ -2007,13 +2008,13 @@ const missionRunOrder = [0, 1, 2, 3];
         brandTitle: "貿易航線救援", topStatusIdle: "離線可玩・進度僅留在本機",
         startEyebrow: "WEEK 11–14 · INTERNATIONAL TRADE QUEST", startTitleHtml: "你的判斷，<span>讓貿易順利交付。</span>",
         startDescription: "擔任貿易航線專員，依序處理四週國際貿易任務。核對出口成本、運送條件、報價與目的地交貨，完成 12 個決策。",
-        goalLabel: "遊戲目標", learningLabelText: "學習目標", goalSub: "用正確的證據與決策完成每份週次",
-        playerNameLabel: "學生姓名或學號（選填）", playerNamePlaceholder: "例如：王小明／S1234567", startButtonText: "開始處理週次", heroCaption: "四週內容，十二個關鍵決定",
+        goalLabel: "遊戲目標", learningLabelText: "學習目標", goalSub: "用證據和正確決策完成每週學習目標",
+        playerNameLabel: "學生姓名或學號（選填）", playerNamePlaceholder: "例如：王小明／S1234567", startButtonText: "開始第一週任務", heroCaption: "四週內容，十二個關鍵決定",
         chipOneTitle: "出口成本核算", chipOneDesc: "從製造到出口港逐項列出成本",
         chipTwoTitle: "FOB／FAS 與 CFR／CIF", chipTwoDesc: "比較裝船、費用與風險移轉點",
         chipThreeTitle: "處理目的地交貨", chipThreeDesc: "辨認 DAP／DPU／DDP 責任",
         startNote: "依序完成 Week 11–14 四個任務，共 12 題。每題先聽窗口與專員對話，再看證據、作判斷。沒有倒數期限，提示與重試不扣分，完成後可下載 CSV 學習紀錄。",
-        studentQrTitle: "學生手機掃碼加入", studentQrDescription: "老師可投影或列印此碼，學生掃描後即可進入練習。", studentQrLink: "直接開啟遊戲",
+        studentQrTitle: "學生手機掃碼加入", studentQrDescription: "老師可投影或列印此碼，學生掃描後即可進入練習。", studentQrLink: "直接開啟遊戲", qrUnavailable: "QR Code 載入失敗，請使用上方連結直接開啟。", roomMapDescription: "依序從成本核算桌前往裝運港碼頭、運費報價窗口、目的地通關窗口，再到買方交付區。",
         routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "通關規則", routeGoalText: "依序前往出口成本桌 → 裝運港碼頭 → 海運報價窗口 → 目的地通關 → 買方交付區。完成四週 12 題即可通關。",
         worldEyebrow: "TRADE ROUTE · 2D WALK-THROUGH", worldTitle: "貿易航線工作區", legendPlayer: "你的專員", legendTarget: "下一站",
         stationOfficeName: "成本核算桌", stationOfficeSub: "COST DESK", stationBankName: "運費報價窗口", stationBankSub: "FREIGHT QUOTE",
@@ -2034,22 +2035,22 @@ const missionRunOrder = [0, 1, 2, 3];
         certificateBasis: "核驗紀錄由本機遊戲產生。教師可查看下方逐案結果，或下載 CSV 留存。",
         certificateAttemptTotal: (attempts, errors) => String(attempts) + " 次 / " + String(errors) + " 次",
         printCertificate: "列印完成核驗單",
-        reportEyebrow: "CASE CLOSED · LEARNING PROVEN", reportTitle: "四週任務，全部完成。", masteryCaption: "學習目標已由實際決策驗證",
-        reportNote: "紀錄只在本機生成，不會送出到伺服器。CSV 含姓名或學號、各案完成情形、重試、提示與總練習時間，請交給教師。4/4 表示完成所有週次；提示、重試和速度不扣分。",
+        reportEyebrow: "ROUTE COMPLETE · LEARNING PROVEN", reportTitle: "四週任務，全部完成。", masteryCaption: "學習目標已由實際決策驗證",
+        reportNote: "紀錄只在本機生成，不會送出到伺服器。CSV 含姓名或學號、四週完成情形、重試、提示與總練習時間。4/4 表示四週任務均完成；提示、重試和速度不扣分。",
         soundOn: "🔊 音效開啟", soundOff: "🔇 音效關閉", soundPrompt: "🔊 點一下聽三種港口音效", soundAriaPrompt: "依序播放船笛、海浪與海鷗聲", languageLabel: "EN", languageAria: "Switch to English",
         rolePrefix: "角色", locationHall: "戰情室走道", arrivingLabel: "移動中…", greetingLabel: "到站！開始核定",
         howToTitle: "操作說明",
         howToStep1: "依序前往地圖上亮起的下一站。到站後先聽窗口對話。",
-        howToStep2: "閱讀週次證據與任務說明，依「可複選」或「單選」選出答案；選項順序每次演練都會改變。",
+        howToStep2: "閱讀本題證據與任務說明，選出一個最適答案；選項位置每次演練都會改變。",
         howToStep3: "提交判斷。若答錯，參考線索再試；答對後按「已理解，前往下一步」。",
         howToStep4: "完成四週 12 題達到 4/4，即可列印核驗單或下載 CSV 學習紀錄。",
 introStripLabel: "遊戲學習內容", progressAria: "已驗證的學習目標", routeAria: "週次路線", playerAria: "玩家專員",
         feedbackEmpty: "先選出你認為有證據支持的判斷，再提交。", progressLabel: count => `學習目標 ${count} / ${missions.length}`,
         hintCounter: count => `HINT ${count} / 3`, roleText: role => `角色 · ${role}`, reportWeekLine: (goal, errors, hints) => `${goal} 重試 ${errors} 次 · 使用線索 ${hints} 次`,
-        reportNameFallback: "貿易專員", reportCount: count => `${count}/4`, reportTitleCount: count => `${count} 個實務目標，全部完成。`,
+        reportNameFallback: "貿易專員", reportCount: count => `${count}/4`, reportTitleCount: count => `四週任務，全部完成。`,
         answerYes: "是", answerNo: "否", retryText: (attempts, errors) => `${attempts} 次作答 / ${errors} 次修正`, hintText: count => `${count} 次`,
         summaryHints: count => `總提示 ${count} 次`, soundAriaOn: "音效開啟", soundAriaOff: "音效關閉",
-        topStatusActive: name => `專員 ${name} · 本機演練`, progressDone: "所有實務目標均已驗證", progressWork: "找證據 → 做判斷 → 解決週次",
+        topStatusActive: name => `專員 ${name} · 本機演練`, progressDone: "所有實務目標均已驗證", progressWork: "找證據 → 做判斷 → 完成任務",
         routeVerified: "學習目標已驗證", routeCurrent: "目前週次", routeNext: "待處理",
         currentLocation: name => `目前位置：${name}`, destination: name => `　｜　目的地：${name}`,
         walkingLocation: "目前位置：移動中…", playerWalking: "移動中…", playerReady: "到站！開始核定", stationStopLabel: "已到站",
@@ -2075,7 +2076,7 @@ introStripLabel: "遊戲學習內容", progressAria: "已驗證的學習目標",
         chipTwoTitle: "FOB/FAS and CFR/CIF", chipTwoDesc: "Compare loading, cost, and risk-transfer points",
         chipThreeTitle: "Destination delivery", chipThreeDesc: "Distinguish DAP, DPU, and DDP duties",
         startNote: "Complete the four Week 11–14 missions and 12 decisions in order. Hear the staff and officer dialogue, review the evidence, and decide. There is no countdown. Hints and retries are not penalized. Download the CSV learning record at completion.",
-        studentQrTitle: "Scan to join on mobile", studentQrDescription: "Project or print this code so students can open the practice on their phones.", studentQrLink: "Open the game directly",
+        studentQrTitle: "Scan to join on mobile", studentQrDescription: "Project or print this code so students can open the practice on their phones.", studentQrLink: "Open the game directly", qrUnavailable: "The QR code could not load. Use the direct game link above.", roomMapDescription: "Follow the route from the cost desk to the port, freight quote, destination customs, and buyer handover stations.",
         routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "MISSION RULE", routeGoalText: "Follow the route in order: Cost desk → Port of shipment → Freight quote → Destination customs → Buyer delivery. Complete all 12 questions across four weeks.",
         worldEyebrow: "TRADE ROUTE · 2D WALK-THROUGH", worldTitle: "Trade route operations floor", legendPlayer: "Your agent", legendTarget: "Next station",
         stationOfficeName: "Cost desk", stationOfficeSub: "EXPORT COSTS", stationBankName: "Freight quotation desk", stationBankSub: "OCEAN FREIGHT",
@@ -2096,7 +2097,7 @@ introStripLabel: "遊戲學習內容", progressAria: "已驗證的學習目標",
         certificateBasis: "This record is generated on this device. Teachers can review each week below or download the CSV.",
         certificateAttemptTotal: (attempts, errors) => String(attempts) + " / " + String(errors),
         printCertificate: "Print completion record",
-        reportEyebrow: "CASE CLOSED · LEARNING PROVEN", reportTitle: "All four weekly missions complete.", masteryCaption: "Learning objectives verified through decisions",
+        reportEyebrow: "ROUTE COMPLETE · LEARNING PROVEN", reportTitle: "All four weekly missions complete.", masteryCaption: "Learning objectives verified through decisions",
         reportNote: "This record stays on this device. The CSV includes the student name or ID, weekly completion, retries, hints, and total practice time. A 4/4 means all four weekly missions are complete. Hints, retries, and speed are not penalized.",
         soundOn: "🔊 Sound on", soundOff: "🔇 Sound off", soundPrompt: "🔊 Tap to hear all three harbor sounds", soundAriaPrompt: "Play the horn, surf, and gull call in sequence", languageLabel: "繁中", languageAria: "Switch to Traditional Chinese",
         rolePrefix: "Role", locationHall: "War-room floor", arrivingLabel: "On the move…", greetingLabel: "Arrived! Ready to review",
@@ -2108,7 +2109,7 @@ introStripLabel: "遊戲學習內容", progressAria: "已驗證的學習目標",
 introStripLabel: "Game learning content", progressAria: "Verified learning objectives", routeAria: "Week route", playerAria: "Player agent",
         feedbackEmpty: "Choose the evidence-based decision you want to submit.", progressLabel: count => `Learning objectives ${count} / ${missions.length}`,
         hintCounter: count => `HINT ${count} / 3`, roleText: role => `Role · ${role}`, reportWeekLine: (goal, errors, hints) => `${goal} · ${errors} retries · ${hints} clues used`,
-        reportNameFallback: "Trade specialist", reportCount: count => `${count}/4`, reportTitleCount: count => `All ${count} practical objectives complete.`,
+        reportNameFallback: "Trade specialist", reportCount: count => `${count}/4`, reportTitleCount: count => `All four weekly missions complete.`,
         answerYes: "Yes", answerNo: "No", retryText: (attempts, errors) => `${attempts} attempts / ${errors} corrections`, hintText: count => `${count}`,
         summaryHints: count => `Total clues ${count}`, soundAriaOn: "Sound on", soundAriaOff: "Sound off",
         topStatusActive: name => `Agent ${name} · Local session`, progressDone: "All practical objectives verified", progressWork: "Find evidence → decide → resolve the case",
@@ -2136,6 +2137,32 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       $("soundToggle").setAttribute("aria-label", needsGesture ? text.soundAriaPrompt : (soundEnabled ? text.soundAriaOn : text.soundAriaOff));
     }
 
+    function updateStudentEntryLink(text) {
+      const defaultStudentUrl = "https://familywudazhi-ops.github.io/Frank-Wu/games/trade-route-rescue-week11-14.html";
+      let studentUrl = defaultStudentUrl;
+      try {
+        const currentUrl = new URL(window.location.href);
+        if (currentUrl.protocol === "https:" || currentUrl.protocol === "http:") {
+          currentUrl.search = "";
+          currentUrl.hash = "";
+          studentUrl = currentUrl.href;
+        }
+      } catch {}
+      const link = $("studentQrLink");
+      const image = $("studentQrImage");
+      const fallback = $("qrUnavailable");
+      link.href = studentUrl;
+      image.alt = text.qrUnavailable;
+      image.hidden = false;
+      fallback.hidden = true;
+      image.onerror = () => {
+        image.onerror = null;
+        image.hidden = true;
+        fallback.hidden = false;
+      };
+      image.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=svg&data=" + encodeURIComponent(studentUrl);
+    }
+
     function setLanguage(next) {
       language = next;
       missions = language === "en" ? buildEnglishMissions() : missionRunOrder.map(index => chineseMissions[index]);
@@ -2148,6 +2175,8 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       $("playerName").placeholder = text.playerNamePlaceholder;
       $("languageToggle").textContent = text.languageLabel;
       $("languageToggle").setAttribute("aria-label", text.languageAria);
+      $("roomMap").setAttribute("aria-label", text.roomMapDescription);
+      updateStudentEntryLink(text);
       updateSoundControl();
       $("startButtonText").textContent = text.startButtonText;
       $("submitDecision").textContent = `${text.submitDecision} ↗`;
