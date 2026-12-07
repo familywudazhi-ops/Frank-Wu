@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe5">
+  <meta name="description" content="大直樂活太極拳學習社群的參與方式頁面。">
+  <title>參與方式｜大直樂活太極拳</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="大直樂活太極拳首頁">
+      <span class="brand-mark" aria-hidden="true">太</span>
+      <span><span class="brand-name">大直樂活太極拳</span><span class="brand-sub">DAZHI TAI CHI COMMUNITY</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主要導覽">
+      <a href="index.html">首頁</a>
+      <a href="about.html">關於我們</a>
+      <a href="learning.html">學習路徑</a>
+      <a href="practice-data.html">練習資料</a>
+      <a href="guidelines.html">社群規範</a>
+      <a href="daily-practice.html">日常練習</a>
+      <a href="join.html" aria-current="page">參與方式</a>
+    </nav>
+    <a class="header-cta" href="join.html">認識共練方式 <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mainNav">☰</button>
+  </header>
+  <main>
+<section class="join-section" id="join" aria-labelledby="joinTitle">
+      <div class="join-panel">
+        <div>
+          <span class="eyebrow">JOIN THE PRACTICE</span>
+          <h2 id="joinTitle">想一起練習嗎？</h2>
+          <p>歡迎先了解社群的練習安排，再依自己的時間與狀況參與。課程時間、實際場地、帶領者介紹與聯絡方式，請由社群管理者補入最新資訊。</p>
+          <div class="copy-row">
+            <button class="copy-button" id="copyInquiry" type="button">複製詢問文字</button>
+            <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <dl class="info-list">
+          <div class="info-row"><dt>練習時間</dt><dd>依社群最新公告</dd></div>
+          <div class="info-row"><dt>練習地點</dt><dd>大直地區，實際場地依公告</dd></div>
+          <div class="info-row"><dt>參與對象</dt><dd>想學習太極、願意循序練習的夥伴</dd></div>
+          <div class="info-row"><dt>聯絡方式</dt><dd>待社群管理者補入</dd></div>
+        </dl>
+      </div>
+    </section>
+<section class="faq" aria-labelledby="faqTitle">
+      <div class="faq-inner">
+        <span class="eyebrow">A FEW QUESTIONS</span>
+        <h2 id="faqTitle">開始之前，先了解。</h2>
+        <details><summary>我完全沒有太極經驗，可以參加嗎？</summary><p>這個社群網站以循序學習為方向，初學者可從站姿、步法和基本動作開始。實際課程程度與體驗方式由社群管理者公告。</p></details>
+        <details><summary>需要先準備什麼？</summary><p>可先準備舒適、方便活動的衣著。鞋款、器材或其他事項請以每次練習公告為準。</p></details>
+        <details><summary>練習中若感到不舒服怎麼辦？</summary><p>請先停下休息，並依自身狀況調整動作。若有疑問，向帶領者確認適合自己的練習方式。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div><div class="footer-brand">大直樂活太極拳</div><p>以練習相遇，以交流同行。</p></div>
+    <a class="footer-top" href="index.html">回到首頁 ↑</a>
+  </footer>
+  <script src="site.js" defer></script>
+  <script>
+    const inquiryText = "您好，我想了解大直樂活太極拳的練習時間、地點與體驗方式，謝謝。";
+    const copyStatus = document.getElementById("copyStatus");
+    document.getElementById("copyInquiry").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(inquiryText);
+        copyStatus.textContent = "詢問文字已複製，可貼到社群聯絡管道。";
+      } catch {
+        const temporaryField = document.createElement("textarea");
+        temporaryField.value = inquiryText;
+        temporaryField.setAttribute("readonly", "");
+        temporaryField.style.position = "fixed";
+        temporaryField.style.opacity = "0";
+        document.body.appendChild(temporaryField);
+        temporaryField.select();
+        const copied = document.execCommand("copy");
+        temporaryField.remove();
+        copyStatus.textContent = copied ? "詢問文字已複製，可貼到社群聯絡管道。" : inquiryText;
+      }
+    });
+  </script>
+</body>
+</html>
+
