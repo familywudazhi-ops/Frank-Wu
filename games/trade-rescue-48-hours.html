@@ -583,7 +583,7 @@
         <h2 id="howToTitle">操作說明</h2>
         <ol>
           <li><span class="how-to-num">1</span><span id="howToStep1">依序前往地圖上亮起的下一站。到站後先聽窗口對話。</span></li>
-          <li><span class="how-to-num">2</span><span id="howToStep2">閱讀案件證據與任務說明，依「可複選」或「單選」選出答案。</span></li>
+          <li><span class="how-to-num">2</span><span id="howToStep2">閱讀案件證據與任務說明，依「可複選」或「單選」選出答案；選項順序每次演練都會改變。</span></li>
           <li><span class="how-to-num">3</span><span id="howToStep3">提交判斷。若答錯，參考線索再試；答對後按「已理解，前往下一步」。</span></li>
           <li><span class="how-to-num">4</span><span id="howToStep4">完成四案達到 4/4，即可列印完成核驗單或下載 CSV 學習紀錄。</span></li>
         </ol>
@@ -1214,7 +1214,7 @@
     let missions = missionRunOrder.map(index => chineseMissions[index]);
     const progress = missions.map(mission => ({
       completed: false,
-      steps: mission.steps.map(() => ({ solved: false, attempts: 0, hints: 0, errors: 0 }))
+      steps: mission.steps.map(() => ({ solved: false, attempts: 0, hints: 0, errors: 0, selected: [], choiceOrder: [] }))
     }));
     const startedAt = { value: 0 };
     const finishedAt = { value: 0 };
@@ -1301,7 +1301,7 @@
         rolePrefix: "角色", locationHall: "戰情室走道", arrivingLabel: "移動中…", greetingLabel: "到站！開始核定",
         howToTitle: "操作說明",
         howToStep1: "依序前往地圖上亮起的下一站。到站後先聽窗口對話。",
-        howToStep2: "閱讀案件證據與任務說明，依「可複選」或「單選」選出答案。",
+        howToStep2: "閱讀案件證據與任務說明，依「可複選」或「單選」選出答案；選項順序每次演練都會改變。",
         howToStep3: "提交判斷。若答錯，參考線索再試；答對後按「已理解，前往下一步」。",
         howToStep4: "完成四案達到 4/4，即可列印完成核驗單或下載 CSV 學習紀錄。",
 introStripLabel: "遊戲學習內容", progressAria: "已驗證的學習目標", routeAria: "案件路線", playerAria: "玩家專員",
@@ -1363,7 +1363,7 @@ introStripLabel: "遊戲學習內容", progressAria: "已驗證的學習目標",
         rolePrefix: "Role", locationHall: "War-room floor", arrivingLabel: "On the move…", greetingLabel: "Arrived! Ready to review",
         howToTitle: "How to play",
         howToStep1: "Follow the highlighted next station. Listen to the staff conversation when you arrive.",
-        howToStep2: "Review the case evidence and task. Select answers according to the single- or multiple-choice instruction.",
+        howToStep2: "Review the case evidence and task. Select answers according to the single- or multiple-choice instruction. Choice order changes each run.",
         howToStep3: "Submit your decision. If it is incorrect, use a clue and try again. After a correct answer, choose Continue.",
         howToStep4: "Finish all four cases to reach 4/4, then print the completion record or download the CSV.",
 introStripLabel: "Game learning content", progressAria: "Verified learning objectives", routeAria: "Case route", playerAria: "Player agent",
@@ -1866,6 +1866,23 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       return hours ? `${String(hours).padStart(2, "0")}:${String(remainingMinutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}` : `${String(remainingMinutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
     }
 
+    function shuffleChoices(choices) {
+      const shuffled = choices.slice();
+      for (let index = shuffled.length - 1; index > 0; index--) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+      }
+      return shuffled;
+    }
+
+    function prepareChoiceOrder() {
+      missions.forEach((mission, missionIndex) => {
+        mission.steps.forEach((step, stepIndex) => {
+          progress[missionIndex].steps[stepIndex].choiceOrder = shuffleChoices(step.choices).map(choice => choice.id);
+        });
+      });
+    }
+
     function scrollToCurrentWorkArea() {
       const workArea = arrivedAtStation ? document.querySelector(".decision-panel") : document.querySelector(".world-panel");
       const nextAction = arrivedAtStation ? $("submitDecision") : $("walkToTarget");
@@ -1880,6 +1897,7 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       playerPosition = { ...stationApproaches.office };
       document.querySelectorAll("#startView, #gameView, #reportView").forEach(view => view.classList.remove("active"));
       gameView.classList.add("active");
+      prepareChoiceOrder();
       $("topStatus").textContent = `專員 ${$("playerName").value.trim() || "TradeOps"} · 本機演練`;
       renderMission();
       scrollToCurrentWorkArea();
@@ -2157,7 +2175,10 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
     function renderChoices(step, stepProgress) {
       const list = $("choiceList");
       list.replaceChildren();
-      step.choices.forEach((choice, index) => {
+      const choices = stepProgress.choiceOrder.length === step.choices.length
+        ? stepProgress.choiceOrder.map(id => step.choices.find(choice => choice.id === id))
+        : step.choices;
+      choices.forEach((choice, index) => {
         const label = document.createElement("label");
         label.className = "choice";
         const input = document.createElement("input");
@@ -2383,7 +2404,7 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
     function restartGame() {
       progress.forEach(mission => {
         mission.completed = false;
-        mission.steps.forEach(step => Object.assign(step, { solved: false, attempts: 0, hints: 0, errors: 0, selected: [] }));
+        mission.steps.forEach(step => Object.assign(step, { solved: false, attempts: 0, hints: 0, errors: 0, selected: [], choiceOrder: [] }));
       });
       startedAt.value = 0;
       finishedAt.value = 0;
