@@ -357,7 +357,9 @@
       box-shadow: 0 6px 13px rgba(41,66,79,.12);
       transition: transform .18s, border-color .18s, box-shadow .18s, background .18s;
     }
-    .station-button:hover { transform: translateY(-3px); border-color: #8ab8c2; box-shadow: 0 10px 17px rgba(41,66,79,.16); }
+    .station-button:hover:not(:disabled) { transform: translateY(-3px); border-color: #8ab8c2; box-shadow: 0 10px 17px rgba(41,66,79,.16); }
+    .station-button:disabled { cursor: not-allowed; opacity: .58; filter: saturate(.72); }
+    .room-station.target .station-button:disabled { cursor: default; opacity: 1; filter: none; }
     .room-station.target .station-button { border: 2px solid #0f927f; background: #f2fff8; box-shadow: 0 0 0 5px rgba(15,146,127,.12), 0 8px 17px rgba(18,111,95,.17); animation: station-glow 1.8s ease-in-out infinite; }
     .room-station.current .station-button { border-color: #f17655; }
     @keyframes station-glow { 50% { box-shadow: 0 0 0 8px rgba(15,146,127,.08), 0 10px 20px rgba(18,111,95,.19); } }
@@ -567,7 +569,7 @@
           <div><div class="world-eyebrow" id="worldEyebrow">TRADEOPS FLOOR · 2D WALK-THROUGH</div><h2 id="worldTitle">戰情室空間</h2></div>
           <div class="world-legend"><span><i class="legend-player"></i><b id="legendPlayer">你的專員</b></span><span><i class="legend-target"></i><b id="legendTarget">本關核定站</b></span></div>
         </div>
-        <div class="room-map" id="roomMap" tabindex="0" role="application" aria-label="戰情室地圖。點擊工作站移動，或使用 W A S D 和方向鍵走動。">
+        <div class="room-map" id="roomMap" role="group" aria-label="依序從出口商辦公桌前往銀行審單、海關申報、CY 貨櫃場，最後至國際協調站。">
           <svg class="walkways" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
             <path d="M190 189 H500 H810 V231 H190 V189" fill="none" stroke="#8bb9c5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".8"/>
             <path d="M190 189 H500 H810 V231 H190 V189" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 13" opacity=".95"/>
@@ -609,7 +611,7 @@
           <div class="world-location"><span class="location-dot" id="locationDot"></span><span id="locationText">目前位置：出口商辦公桌</span><small id="targetText"></small></div>
           <button class="walk-button" id="walkToTarget" type="button">步行前往本關工作站 →</button>
         </div>
-        <div class="world-controls"><span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span> / <span class="key-cap">↑</span><span class="key-cap">←</span><span class="key-cap">↓</span><span class="key-cap">→</span><span id="controlsMove">移動專員</span><span class="controls-sep">·</span><span id="controlsClick">點工作站可直接走過去</span></div>
+        <div class="world-controls"><span id="controlsClick">依序前往本關高亮站點</span></div>
         <div class="world-message" id="worldMessage" aria-live="polite"></div>
       </section>
 
@@ -708,7 +710,7 @@
         steps: [
           {
             label: "EVIDENCE CHECK",
-            station: "bank",
+            station: "office",
             title: "哪些證據顯示保險單據有瑕疵？",
             instruction: "可複選。找出所有與本案學習目標直接相關的判斷。",
             dialoguePrompt: "我們先看提單上的裝船日期，再對一下保單從哪天開始生效，日期有沒有接上？",
@@ -798,7 +800,7 @@
           },
           {
             label: "BUSINESS ACTION",
-            station: "office",
+            station: "bank",
             title: "審單後要如何處理這張發票？",
             instruction: "選出同時處理品名與金額問題的實務行動。",
             dialoguePrompt: "這張發票的品名和金額都不太對。要請出口商怎麼改，才能再送審？",
@@ -824,7 +826,7 @@
         id: "cfr-risk",
         title: "公海風暴：運費由誰付，貨損由誰承擔？",
         shortTitle: "CFR 風險與費用",
-        label: "CASE 03 · CFR DISPUTE",
+        label: "CASE 04 · CFR DISPUTE",
         role: "台灣出口商國貿業務經理",
         scenario: "精密光學鏡片以 CFR Los Angeles 出口。貨物 10/12 在高雄港安全裝船，10/20 航行至北太平洋時因海水進入而全損。買方要求賣方免費補寄。",
         goal: "分析 CFR 的費用與風險分離，依裝船和事故時點判斷風險承擔與後續索賠方向。",
@@ -892,7 +894,7 @@
         id: "fca-container",
         title: "貨櫃在 CY 等三天：報價用 FOB 還是 FCA？",
         shortTitle: "貨櫃交貨條件選用",
-        label: "CASE 04 · CONTAINER HANDOVER",
+        label: "CASE 03 · CONTAINER HANDOVER",
         role: "出口報價與物流規劃專員",
         scenario: "歐洲客戶安排整櫃自基隆出口。賣方須在船公司裝船前三天，把貨櫃送到港區貨櫃場（CY）交由買方指定運送人接管。雙方希望風險在 CY 交接時移轉。",
         goal: "依貨櫃實際交接控制點選用 FCA，並說明 CY 交接、出口通關與主運輸安排的分工。",
@@ -911,7 +913,7 @@
         steps: [
           {
             label: "EVIDENCE CHECK",
-            station: "terminal",
+            station: "customs",
             title: "CY 等候裝船期間，哪個風險落差需要避免？",
             instruction: "可複選。看交接地點、貨物控制權與上船時點是否一致。",
             dialoguePrompt: "貨櫃在 CY 交給承運人，幾天後才上船。先把這兩個時間點對起來，好嗎？",
@@ -933,7 +935,7 @@
           },
           {
             label: "BUSINESS ACTION",
-            station: "customs",
+            station: "terminal",
             title: "哪一項報價條件與責任配置最符合需求？",
             instruction: "選擇條件並核對指定交接地點與雙方工作分工。",
             dialoguePrompt: "這份報價要在 CY 交貨。哪個條件比較合適？出口通關和主運輸各由誰負責？",
@@ -1046,7 +1048,7 @@
       {
         title: "Storm at sea: who pays the freight, and who bears the cargo risk?",
         shortTitle: "CFR risk and cost",
-        label: "CASE 03 · CFR DISPUTE",
+        label: "CASE 04 · CFR DISPUTE",
         role: "Taiwan exporter and trade manager",
         scenario: "Precision lenses are sold CFR Los Angeles. They were safely loaded on board at Kaohsiung on Oct 12. On Oct 20, seawater damages the cargo in the North Pacific. The buyer asks the seller to send replacements free of charge.",
         goal: "Analyze the separation between CFR cost and risk, then use the loading and incident dates to determine risk allocation and the next claim route.",
@@ -1088,7 +1090,7 @@
       {
         title: "Three days at the CY: should the quote use FOB or FCA?",
         shortTitle: "Container handover term",
-        label: "CASE 04 · CONTAINER HANDOVER",
+        label: "CASE 03 · CONTAINER HANDOVER",
         role: "Export quotation and logistics planner",
         scenario: "A European buyer arranges an FCL shipment from Keelung. The seller must deliver the container to the port CY three days before loading so the buyer's nominated carrier can take it over. Both parties want risk to transfer at the CY handover.",
         goal: "Choose FCA for the actual container handover point and explain the CY transfer, export clearance, and main-carriage responsibilities.",
@@ -1129,8 +1131,12 @@
       }
     ];
 
+    // Process order: exporter desk, bank, customs, container yard, then buyer coordination.
+    const missionRunOrder = [0, 1, 3, 2];
+
     function buildEnglishMissions() {
-      return chineseMissions.map((mission, missionIndex) => {
+      return missionRunOrder.map(missionIndex => {
+        const mission = chineseMissions[missionIndex];
         const translation = englishMissions[missionIndex];
         return {
           ...mission,
@@ -1152,7 +1158,7 @@
     }
 
     let language = "zh";
-    let missions = chineseMissions;
+    let missions = missionRunOrder.map(index => chineseMissions[index]);
     const progress = missions.map(mission => ({
       completed: false,
       steps: mission.steps.map(() => ({ solved: false, attempts: 0, hints: 0, errors: 0 }))
@@ -1213,14 +1219,14 @@
         chipOneTitle: "UCP 600 文件審查", chipOneDesc: "辨識日期、貨物描述與金額差異",
         chipTwoTitle: "Incoterms 風險判斷", chipTwoDesc: "分清費用、交貨與風險移轉點",
         chipThreeTitle: "做出可執行的處置", chipThreeDesc: "完成決策才算證明學會",
-        startNote: "「48 小時」是情境設定，不是作答期限。四案完成、進度 4/4 即完成演練。提示與重試不扣分；CSV 會記錄姓名或學號、各案重試、提示與累計時間，供教師回看。",
+        startNote: "依序走訪出口商辦公桌、銀行、海關、CY 貨櫃場與國際協調站。每案先核對證據，再完成處置。「48 小時」是情境設定，不是期限；四案完成即通關。提示與重試不扣分，學習歷程可供教師回看.",
         studentQrTitle: "學生手機掃碼加入", studentQrDescription: "老師可投影或列印此碼，學生掃描後即可進入練習。", studentQrLink: "直接開啟遊戲",
-        routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "通關規則", routeGoalText: "案件要先找出教材證據，再選擇合理處置。用提示也能完成學習目標，提示使用情形會列入學習紀錄。",
-        worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "戰情室空間", legendPlayer: "你的專員", legendTarget: "本關核定站",
+        routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "通關規則", routeGoalText: "依序完成四案：出口商辦公桌 → 銀行審單 → 海關申報 → CY 貨櫃交接 → 國際協調。每案先核對證據，再完成處置；只需前往亮起的下一站。",
+        worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "戰情室空間", legendPlayer: "你的專員", legendTarget: "下一站",
         stationOfficeName: "出口商辦公桌", stationOfficeSub: "DOCUMENT DESK", stationBankName: "銀行審單窗口", stationBankSub: "L/C REVIEW",
         stationCustomsName: "海關申報窗口", stationCustomsSub: "EXPORT DESK", stationBuyerName: "國際協調站", stationBuyerSub: "TRADE CONTACT",
         stationTerminalName: "貨櫃場 CY", stationTerminalSub: "CY HANDOVER", playerNameTag: "你", roomStampTitle: "出口作業中心", roomStampSub: "TAIPEI · TRADEOPS",
-        controlsMove: "移動專員", controlsClick: "點工作站可直接走過去", missionGoalTag: "本關學習目標", evidenceTitle: "案件證據・逐項比對", evidenceLabel: "CASE FILE",
+        controlsClick: "依序前往本關高亮站點", missionGoalTag: "本關學習目標", evidenceTitle: "案件證據・逐項比對", evidenceLabel: "CASE FILE",
         goalNoteTitle: "遊戲目標 = 學習目標。", goalNoteText: "你要完成的每個操作，正是貿易專員在真實文件與交易情境中需要做的判斷。",
         reportEyebrow: "CASE CLOSED · LEARNING PROVEN", reportTitle: "四個實務目標，全部完成。", masteryCaption: "學習目標已由實際決策驗證",
         reportNote: "紀錄只在本機生成，不會送出到伺服器。CSV 含姓名或學號、各案完成情形、重試、提示與總練習時間，請交給教師。4/4 表示完成所有案件；提示、重試和速度不扣分。",
@@ -1239,7 +1245,7 @@
         walkButton: name => `步行前往 ${name} →`, arrivedButton: name => `已抵達 ${name} ✓`, walkingButton: "專員移動中…",
         arrivedTitle: "已抵達核定站", travelTitle: name => `先到${name}`,
         arrivedDesc: staff => `${staff}已就位，查看證據後開始核定。`, travelDesc: (name, staff) => `請走到${name}，由${staff}協助本關核定。`,
-        worldArrived: (name, staff, greeting) => `${name} · ${staff}：「${greeting}」`, worldWalk: name => `本關核定站：${name}。點擊站點或地板移動，也可按 WASD / 方向鍵。`,
+        worldArrived: (name, staff, greeting) => `${name} · ${staff}：「${greeting}」`, worldWalk: () => "下一站請依地圖上亮起的工作站前往。",
         emptySelection: "先選出你認為有證據支持的判斷，再提交。", hintTitles: ["第一層・概念線索", "第二層・迷思排除", "第三層・證據定位"],
         answerGood: "判斷成立・學習目標已驗證", answerTry: "還有線索沒有對上，再檢查一次。",
         staffPraise: "窗口人員：「對，這樣就抓到重點了。」", staffRetry: "窗口人員：「還差一點，我們再對照一次文件，一起找出關鍵差異。」",
@@ -1257,14 +1263,14 @@
         chipOneTitle: "UCP 600 document review", chipOneDesc: "Check dates, goods descriptions, and amounts",
         chipTwoTitle: "Incoterms risk decisions", chipTwoDesc: "Separate cost, delivery, and risk transfer",
         chipThreeTitle: "Take practical action", chipThreeDesc: "A decision proves the learning objective",
-        startNote: "The 48 hours are part of the story, not a deadline. Complete all four cases to reach 4/4. Hints and retries are not penalized. The CSV records a student name or ID, retries, hints, and total practice time for teacher review.",
+        startNote: "Follow the route from exporter desk to bank, customs, CY handover, and buyer coordination. Review evidence, then act in each case. The 48 hours are part of the story, not a deadline. Complete all four cases to finish. Hints and retries are not penalized.",
         studentQrTitle: "Scan to join on mobile", studentQrDescription: "Project or print this code so students can open the practice on their phones.", studentQrLink: "Open the game directly",
-        routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "MISSION RULE", routeGoalText: "Find evidence in the case file, then choose a practical response. Hints are allowed and recorded in the learning report.",
-        worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "War-room floor", legendPlayer: "Your agent", legendTarget: "Current review station",
+        routeSectionTitle: "YOUR TRADE ROUTE", routeGoalTitle: "MISSION RULE", routeGoalText: "Follow the route in order: Exporter desk → Bank review → Customs → CY handover → Trade liaison. Review evidence, then act. Only the next highlighted station is available.",
+        worldEyebrow: "TRADEOPS FLOOR · 2D WALK-THROUGH", worldTitle: "War-room floor", legendPlayer: "Your agent", legendTarget: "Next station",
         stationOfficeName: "Exporter desk", stationOfficeSub: "DOCUMENT DESK", stationBankName: "Bank review window", stationBankSub: "L/C REVIEW",
         stationCustomsName: "Customs window", stationCustomsSub: "EXPORT DESK", stationBuyerName: "Trade liaison", stationBuyerSub: "TRADE CONTACT",
         stationTerminalName: "Container yard · CY", stationTerminalSub: "CY HANDOVER", playerNameTag: "YOU", roomStampTitle: "EXPORT OPERATIONS CENTER", roomStampSub: "TAIPEI · TRADEOPS",
-        controlsMove: "Move your agent", controlsClick: "Click a station to walk there", missionGoalTag: "LEARNING OBJECTIVE", evidenceTitle: "Case evidence · compare each field", evidenceLabel: "CASE FILE",
+        controlsClick: "Follow the highlighted station in order", missionGoalTag: "LEARNING OBJECTIVE", evidenceTitle: "Case evidence · compare each field", evidenceLabel: "CASE FILE",
         goalNoteTitle: "Game goal = learning goal.", goalNoteText: "Every action you complete models a decision a trade professional makes with real documents and transaction details.",
         reportEyebrow: "CASE CLOSED · LEARNING PROVEN", reportTitle: "All four practical objectives complete.", masteryCaption: "Learning objectives verified through decisions",
         reportNote: "This report stays on this device. The CSV includes the student name or ID, case completion, retries, hints, and total practice time. Submit it to your teacher. A 4/4 means all cases are complete. Hints, retries, and speed are not penalized.",
@@ -1283,7 +1289,7 @@
         walkButton: name => `Walk to ${name} →`, arrivedButton: name => `At ${name} ✓`, walkingButton: "Agent is walking…",
         arrivedTitle: "You reached the review station", travelTitle: name => `Walk to ${name}`,
         arrivedDesc: staff => `${staff} is ready. Review the evidence to continue.`, travelDesc: (name, staff) => `Go to ${name}. ${staff} will help you review this case.`,
-        worldArrived: (name, staff, greeting) => `${name} · ${staff}: “${greeting}”`, worldWalk: name => `This case is reviewed at ${name}. Click a station or floor tile, or use WASD / arrow keys.`,
+        worldArrived: (name, staff, greeting) => `${name} · ${staff}: “${greeting}”`, worldWalk: () => "Follow the highlighted station to continue the case sequence.",
         emptySelection: "Choose the evidence-based decision you want to submit.", hintTitles: ["Tier 1 · Concept clue", "Tier 2 · Misconception check", "Tier 3 · Evidence pinpoint"],
         answerGood: "Decision confirmed · learning objective verified", answerTry: "Some evidence is still unmatched. Review the case and try again.",
         staffPraise: "Window staff: Exactly. You've picked out the key point.", staffRetry: "Not quite yet. Let's compare the documents once more and find the detail that doesn't match.",
@@ -1303,7 +1309,7 @@
 
     function setLanguage(next) {
       language = next;
-      missions = language === "en" ? buildEnglishMissions() : chineseMissions;
+      missions = language === "en" ? buildEnglishMissions() : missionRunOrder.map(index => chineseMissions[index]);
       document.documentElement.lang = language === "zh" ? "zh-Hant" : "en";
       const text = uiCopy[language];
       for (const [id, value] of Object.entries(text)) {
@@ -1322,8 +1328,8 @@
       $("restartGame").textContent = text.restartGame;
       document.title = language === "zh" ? "貿易救援戰情室｜Game Goal = Learning Goal" : "Trade Rescue War Room | Game Goal = Learning Goal";
       $("roomMap").setAttribute("aria-label", language === "zh"
-        ? "戰情室地圖。點擊工作站移動，或使用 W A S D 和方向鍵走動。"
-        : "War-room map. Click a station to walk there, or use W A S D and the arrow keys.");
+        ? "依序從出口商辦公桌前往銀行審單、海關申報、CY 貨櫃場，最後至國際協調站。"
+        : "Follow the trade route in order from exporter desk to bank, customs, CY handover, then buyer coordination.");
       $("introStrip").setAttribute("aria-label", text.introStripLabel);
       $("progressTrack").setAttribute("aria-label", text.progressAria);
       $("routeRail").setAttribute("aria-label", text.routeAria);
@@ -1770,6 +1776,13 @@
       return hours ? `${String(hours).padStart(2, "0")}:${String(remainingMinutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}` : `${String(remainingMinutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
     }
 
+    function scrollToCurrentWorkArea() {
+      const workArea = arrivedAtStation ? document.querySelector(".decision-panel") : document.querySelector(".world-panel");
+      const nextAction = arrivedAtStation ? $("submitDecision") : $("walkToTarget");
+      workArea.scrollIntoView({ behavior: "smooth", block: "start" });
+      nextAction.focus({ preventScroll: true });
+    }
+
     function startGame() {
       startedAt.value = Date.now();
       missionIndex = 0;
@@ -1779,14 +1792,14 @@
       gameView.classList.add("active");
       $("topStatus").textContent = `專員 ${$("playerName").value.trim() || "TradeOps"} · 本機演練`;
       renderMission();
+      scrollToCurrentWorkArea();
       if (atStation && currentStationId) window.setTimeout(() => speakStationGreeting(currentStationId), 180);
-      $("roomMap").focus({ preventScroll: true });
+
       updateProgress();
       clearInterval(timerId);
       timerId = window.setInterval(() => { $("elapsedTime").textContent = `⏱ ${formatTime(elapsedSeconds())}`; }, 1000);
       playTone(520, .09);
       primeEmbeddedAudio();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderRoute() {
@@ -1931,6 +1944,12 @@
         const distance = Math.hypot(playerPosition.x - position.x, playerPosition.y - position.y);
         node.classList.toggle("target", id === getCurrentStep().station);
         node.classList.toggle("current", distance <= 5);
+        const stationButton = node.querySelector(".station-button");
+        const isNextStation = id === step.station;
+        stationButton.disabled = walking || arrivedAtStation || !isNextStation;
+        stationButton.setAttribute("aria-label", isNextStation
+          ? (language === "zh" ? "下一站：" + station.name : "Next station: " + station.nameEn)
+          : (language === "zh" ? "尚未輪到：" + station.name : "Not yet: " + station.nameEn));
       });
     }
 
@@ -2004,7 +2023,7 @@
             if (!atStation || currentStationId !== arrivedStationId) return;
             playTone(620, .08, "sine", .026);
             speakStationGreeting(arrivedStationId);
-            document.querySelector(".decision-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+            scrollToCurrentWorkArea();
           }, terminalArrival && soundEnabled ? 1750 : 70);
         } else {
           stopMaritimeAudio();
@@ -2039,6 +2058,7 @@
     }
 
     function goToStation(stationId) {
+      if (stationId !== getCurrentStep().station || arrivedAtStation) return;
       const approach = stationApproaches[stationId];
       if (approach) movePlayerTo(approach.x, approach.y, stationId);
     }
@@ -2185,7 +2205,7 @@
       if (stepIndex < mission.steps.length - 1) {
         stepIndex += 1;
         renderMission();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollToCurrentWorkArea();
         return;
       }
       progress[missionIndex].completed = true;
@@ -2193,7 +2213,7 @@
         missionIndex += 1;
         stepIndex = 0;
         renderMission();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollToCurrentWorkArea();
         return;
       }
       showReport();
@@ -2340,26 +2360,6 @@
     $("walkToTarget").addEventListener("click", () => goToStation(getCurrentStep().station));
     document.querySelectorAll(".room-station").forEach(node => {
       node.querySelector(".station-button").addEventListener("click", () => goToStation(node.dataset.station));
-    });
-    $("roomMap").addEventListener("click", event => {
-      if (event.target.closest(".room-station")) return;
-      event.currentTarget.focus({ preventScroll: true });
-      const rect = event.currentTarget.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      movePlayerTo(x, y);
-    });
-    document.addEventListener("keydown", event => {
-      if (!gameView.classList.contains("active") || !$("roomMap").contains(document.activeElement) || event.target.closest("input, textarea")) return;
-      const moves = {
-        ArrowUp: [0, -5], ArrowDown: [0, 5], ArrowLeft: [-5, 0], ArrowRight: [5, 0],
-        w: [0, -5], s: [0, 5], a: [-5, 0], d: [5, 0],
-        W: [0, -5], S: [0, 5], A: [-5, 0], D: [5, 0]
-      };
-      const movement = moves[event.key];
-      if (!movement) return;
-      event.preventDefault();
-      movePlayerTo(playerPosition.x + movement[0], playerPosition.y + movement[1]);
     });
     setLanguage("zh");
   </script>
