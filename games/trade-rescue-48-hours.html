@@ -1223,6 +1223,7 @@
     let soundEnabled = true;
     let timerId = 0;
     let audioContext = null;
+    let shipHornMediaSource = null;
     let introSoundscapeStarted = false;
     let introSoundscapeStarting = false;
     let stationGreetingSource = null;
@@ -1666,10 +1667,51 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       startSeaWash();
     }
 
+    function ensureShipHornAmplification(horn) {
+      if (shipHornMediaSource) return;
+      const AudioContextType = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextType) return;
+
+      let source;
+      try {
+        audioContext ||= new AudioContextType();
+        source = audioContext.createMediaElementSource(horn);
+        const lowShelf = audioContext.createBiquadFilter();
+        const gain = audioContext.createGain();
+        const compressor = audioContext.createDynamicsCompressor();
+
+        lowShelf.type = "lowshelf";
+        lowShelf.frequency.value = 360;
+        lowShelf.gain.value = 3;
+        gain.gain.value = 2.2;
+        compressor.threshold.value = -8;
+        compressor.knee.value = 8;
+        compressor.ratio.value = 3;
+        compressor.attack.value = .005;
+        compressor.release.value = .25;
+
+        source.connect(lowShelf);
+        lowShelf.connect(gain);
+        gain.connect(compressor);
+        compressor.connect(audioContext.destination);
+        shipHornMediaSource = source;
+      } catch {
+        if (source) {
+          try {
+            source.connect(audioContext.destination);
+            shipHornMediaSource = source;
+          } catch { /* Keep the element's native playback path. */ }
+        }
+      }
+
+      if (audioContext?.state === "suspended") audioContext.resume().catch(() => {});
+    }
+
     function playShipHorn() {
       if (!soundEnabled) return Promise.resolve(false);
       const horn = $("cyShipHornAudio");
       if (!horn) return Promise.resolve(false);
+      ensureShipHornAmplification(horn);
       horn.volume = 1;
       horn.playbackRate = 1;
       horn.currentTime = 0;
