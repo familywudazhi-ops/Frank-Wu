@@ -1957,6 +1957,56 @@ const missionRunOrder = [0, 1, 2, 3];
 
     let language = "zh";
     let missions = missionRunOrder.map(index => chineseMissions[index]);
+const feedbackDialogueByStep = {
+      "w11-cost-01": {
+        zh: { correct: ["這份出口報價列得完整，工廠到出口港的成本都核對到了。", "我已把製造、包裝、送港和出口報關都納入成本。"], retry: ["我們沿著貨物從工廠到出口港的流程再核一次。", "我會先排除進口端費用，再檢查出口成本。"] },
+        en: { correct: ["That quotation covers the costs from the factory through the export port.", "I've included production, packing, inland delivery, and export clearance."], retry: ["Let's trace the shipment from the factory to the export port once more.", "I'll set destination-side charges aside and review the export costs."] }
+      },
+      "w11-freight-02": {
+        zh: { correct: ["收費對象判斷正確，也把付款安排和貨物風險分開了。", "我會分開記錄運費由誰支付，以及風險依什麼條件移轉。"], retry: ["我們把承運人向誰收費，和貨物由誰承擔風險分開看。", "我會回到提單的 Collect 註記，再核對收費對象。"] },
+        en: { correct: ["Correct. You've separated freight billing from cargo risk.", "I'll record the freight payer separately from the party bearing cargo risk."], retry: ["Let's separate who the carrier bills from who bears the cargo risk.", "I'll check the bill of lading's Collect notation again."] }
+      },
+      "w11-exw-ddp-03": {
+        zh: { correct: ["EXW 和 DDP 的責任範圍比較清楚了，尤其是進口通關。", "我已確認 EXW 的交貨點較早，DDP 還包含目的地的進口通關與稅費。"], retry: ["我們從交貨地點和進口通關責任重新比較 EXW 與 DDP。", "我會再確認 DDP 的 Duty Paid 包含哪些進口責任。"] },
+        en: { correct: ["That comparison clearly distinguishes the delivery points and import duties.", "I've confirmed that DDP extends to destination and includes import clearance and duties."], retry: ["Let's compare EXW and DDP by delivery point and import-clearance duties.", "I'll check again what the Duty Paid obligation covers under DDP."] }
+      },
+      "w12-fas-04": {
+        zh: { correct: ["位置抓得很準，貨物還在船邊，尚未裝上船。", "我確認這是 FAS 的船邊交貨點，不是 FOB 的船上交貨。"], retry: ["先看貨物是否已經裝上指定船舶，再判斷交貨點。", "我會重新分清船邊交付和裝船後交付的差異。"] },
+        en: { correct: ["Good distinction. The cargo is alongside the vessel and has not been loaded.", "I've identified FAS at the ship's side, rather than FOB on board."], retry: ["Check whether the cargo has actually been loaded onto the nominated vessel.", "I'll review the difference between delivery alongside and delivery on board."] }
+      },
+      "w12-container-05": {
+        zh: { correct: ["貨櫃場已先接手、船還沒裝貨，這個交接時點判斷正確。", "我會依承運人在貨櫃場接貨的地點確認 FCA。"], retry: ["我們先看承運人接手時貨物在哪裡，以及是否已裝船。", "我會重新核對貨櫃場交接和船上交貨的差別。"] },
+        en: { correct: ["Correct. The terminal carrier takes over before the container is loaded.", "I'll apply FCA to the carrier handover at the container terminal."], retry: ["Let's check where the carrier takes over and whether loading has happened yet.", "I'll distinguish the terminal handover from delivery on board the vessel."] }
+      },
+      "w12-fob-06": {
+        zh: { correct: ["風險點抓對了，FOB 要看貨物是否已裝上指定船舶。", "我已確認貨物在裝運港上船時，風險移轉給買方。"], retry: ["再對照 FOB 的指定裝運港和實際裝船時點。", "我會把船邊、目的港和裝船完成這幾個時點分開。"] },
+        en: { correct: ["You've found the FOB risk point: loading on the nominated vessel at the port of shipment.", "I've confirmed that risk transfers when the goods are on board at the shipment port."], retry: ["Check the named port of shipment and the actual loading time under FOB.", "I'll distinguish alongside delivery, arrival at destination, and loading on board."] }
+      },
+      "w13-cfr-07": {
+        zh: { correct: ["運費已加回 FOB 價，CFR 總額核算正確。", "我會保留 FOB 價與海運費的計算依據，得到 CFR 報價。"], retry: ["我們重新核對 FOB 金額和海運費，再算 CFR。", "我會先確認加總項目只有 FOB 價與海運費。"] },
+        en: { correct: ["The freight has been added to the FOB price, and the CFR total is correct.", "I'll keep the FOB price and ocean freight visible in the CFR calculation."], retry: ["Let's check the FOB amount and ocean freight before recalculating CFR.", "I'll confirm that the calculation includes the FOB price and freight."] }
+      },
+      "w13-cif-08": {
+        zh: { correct: ["CIF 的三項金額都列入了，保險費也沒有漏掉。", "我已把 FOB 價、海運費和保險費加總成 CIF 報價。"], retry: ["我們逐項核對 FOB 價、海運費和保險費。", "我會再檢查 CIF 是否把保險費一併計入。"] },
+        en: { correct: ["All three CIF components are included, including the insurance premium.", "I've added the FOB price, ocean freight, and insurance for the CIF quotation."], retry: ["Let's check the FOB price, freight, and insurance premium one by one.", "I'll verify that the insurance premium is included in CIF."] }
+      },
+      "w13-risk-09": {
+        zh: { correct: ["你有把付款到哪裡和風險在哪裡移轉分開判斷。", "我會把賣方支付的運費目的地，和貨物風險點分開記錄。"], retry: ["目的港是運費終點，不一定是風險移轉點，我們再確認一次。", "我會依 CFR 或 CIF 的交貨規則重新找出風險時點。"] },
+        en: { correct: ["You've separated the freight destination from the point where cargo risk transfers.", "I'll record the seller's cost destination separately from the cargo-risk point."], retry: ["The destination for freight is not automatically the risk-transfer point. Let's check again.", "I'll identify the risk point under the CFR or CIF delivery rule."] }
+      },
+      "w14-dap-10": {
+        zh: { correct: ["貨物已到約定地點、仍在車上，DAP 的交付狀態判斷正確。", "我已確認 DAP 交貨時貨物備妥卸貨，由買方安排卸下。"], retry: ["先確認貨物抵達約定地點時，是否已從到達車輛卸下。", "我會重新核對 DAP 的交貨地點和卸貨狀態。"] },
+        en: { correct: ["Correct. The goods have arrived at the named place and remain ready for unloading.", "I've confirmed that under DAP the buyer arranges unloading from the arriving vehicle."], retry: ["Check whether the goods have been unloaded when they reach the named place.", "I'll review the DAP delivery point and unloading status."] }
+      },
+      "w14-dpu-11": {
+        zh: { correct: ["這題有抓到關鍵，DPU 明確要求賣方在目的地卸貨。", "我會把賣方卸貨後才完成交付這點標註清楚。"], retry: ["我們對照 DAP 和 DPU，找出誰負責目的地卸貨。", "我會再確認 DPU 的交貨是否包含卸貨完成。"] },
+        en: { correct: ["You've identified the key point: DPU requires the seller to unload at destination.", "I'll note that delivery under DPU is completed after unloading by the seller."], retry: ["Let's compare DAP and DPU to identify who unloads at destination.", "I'll confirm whether DPU delivery includes completed unloading."] }
+      },
+      "w14-ddp-12": {
+        zh: { correct: ["DDP 的進口通關與稅費責任核對正確，也留意了卸貨安排。", "我已確認賣方辦理進口通關並負擔稅費，交貨時通常尚未卸貨。"], retry: ["我們把進口通關、稅費和目的地卸貨分成三項核對。", "我會重新確認 DDP 的進口責任，以及交貨時是否已卸貨。"] },
+        en: { correct: ["Correct. You've checked import clearance, duties, and the unloading arrangement.", "I've confirmed the seller handles import clearance and duties, with delivery usually before unloading."], retry: ["Let's check import clearance, duties, and destination unloading as separate points.", "I'll review the import obligations under DDP and whether unloading is complete at delivery."] }
+      }
+    };
     const progress = missions.map(mission => ({
       completed: false,
       steps: mission.steps.map(() => ({ solved: false, attempts: 0, hints: 0, errors: 0, selected: [], choiceOrder: [] }))
@@ -2706,10 +2756,22 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       }
     }
 
-    async function speakStaffFeedback(isCorrect) {
+    function getFeedbackConversation(isCorrect, step = getCurrentStep()) {
+      const outcome = isCorrect ? "correct" : "retry";
+      const lines = feedbackDialogueByStep[step.id]?.[language]?.[outcome];
+      return lines
+        ? { staff: lines[0], agent: lines[1] }
+        : {
+          staff: uiCopy[language][isCorrect ? "staffPraise" : "staffRetry"],
+          agent: uiCopy[language][isCorrect ? "agentPraiseReply" : "agentRetryReply"]
+        };
+    }
+
+    async function speakStaffFeedback(isCorrect, step = getCurrentStep()) {
       if (!soundEnabled) return;
       cancelStationDialogue();
       const requestId = stationSpeechRequest;
+      const conversation = getFeedbackConversation(isCorrect, step);
       if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
         playFeedbackAudio(isCorrect, requestId);
         return;
@@ -2723,7 +2785,7 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       const agentVoice = languageVoices.find(candidate => candidate !== staffVoice) || staffVoice;
       const outcome = isCorrect ? "correct" : "retry";
       try {
-        const staffUtterance = new SpeechSynthesisUtterance(uiCopy[language][isCorrect ? "staffPraise" : "staffRetry"]);
+        const staffUtterance = new SpeechSynthesisUtterance(conversation.staff);
         staffUtterance.lang = languageTag;
         if (staffVoice) staffUtterance.voice = staffVoice;
         staffUtterance.rate = .98;
@@ -2736,7 +2798,7 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
           playFeedbackAudio(isCorrect, requestId);
         };
 
-        const agentUtterance = new SpeechSynthesisUtterance(uiCopy[language][isCorrect ? "agentPraiseReply" : "agentRetryReply"]);
+        const agentUtterance = new SpeechSynthesisUtterance(conversation.agent);
         agentUtterance.lang = languageTag;
         if (agentVoice) agentUtterance.voice = agentVoice;
         agentUtterance.rate = 1;
@@ -3145,14 +3207,15 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       const status = document.createElement("span");
       const message = document.createElement("span");
       agentReply.className = "feedback-agent-reply";
+      const conversation = getFeedbackConversation(stepProgress.solved, step);
       if (stepProgress.solved) {
-        title.textContent = uiCopy[language].staffPraise;
-        agentReply.textContent = uiCopy[language].agentPraiseReply;
+        title.textContent = conversation.staff;
+        agentReply.textContent = conversation.agent;
         status.textContent = uiCopy[language].answerGood;
         message.textContent = step.explanation;
       } else {
-        title.textContent = uiCopy[language].staffRetry;
-        agentReply.textContent = uiCopy[language].agentRetryReply;
+        title.textContent = conversation.staff;
+        agentReply.textContent = conversation.agent;
         status.textContent = uiCopy[language].answerTry;
         const hint = step.hints[Math.max(0, stepProgress.hints - 1)];
         const detail = stepProgress.errors >= 3 ? ` ${step.explanation}` : "";
@@ -3396,7 +3459,7 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       } else {
         playTone(220, .15, "triangle", .03);
       }
-      speakStaffFeedback(correct);
+      speakStaffFeedback(correct, step);
       updateProgress();
     }
 
