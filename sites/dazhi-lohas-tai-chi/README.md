@@ -19,8 +19,7 @@ https://familywudazhi-ops.github.io/Frank-Wu/sites/dazhi-lohas-tai-chi/
 - 實際練習時間
 - 帶領者介紹
 - 社群正式聯絡方式與體驗報名管道
-- LINE 群組邀請 QR Code
 
-目前聯絡資訊不會自動送出，詢問文字按鈕只會複製一段文字供使用者貼到社群既有管道。
+LINE 群組邀請 QR Code 已放在參與方式頁，並提供下載。詢問文字按鈕只會複製文字供使用者貼到社群既有管道。
 
 練習資料與來源連結均在頁面中直接展開或開啟，不會修改原 Google Sites 參考網站。
