@@ -517,8 +517,8 @@
     }
 
     .qr-fallback-note{font-size:13px;color:#6b7280;max-width:164px;text-align:center}
-    .mission-visuals{display:flex;align-items:center;gap:16px;margin:16px 0 4px;min-height:128px}
-    #staffAvatar{width:96px;height:96px;flex:0 0 96px;border-radius:24px;object-fit:cover;background:#eef4f6;border:2px solid #d7e4e8}
+    .mission-visuals{display:flex;align-items:center;gap:16px;margin:16px 0 4px;min-height:188px}
+    #staffAvatar{width:128px;height:128px;flex:0 0 128px;border-radius:30px;object-fit:cover;background:#eef4f6;border:2px solid #d7e4e8;box-shadow:0 10px 24px rgba(31,72,91,.14)}
     #missionVisual{margin:0;flex:1;min-width:0}
     #missionIllustration{display:block;width:100%;height:156px;object-fit:cover;border-radius:18px;background:#e9f0f2;border:1px solid #d3e0e3}
     #missionImageCredit{margin-top:4px;font-size:12px;color:#627689}
@@ -528,7 +528,7 @@
     .ai-hint-output,.ai-challenge-panel{padding:14px 16px;margin:10px 0;border-radius:14px;background:#eef5f8;color:#17374d;line-height:1.65}
     .ai-challenge-panel ol{padding-left:24px}
     .ai-challenge-panel li{margin:8px 0}
-    @media(max-width:650px){.mission-visuals{gap:10px;min-height:100px}#staffAvatar{width:72px;height:72px;flex-basis:72px;border-radius:18px}#missionIllustration{height:118px}#conceptIcon{width:34px;height:34px;flex-basis:34px}}
+    @media(max-width:650px){.mission-visuals{gap:10px;min-height:144px}#staffAvatar{width:92px;height:92px;flex-basis:92px;border-radius:22px}#missionIllustration{height:144px}#conceptIcon{width:40px;height:40px;flex-basis:40px}}
 
   </style>
 </head>
@@ -3237,92 +3237,120 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
 
 
     const geminiProxyUrl = window.TRADE_ROUTE_CONFIG?.geminiProxyUrl || "";
-    let missionAssetRequest = 0;
-    const missionAssetCache = new Map();
-
-    function makeFallbackSvg(label, icon = "⚓", color = "#24748a") {
-      const safeLabel = String(label || "Trade route").replace(/[&<>"']/g, " ").slice(0, 48);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f4fbfa"/><stop offset="1" stop-color="#d8e9ee"/></linearGradient></defs><rect width="640" height="300" rx="28" fill="url(#g)"/><circle cx="150" cy="142" r="72" fill="${color}" opacity=".12"/><text x="150" y="162" text-anchor="middle" font-size="58">${icon}</text><path d="M260 105h270M260 148h220M260 191h245" stroke="${color}" stroke-width="12" stroke-linecap="round" opacity=".25"/><text x="320" y="258" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#17374d">${safeLabel}</text></svg>`;
+function svgDataUrl(svg) {
       return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     }
 
-    function getDiceBearAvatarUrl(seed) {
-      return `https://api.dicebear.com/9.x/adventurer/svg?seed=${encodeURIComponent(seed || "TradeOfficer")}`;
+    function getStaffPortraitSvg(stationId) {
+      const profiles = {
+        office: { background: "#dff7eb", skin: "#d8926d", hair: "#31445d", shirt: "#167b70", accent: "#f1bd4d", style: "waves", accessory: "glasses" },
+        bank: { background: "#efe8ff", skin: "#e3a77d", hair: "#48334b", shirt: "#7452a4", accent: "#f4b954", style: "bob", accessory: "headset" },
+        terminal: { background: "#ffeadc", skin: "#bd7958", hair: "#3e3b38", shirt: "#dc7048", accent: "#f5c34e", style: "short", accessory: "helmet" },
+        customs: { background: "#e2f2ff", skin: "#d99a78", hair: "#342f46", shirt: "#256b9c", accent: "#f0c35a", style: "short", accessory: "cap" },
+        buyer: { background: "#edf4dc", skin: "#8c5947", hair: "#382b28", shirt: "#348b68", accent: "#f4bb4c", style: "curls", accessory: "clipboard" }
+      };
+      const person = profiles[stationId] || profiles.office;
+      const hair = {
+        waves: "M62 88Q55 40 88 30Q122 12 154 34Q184 54 171 91L158 77Q142 62 126 67Q104 49 80 73Z",
+        bob: "M58 90Q52 45 82 29Q117 10 151 29Q184 47 174 96L163 127L151 78Q118 64 83 79L75 123Z",
+        short: "M63 80Q58 42 87 28Q117 14 148 30Q172 42 172 79L157 68Q123 50 83 71Z",
+        curls: "M61 90Q49 51 77 33Q75 16 96 24Q109 9 124 24Q143 12 155 33Q181 41 175 72L164 91L154 68Q119 56 82 78L72 105Z"
+      }[person.style];
+      const accessory = person.accessory === "glasses"
+        ? `<g fill="none" stroke="#263d50" stroke-width="4"><rect x="77" y="87" width="27" height="20" rx="8"/><rect x="117" y="87" width="27" height="20" rx="8"/><path d="M104 96h13M72 92l-8-3M149 92l8-3"/></g>`
+        : person.accessory === "headset"
+          ? `<path d="M66 91V78Q67 43 111 42Q155 43 156 78V98" fill="none" stroke="#283d58" stroke-width="7" stroke-linecap="round"/><rect x="57" y="86" width="15" height="29" rx="7" fill="#f1bd4d"/><rect x="150" y="86" width="15" height="29" rx="7" fill="#f1bd4d"/><path d="M155 110Q147 124 132 121" fill="none" stroke="#283d58" stroke-width="4" stroke-linecap="round"/>`
+          : person.accessory === "helmet"
+            ? `<path d="M58 77Q60 36 111 32Q162 36 164 77Z" fill="#f1bd4d" stroke="#fff8e2" stroke-width="5"/><path d="M51 78h121" stroke="#d17a3d" stroke-width="8" stroke-linecap="round"/>`
+            : person.accessory === "cap"
+              ? `<path d="M67 67Q72 32 112 30Q150 32 158 68L173 80Q117 89 54 79Z" fill="#244e77"/><path d="M91 46h42" stroke="#f1bd4d" stroke-width="5" stroke-linecap="round"/>`
+              : `<rect x="132" y="129" width="27" height="35" rx="5" fill="#fff8dc" stroke="#bd8745" stroke-width="3"/><path d="M138 139h15M138 147h12" stroke="#87a99b" stroke-width="3" stroke-linecap="round"/>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224"><defs><linearGradient id="portrait-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${person.background}"/><stop offset="1" stop-color="#ffffff"/></linearGradient><filter id="portrait-shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#25465a" flood-opacity=".17"/></filter></defs><rect width="224" height="224" rx="38" fill="url(#portrait-bg)"/><circle cx="34" cy="42" r="18" fill="${person.accent}" opacity=".7"/><circle cx="195" cy="62" r="11" fill="#fff" opacity=".72"/><path d="M21 194Q48 160 79 171L110 184L147 167Q178 158 204 190V224H21Z" fill="#fff" opacity=".58"/><g filter="url(#portrait-shadow)"><path d="M42 224Q48 159 81 148L112 140L145 148Q179 160 184 224Z" fill="${person.shirt}"/><path d="M89 147L112 174L136 146L126 139H99Z" fill="#f7f6ee"/><path d="M103 168L112 177L122 168L128 224H96Z" fill="${person.accent}"/><path d="M83 106Q83 77 111 77Q141 77 141 107V128Q134 151 112 155Q89 149 83 128Z" fill="${person.skin}"/><path d="${hair}" fill="${person.hair}"/>${accessory}<circle cx="96" cy="111" r="3" fill="#25354a"/><circle cx="127" cy="111" r="3" fill="#25354a"/><path d="M100 128Q112 138 124 128" fill="none" stroke="#985c4d" stroke-width="3.5" stroke-linecap="round"/><path d="M84 102Q96 96 105 101M119 101Q130 96 140 102" fill="none" stroke="${person.hair}" stroke-width="3" stroke-linecap="round"/><circle cx="72" cy="187" r="7" fill="${person.accent}"/><path d="M72 194v18" stroke="#fff" stroke-width="3"/><path d="M164 185l10 10-10 10-10-10Z" fill="#fff" opacity=".9"/></g></svg>`;
+      return svgDataUrl(svg);
     }
 
-    function getIconifyUrl(iconName) {
-      const safeName = /^[a-z0-9-]+$/i.test(iconName || "") ? iconName : "ship";
-      return `https://api.iconify.design/lucide/${safeName}.svg?color=%2324748a`;
+    function drawIllustratedPerson(x, y, shirt, prop = "clipboard") {
+      const props = {
+        clipboard: `<g transform="translate(25 72) rotate(-8)"><rect width="28" height="39" rx="4" fill="#fff8df" stroke="#b17a3e" stroke-width="3"/><path d="M7 12h14M7 19h14M7 26h10" stroke="#70a79b" stroke-width="3" stroke-linecap="round"/><rect x="8" y="-3" width="12" height="7" rx="3" fill="#d79e45"/></g>`,
+        box: `<g transform="translate(22 84)"><rect width="31" height="30" rx="4" fill="#e5ad61" stroke="#a86e3b" stroke-width="3"/><path d="M15 1v28M2 10h27" stroke="#fff0c8" stroke-width="3"/></g>`,
+        point: `<path d="M20 91Q44 74 57 57" fill="none" stroke="#e49a43" stroke-width="9" stroke-linecap="round"/><path d="M50 55l12 1-5 12" fill="none" stroke="#e49a43" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`
+      };
+      return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="146" rx="40" ry="9" fill="#28516b" opacity=".13"/><path d="M-31 69Q-45 87-40 140H40Q45 88 30 69L12 60H-12Z" fill="${shirt}"/><path d="M-16 64L0 84L16 64" fill="#f6f5eb"/><path d="M-12 91L-31 112M13 92L26 105" stroke="${shirt}" stroke-width="12" stroke-linecap="round"/><path d="M-10 140l-8 18M13 140l9 18" stroke="#43536a" stroke-width="10" stroke-linecap="round"/><path d="M-29 161h20M13 161h21" stroke="#24374b" stroke-width="8" stroke-linecap="round"/><circle cy="34" r="23" fill="#d99878"/><path d="M-23 34Q-27 5-3 8Q20 3 24 31L13 23Q-2 17-18 29Z" fill="#3a3541"/><circle cx="-8" cy="37" r="2.7" fill="#2d3848"/><circle cx="8" cy="37" r="2.7" fill="#2d3848"/><path d="M-7 49Q0 55 8 49" fill="none" stroke="#985c50" stroke-width="2.8" stroke-linecap="round"/>${props[prop] || props.clipboard}</g>`;
     }
 
-    async function fetchWikiImage(keyword) {
-      if (!keyword) return null;
-      if (missionAssetCache.has(keyword)) return missionAssetCache.get(keyword);
-      const params = new URLSearchParams({
-        action: "query", generator: "search", gsrsearch: `filetype:bitmap ${keyword}`,
-        gsrlimit: "1", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "640",
-        format: "json", origin: "*"
-      });
-      try {
-        const response = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`, { signal: AbortSignal.timeout(4500) });
-        if (!response.ok) return null;
-        const data = await response.json();
-        const page = Object.values(data?.query?.pages || {})[0];
-        const info = page?.imageinfo?.[0];
-        if (!info) return null;
-        const result = {
-          url: info.thumburl || info.url,
-          pageUrl: `https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title || "")}`,
-          license: info.extmetadata?.LicenseShortName?.value || "Wikimedia Commons"
-        };
-        missionAssetCache.set(keyword, result);
-        return result;
-      } catch {
-        return null;
-      }
+    function drawWarehouse(x, y, scale = 1, color = "#e9f2f1") {
+      return `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0 36L90 0l90 36v113H0Z" fill="${color}" stroke="#7fa0aa" stroke-width="4"/><path d="M0 36L90 0l90 36" fill="none" stroke="#557b8b" stroke-width="7" stroke-linejoin="round"/><rect x="58" y="78" width="66" height="71" rx="4" fill="#8eb7bc"/><path d="M91 78v71" stroke="#f4fbf8" stroke-width="4"/><rect x="14" y="51" width="31" height="23" rx="3" fill="#b7e5e6"/><path d="M20 62h19M30 54v16" stroke="#fff" stroke-width="3"/></g>`;
     }
 
-    async function loadSmartAsset(mission, step) {
-      const requestId = ++missionAssetRequest;
+    function drawCrate(x, y, size = 58, color = "#e9b568") {
+      return `<g transform="translate(${x} ${y})"><rect width="${size}" height="${size}" rx="7" fill="${color}" stroke="#ae7442" stroke-width="4"/><path d="M${size/2} 3v${size-6}M4 ${size/3}h${size-8}" stroke="#fff0ce" stroke-width="4" opacity=".9"/><path d="M8 9l${size-16} ${size-18}" stroke="#c88e4d" stroke-width="3" opacity=".6"/></g>`;
+    }
+
+    function drawTruck(x, y, scale = 1, cargo = false) {
+      const load = cargo ? `<rect x="10" y="12" width="82" height="44" rx="5" fill="#e8ad58" stroke="#a56e40" stroke-width="3"/><path d="M50 14v40M12 33h78" stroke="#fff0cc" stroke-width="3"/>` : "";
+      return `<g transform="translate(${x} ${y}) scale(${scale})">${load}<path d="M3 58h95v38H3Z" fill="#2e8e94" stroke="#276678" stroke-width="4"/><path d="M98 69h38l20 21v6H98Z" fill="#eea052" stroke="#276678" stroke-width="4"/><path d="M110 72h21l13 16h-34Z" fill="#c8f0ef"/><circle cx="34" cy="99" r="14" fill="#31455b"/><circle cx="118" cy="99" r="14" fill="#31455b"/><circle cx="34" cy="99" r="6" fill="#f8f3df"/><circle cx="118" cy="99" r="6" fill="#f8f3df"/></g>`;
+    }
+
+    function drawShip(x, y, scale = 1) {
+      return `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0 92h222l-25 42H37Z" fill="#225578"/><path d="M31 84h158" stroke="#fff" stroke-width="5"/><rect x="53" y="47" width="41" height="36" rx="4" fill="#f2aa4e"/><rect x="100" y="39" width="42" height="44" rx="4" fill="#34a99b"/><rect x="148" y="50" width="34" height="33" rx="4" fill="#e46e58"/><path d="M30 141q20 12 40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#53c1c3" stroke-width="8" stroke-linecap="round"/><path d="M73 42V20h37v19M156 44V25h22v21" fill="none" stroke="#3c6378" stroke-width="5"/><circle cx="111" cy="8" r="8" fill="#fff" opacity=".8"/></g>`;
+    }
+
+    function drawDocument(x, y, scale = 1, accent = "#62aa9a") {
+      return `<g transform="translate(${x} ${y}) rotate(-5) scale(${scale})"><rect width="86" height="110" rx="9" fill="#fffdf5" stroke="#8daab0" stroke-width="4"/><rect x="15" y="14" width="55" height="13" rx="5" fill="${accent}"/><path d="M16 45h52M16 59h45M16 73h52" stroke="#a6bdc0" stroke-width="5" stroke-linecap="round"/><path d="M16 91l12 8 25-22" fill="none" stroke="#e49b45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    }
+
+    function drawCrane(x, y, scale = 1) {
+      return `<g transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke="#e88946" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v152M24 18h150M160 18v76M24 47h42M66 47v51M12 158h36M145 158h36"/><path d="M148 94h25v21h-25z" fill="#f1bd57" stroke="#d68c43"/></g>`;
+    }
+
+    function drawForklift(x, y, scale = 1) {
+      return `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0 72h90v45H0Z" fill="#eea348" stroke="#b87937" stroke-width="4"/><path d="M15 72V25h43l28 47M52 28v43M86 56h21v61H86" fill="none" stroke="#31566c" stroke-width="8" stroke-linejoin="round"/><path d="M105 101h49M105 112h49" stroke="#31566c" stroke-width="7" stroke-linecap="round"/><circle cx="23" cy="124" r="15" fill="#30475c"/><circle cx="73" cy="124" r="15" fill="#30475c"/><circle cx="23" cy="124" r="6" fill="#fff4dc"/><circle cx="73" cy="124" r="6" fill="#fff4dc"/></g>`;
+    }
+
+    function makeMissionIllustrationSvg(step) {
+      const scenes = {
+        "w11-cost-01": `${drawWarehouse(66,112,.88,"#d8eee2")}<path d="M218 235h105" stroke="#e59b48" stroke-width="6" stroke-dasharray="10 9"/><path d="M310 226l15 9-15 9" fill="none" stroke="#e59b48" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>${drawCrate(244,164,52)}${drawTruck(364,168,.9,true)}${drawIllustratedPerson(554,134,"#287e72","clipboard")}`,
+        "w11-freight-02": `<rect x="65" y="62" width="222" height="159" rx="18" fill="#fffaf0" stroke="#a4bbc0" stroke-width="4"/><path d="M65 88h222" stroke="#78b9b2" stroke-width="24"/><path d="M87 122h82M87 144h136M87 166h111" stroke="#acc3c2" stroke-width="7" stroke-linecap="round"/>${drawDocument(102,178,.64,"#4b9d9a")}<g transform="translate(324 108)"><rect width="104" height="100" rx="16" fill="#e6eff8" stroke="#6f94ac" stroke-width="4"/><rect x="19" y="17" width="66" height="22" rx="5" fill="#fff"/><path d="M26 58h52M26 73h14M52 73h27" stroke="#4f7a94" stroke-width="7" stroke-linecap="round"/></g>${drawIllustratedPerson(520,137,"#7452a4","point")}<circle cx="498" cy="83" r="31" fill="#fff"/><path d="M479 83h38M498 64v38" stroke="#51aaa0" stroke-width="5" stroke-linecap="round"/>`,
+        "w11-exw-ddp-03": `${drawWarehouse(46,114,.74,"#e4efe6")}<path d="M220 208h202" stroke="#54a9a2" stroke-width="7" stroke-dasharray="12 11"/><path d="M414 198l17 10-17 10" fill="none" stroke="#54a9a2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${drawTruck(237,144,.72,true)}${drawWarehouse(446,105,.78,"#e4edf8")}<circle cx="225" cy="83" r="27" fill="#fff"/><path d="M212 83h26M225 70v26" stroke="#e29a4a" stroke-width="5" stroke-linecap="round"/>${drawIllustratedPerson(574,143,"#27779b","clipboard")}`,
+        "w12-fas-04": `${drawShip(300,145,1.15)}${drawCrane(477,60,.85)}<path d="M45 249h548" stroke="#c7834a" stroke-width="12" stroke-linecap="round"/><path d="M275 247h105" stroke="#f1c575" stroke-width="4" stroke-dasharray="11 9"/>${drawCrate(205,182,58)}${drawIllustratedPerson(110,130,"#e18b4b","point")}<path d="M252 167q23-28 46 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+        "w12-container-05": `${drawCrane(75,40,1.05)}<rect x="269" y="124" width="220" height="97" rx="9" fill="#32a99e" stroke="#266e7d" stroke-width="5"/><path d="M291 133v79M322 133v79M353 133v79M384 133v79M415 133v79M446 133v79M477 133v79" stroke="#a2e2d1" stroke-width="4" opacity=".8"/><path d="M247 238h284" stroke="#435c70" stroke-width="8" stroke-linecap="round"/>${drawTruck(457,205,.7,false)}${drawIllustratedPerson(185,117,"#357e9f","clipboard")}<path d="M211 185h47" stroke="#e59e48" stroke-width="6" stroke-dasharray="7 7"/>`,
+        "w12-fob-06": `${drawShip(230,151,1.45)}${drawCrane(55,55,.86)}<rect x="379" y="145" width="63" height="48" rx="5" fill="#e8a44d" stroke="#9d6739" stroke-width="4"/><path d="M410 148v42M383 167h54" stroke="#fff0cc" stroke-width="4"/>${drawIllustratedPerson(530,142,"#2e8d81","point")}<path d="M217 246h345" stroke="#cf9657" stroke-width="10" stroke-linecap="round"/>`,
+        "w13-cfr-07": `<rect x="74" y="69" width="211" height="158" rx="18" fill="#fffaf0" stroke="#a2b9bd" stroke-width="4"/><path d="M96 105h80M96 129h147M96 153h116" stroke="#9ab4b7" stroke-width="7" stroke-linecap="round"/><path d="M97 190h52" stroke="#56a79b" stroke-width="8" stroke-linecap="round"/><g transform="translate(307 121)"><rect width="100" height="102" rx="16" fill="#e5f3ee" stroke="#55988d" stroke-width="4"/><rect x="20" y="15" width="60" height="22" rx="5" fill="#fff"/><circle cx="29" cy="58" r="5" fill="#3c8c83"/><circle cx="49" cy="58" r="5" fill="#3c8c83"/><circle cx="69" cy="58" r="5" fill="#3c8c83"/><path d="M25 78h52" stroke="#3c8c83" stroke-width="6" stroke-linecap="round"/></g>${drawShip(424,140,.9)}${drawIllustratedPerson(160,123,"#237f8d","clipboard")}`,
+        "w13-cif-08": `${drawShip(220,157,1.22)}<circle cx="449" cy="126" r="66" fill="#fff4d2" opacity=".9"/><path d="M449 77l42 17v32q-5 34-42 51-37-17-42-51V94Z" fill="#e8a24e" stroke="#c77f3e" stroke-width="5"/><path d="M430 123l14 14 27-31" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>${drawDocument(93,96,.68,"#55a69d")}<path d="M165 194h62" stroke="#e6a151" stroke-width="6" stroke-dasharray="8 7"/><path d="M214 184l14 10-14 10" fill="none" stroke="#e6a151" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+        "w13-risk-09": `<rect x="56" y="63" width="528" height="212" rx="34" fill="#e9f4ed" stroke="#b4d0c4" stroke-width="4"/><path d="M91 179Q183 93 273 174T462 152" fill="none" stroke="#e2a04c" stroke-width="8" stroke-linecap="round" stroke-dasharray="12 12"/><path d="M103 130v61M463 105v69" stroke="#4c8ba0" stroke-width="7"/><circle cx="103" cy="122" r="14" fill="#e4735b"/><circle cx="463" cy="98" r="14" fill="#4e9c83"/>${drawShip(267,133,.72)}<path d="M103 209h95" stroke="#3d8c79" stroke-width="7"/><path d="M114 231h128" stroke="#e4735b" stroke-width="7" stroke-dasharray="8 8"/><circle cx="123" cy="209" r="9" fill="#3d8c79"/><path d="M200 198l13 11-13 11" fill="none" stroke="#3d8c79" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+        "w14-dap-10": `${drawWarehouse(384,92,1.05,"#e6f0e8")}${drawTruck(100,165,1.15,true)}<path d="M300 230h300" stroke="#92bba9" stroke-width="9" stroke-linecap="round"/>${drawIllustratedPerson(322,136,"#347f74","point")}<path d="M323 183h46" stroke="#e5a14e" stroke-width="6" stroke-dasharray="8 7"/>`,
+        "w14-dpu-11": `${drawWarehouse(390,82,1.05,"#e3efe8")}${drawForklift(161,158,.93)}${drawCrate(352,130,58,"#e6ad5d")}<path d="M348 185h69" stroke="#e79c43" stroke-width="6" stroke-dasharray="8 7"/>${drawIllustratedPerson(520,129,"#287ca0","point")}<path d="M459 130q24-26 48-2" fill="none" stroke="#56a89a" stroke-width="6" stroke-linecap="round"/>`,
+        "w14-ddp-12": `<path d="M48 103h228v145H48Z" fill="#e7f1f6" stroke="#789cad" stroke-width="5"/><path d="M48 123h228" stroke="#377d9a" stroke-width="21"/><rect x="71" y="158" width="72" height="71" rx="5" fill="#d1e7e7"/><path d="M182 158h70M182 178h60M182 198h52" stroke="#89aeb4" stroke-width="6" stroke-linecap="round"/>${drawDocument(306,123,.72,"#3d89a2")}${drawTruck(420,174,.95,true)}${drawIllustratedPerson(360,137,"#286b96","clipboard")}<circle cx="89" cy="81" r="21" fill="#f2bd54"/><path d="M79 81l7 7 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
+      };
+      const art = scenes[step.id] || `${drawWarehouse(90,105,1,"#e4efe8")}${drawDocument(272,120,.9)}${drawIllustratedPerson(500,128,"#317f79","clipboard")}`;
+      const isPort = step.station === "terminal";
+      const floor = isPort
+        ? `<path d="M0 270h640v90H0Z" fill="#dfc28e"/><path d="M0 302q90-18 180 0t180 0t180 0t180 0" fill="none" stroke="#fff0c9" stroke-width="5" opacity=".8"/>`
+        : `<path d="M0 272h640v88H0Z" fill="#dceee3"/><path d="M0 296q120-18 240 0t240 0t240 0" fill="none" stroke="#b8ddc9" stroke-width="5"/>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="scene-sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3fbff"/><stop offset="1" stop-color="#d9f0ec"/></linearGradient><filter id="scene-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#31546a" flood-opacity=".15"/></filter></defs><rect width="640" height="360" rx="28" fill="url(#scene-sky)"/><circle cx="552" cy="67" r="34" fill="#ffd475"/><path d="M50 78q13-22 37-7 16-27 40-7 25-1 29 19H52Z" fill="#fff" opacity=".86"/><path d="M338 55q12-17 31-4 13-20 33-5 20-1 24 17h-88Z" fill="#fff" opacity=".72"/>${floor}<g filter="url(#scene-shadow)">${art}</g><path d="M30 332h580" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/></svg>`;
+      return svgDataUrl(svg);
+    }
+
+    function makeConceptIconSvg(step) {
+      const icon = step.iconName === "ship"
+        ? `<path d="M10 35h44l-7 12H18Z" fill="#26637d"/><path d="M20 32V17h13v15M35 23h10v9" fill="none" stroke="#e9a14a" stroke-width="4" stroke-linejoin="round"/><path d="M11 52q8-5 16 0t16 0t16 0" fill="none" stroke="#53afa8" stroke-width="4" stroke-linecap="round"/>`
+        : `<rect x="17" y="11" width="30" height="42" rx="5" fill="#fffaf0" stroke="#4b8790" stroke-width="3"/><path d="M24 23h16M24 30h16M24 37h9M25 45l5 5 11-12" fill="none" stroke="#e49a47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return svgDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="20" fill="#e6f4ef"/><circle cx="50" cy="13" r="6" fill="#f3c25d"/>${icon}</svg>`);
+    }
+
+    function loadSmartAsset(mission, step) {
       const image = $("missionIllustration");
       const avatar = $("staffAvatar");
       const conceptIcon = $("conceptIcon");
       const credit = $("missionImageCredit");
       if (!image || !avatar || !conceptIcon) return;
-      const station = stations[step.station];
-      image.alt = step.aiImagePrompt || mission.title;
-      avatar.alt = station?.staff || "Trade staff";
+      image.alt = language === "zh" ? `${step.title}情境插畫` : `Illustration for ${step.title}`;
+      avatar.alt = language === "zh" ? `${stations[step.station]?.staff || "窗口人員"}人物插畫` : `${stations[step.station]?.staffEn || "Trade staff"} portrait`;
       conceptIcon.alt = step.title || "Trade concept";
-      const fallback = makeFallbackSvg(mission.shortTitle, station?.icon || "⚓");
-      image.onerror = () => { image.onerror = null; image.src = fallback; credit.textContent = language === "zh" ? "內建示意圖" : "Built-in illustration"; };
-      image.src = fallback;
-      avatar.onerror = () => { avatar.onerror = null; avatar.src = makeFallbackSvg(station?.staff || "Trade staff", station?.icon || "👤", "#3a8190"); };
-      avatar.src = getDiceBearAvatarUrl(station?.staffEn || mission.id);
-      conceptIcon.onerror = () => { conceptIcon.onerror = null; conceptIcon.src = makeFallbackSvg(mission.shortTitle, station?.icon || "⚓"); };
-      conceptIcon.src = getIconifyUrl(step.iconName || "ship");
-      credit.textContent = language === "zh" ? "載入教學情境圖…" : "Loading a lesson illustration…";
-      const wikiImage = await fetchWikiImage(step.wikiKeyword);
-      if (requestId !== missionAssetRequest) return;
-      if (wikiImage?.url) {
-        image.onerror = () => {
-          image.onerror = null;
-          credit.textContent = language === "zh" ? "情境示意圖 · Pollinations" : "Scenario illustration · Pollinations";
-          image.src = `https://image.pollinations.ai/prompt/${encodeURIComponent(`${step.aiImagePrompt}, educational illustration, vivid and clean, no text`)}?width=640&height=300&seed=${mission.week || 11}&nologo=true`;
-          image.onerror = () => { image.onerror = null; image.src = fallback; credit.textContent = language === "zh" ? "內建示意圖" : "Built-in illustration"; };
-        };
-        image.src = wikiImage.url;
-        credit.replaceChildren();
-        const link = document.createElement("a");
-        link.href = wikiImage.pageUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = `Wikimedia Commons · ${wikiImage.license}`;
-        credit.append(link);
-      } else {
-        image.onerror = () => { image.onerror = null; image.src = fallback; credit.textContent = language === "zh" ? "內建示意圖" : "Built-in illustration"; };
-        image.src = `https://image.pollinations.ai/prompt/${encodeURIComponent(`${step.aiImagePrompt}, educational illustration, vivid and clean, no text`)}?width=640&height=300&seed=${mission.week || 11}&nologo=true`;
-        credit.textContent = language === "zh" ? "情境示意圖" : "Scenario illustration";
-      }
+      image.src = makeMissionIllustrationSvg(step);
+      avatar.src = getStaffPortraitSvg(step.station);
+      conceptIcon.src = makeConceptIconSvg(step);
+      credit.textContent = language === "zh" ? `第 ${mission.week} 週・原創情境插畫` : `Week ${mission.week} · Original scenario illustration`;
     }
 
     async function callGeminiProxy(payload) {
