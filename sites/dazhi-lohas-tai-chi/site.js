@@ -14,4 +14,3 @@ if (menuToggle && mainNav) {
     menuToggle.setAttribute("aria-label", "開啟選單");
   }));
 }
-
