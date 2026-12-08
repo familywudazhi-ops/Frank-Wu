@@ -308,6 +308,7 @@
     .feedback.try { border: 1px solid #f0c2a8; color: #814d35; background: #fff2e9; }
     .feedback b { display: block; margin-bottom: 4px; font-size: 14px; }
     .feedback-status { display: block; margin-bottom: 4px; color: #476b75; font-size: 12px; font-weight: 850; }
+    .feedback-agent-reply { display: block; margin: 0 0 7px; color: #315d68; font-weight: 750; }
     .decision-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .submit-btn { flex: 1 1 150px; border: 0; border-radius: 11px; padding: 12px 15px; color: #fff; background: #143d5e; box-shadow: 0 5px 13px rgba(20,61,94,.17); font-size: 12px; font-weight: 850; transition: transform .15s, background .15s; }
     .submit-btn:hover { transform: translateY(-1px); background: #205b7d; }
@@ -427,6 +428,11 @@
     .world-dialogue-turn.agent { border-color: #d6e9dc; background: #f1f8f3; }
     .world-dialogue-speaker { display: block; margin-bottom: 4px; color: #24566a; font-size: 11px; font-weight: 850; }
     .world-dialogue-turn p { margin: 0; font-size: 12px; line-height: 1.5; }
+    .world-dialogue-turn.speaking { border-color: #58a999; box-shadow: 0 0 0 3px rgba(70, 164, 145, .13); animation: dialogue-speaking .45s ease-in-out infinite alternate; }
+    @keyframes dialogue-speaking { to { transform: translateY(-2px); } }
+    .dialogue-replay { grid-column: 1 / -1; justify-self: start; border: 1px solid #b9d8d4; border-radius: 999px; padding: 8px 12px; color: #145f62; background: #eaf7f4; font-size: 12px; font-weight: 850; cursor: pointer; }
+    .dialogue-replay:hover { background: #d8f0e9; }
+    .dialogue-playback-note { grid-column: 1 / -1; margin: -3px 0 0; color: #71818d; font-size: 11px; }
     .world-message.walking-message { display: block; border: 1px solid #d7e5e8; border-radius: 12px; padding: 10px 12px; background: #f5fafb; white-space: pre-line; }
     .travel-gate { display: flex; align-items: center; gap: 11px; margin: 12px 0; border: 1px solid #d7e6e7; border-radius: 14px; padding: 12px; background: linear-gradient(100deg, #edf8f6, #f5f8fb); }
     .travel-gate[hidden], #decisionControls[hidden] { display: none !important; }
@@ -2062,6 +2068,8 @@ introStripLabel: "遊戲學習內容", progressAria: "已驗證的學習目標",
         emptySelection: "先選出你認為有證據支持的判斷，再提交。", hintTitles: ["第一層・概念線索", "第二層・迷思排除", "第三層・證據定位"],
         answerGood: "判斷成立・學習目標已驗證", answerTry: "還有線索沒有對上，再檢查一次。",
         staffPraise: "窗口人員：「對，這樣就抓到重點了。」", staffRetry: "窗口人員：「還差一點，我們再對照一次文件，一起找出關鍵差異。」",
+        agentPraiseReply: "收到，我會把這個依據帶進下一步。", agentRetryReply: "好，我會重新核對證據，再修正判斷。",
+        dialogueReplay: "🔊 重播雙方對話", dialoguePlaybackNote: "如果剛才沒有聽清楚，按一下即可重播。",
         submitDecision: "提交判斷", showHint: "💡 給我一點線索", continueStep: "已理解，前往下一步 →",
         reportIntro: (name) => `${name} 已透過文件檢核與實務決策，完成四個週次。每個通關條件都對應一項可觀察的學習表現。`,
         reportElapsed: (time, hints) => `演練時間 ${time} · 使用線索 ${hints} 次`, downloadReport: "下載學習歷程 CSV", restartGame: "重新演練", aiTutorButton: "向 AI 導師請教", aiChallengeButton: "AI 追加 3 題挑戰", aiWaiting: "正在整理提示…", aiUnavailable: "目前無法連線 AI 助教，請使用下方教材提示。", aiChallengeTitle: "延伸練習", aiAnswerLabel: "參考答案",
@@ -2124,6 +2132,8 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
         emptySelection: "Choose the evidence-based decision you want to submit.", hintTitles: ["Tier 1 · Concept clue", "Tier 2 · Misconception check", "Tier 3 · Evidence pinpoint"],
         answerGood: "Decision confirmed · learning objective verified", answerTry: "Some evidence is still unmatched. Review the case and try again.",
         staffPraise: "Window staff: Exactly. You've picked out the key point.", staffRetry: "Not quite yet. Let's compare the documents once more and find the detail that doesn't match.",
+        agentPraiseReply: "Thanks. I'll carry this evidence into the next decision.", agentRetryReply: "Understood. I'll recheck the evidence and revise my decision.",
+        dialogueReplay: "🔊 Replay both speakers", dialoguePlaybackNote: "If playback was blocked, press the button to hear the exchange again.",
         submitDecision: "Submit decision", showHint: "💡 Give me a clue", continueStep: "I understand · Continue →",
         reportIntro: (name) => `${name} completed four weekly missions through evidence review and practical decisions. Each objective measures an observable trade skill.`,
         reportElapsed: (time, hints) => `Practice time ${time} · Clues used ${hints}`, downloadReport: "Download learning record CSV", restartGame: "Play again", aiTutorButton: "Ask the AI tutor", aiChallengeButton: "Generate 3 extra questions", aiWaiting: "Preparing a hint…", aiUnavailable: "The AI tutor is unavailable. Use the built-in lesson hints.", aiChallengeTitle: "Extension practice", aiAnswerLabel: "Suggested answer",
@@ -2319,6 +2329,51 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
         stationGreetingSource.load();
       } catch { /* The greeting may have already ended. */ }
       stationGreetingSource = null;
+    }
+
+    function setActiveDialogueSpeaker(speaker) {
+      const turns = $("worldMessage").querySelectorAll(".world-dialogue-turn");
+      turns.forEach(turn => turn.classList.toggle("speaking", turn.classList.contains(speaker)));
+    }
+
+    function dialogueAudioPath(speaker) {
+      const questionNumber = missionIndex * 3 + stepIndex + 1;
+      return `assets/dialogue/q${String(questionNumber).padStart(2, "0")}-${speaker}-${language}.mp3`;
+    }
+
+    function playDialogueAudioSequence(clips, requestId = stationSpeechRequest) {
+      if (!soundEnabled || requestId !== stationSpeechRequest) return;
+      pauseSeaWashForDialogue();
+      const playNext = index => {
+        if (requestId !== stationSpeechRequest) return;
+        if (index >= clips.length) {
+          stationGreetingSource = null;
+          setActiveDialogueSpeaker(null);
+          resumeSeaWashAfterDialogue();
+          return;
+        }
+        const clip = clips[index];
+        const audio = new Audio(clip.src);
+        let advanced = false;
+        const advance = () => {
+          if (advanced || requestId !== stationSpeechRequest) return;
+          advanced = true;
+          stationGreetingSource = null;
+          stationSpeechTimer = window.setTimeout(() => {
+            stationSpeechTimer = 0;
+            playNext(index + 1);
+          }, 300);
+        };
+        audio.preload = "auto";
+        audio.volume = .9;
+        stationGreetingSource = audio;
+        setActiveDialogueSpeaker(clip.speaker);
+        audio.onended = advance;
+        audio.onerror = advance;
+        const playAttempt = audio.play();
+        if (playAttempt?.catch) playAttempt.catch(advance);
+      };
+      playNext(0);
     }
 
     function cancelStationDialogue() {
@@ -2522,35 +2577,40 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
 
     function playStationGreetingAudio(stationId, requestId = stationSpeechRequest) {
       if (!soundEnabled || requestId !== stationSpeechRequest) return;
-      const clip = stationGreetingAudio[stationId]?.[language];
-      if (!clip) {
-        playTone(784, .12, "sine", .035);
-        resumeSeaWashAfterDialogue();
-        return;
-      }
-      try {
-        pauseSeaWashForDialogue();
-        const audio = document.createElement("audio");
-        audio.preload = "auto";
-        audio.src = `data:audio/wav;base64,${clip}`;
-        audio.playbackRate = language === "zh" ? 1.02 : 1;
-        audio.volume = .86;
-        stationGreetingSource = audio;
-        audio.onended = () => {
-          if (stationGreetingSource === audio) stationGreetingSource = null;
-          if (requestId === stationSpeechRequest) resumeSeaWashAfterDialogue();
+      const greeting = stationGreetingAudio[stationId]?.[language];
+      const clips = [];
+      if (greeting) clips.push({ src: `data:audio/wav;base64,${greeting}`, speaker: "staff" });
+      clips.push({ src: dialogueAudioPath("staff"), speaker: "staff" });
+      clips.push({ src: dialogueAudioPath("agent"), speaker: "agent" });
+      playDialogueAudioSequence(clips, requestId);
+    }
+
+    function playFeedbackAudio(isCorrect, requestId = stationSpeechRequest) {
+      const outcome = isCorrect ? "correct" : "retry";
+      playDialogueAudioSequence([
+        { src: `assets/dialogue/feedback-${outcome}-staff-${language}.mp3`, speaker: "staff" },
+        { src: `assets/dialogue/feedback-${outcome}-agent-${language}.mp3`, speaker: "agent" }
+      ], requestId);
+    }
+
+    function loadSpeechVoices() {
+      const synthesis = window.speechSynthesis;
+      if (!synthesis) return Promise.resolve([]);
+      const voices = synthesis.getVoices();
+      if (voices.length) return Promise.resolve(voices);
+      return new Promise(resolve => {
+        let finished = false;
+        let timeout = 0;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(timeout);
+          synthesis.removeEventListener?.("voiceschanged", finish);
+          resolve(synthesis.getVoices());
         };
-        const playAttempt = audio.play();
-        if (playAttempt?.catch) playAttempt.catch(() => {
-          if (requestId !== stationSpeechRequest) return;
-          playTone(784, .12, "sine", .035);
-          resumeSeaWashAfterDialogue();
-        });
-      } catch {
-        if (requestId !== stationSpeechRequest) return;
-        playTone(784, .12, "sine", .035);
-        resumeSeaWashAfterDialogue();
-      }
+        timeout = window.setTimeout(finish, 900);
+        synthesis.addEventListener?.("voiceschanged", finish, { once: true });
+      });
     }
 
     function getStationConversation(stationId) {
@@ -2574,44 +2634,42 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       return `${naturalGreeting} ${prompt.trim()}`;
     }
 
-    function speakStationGreeting(stationId) {
+    async function speakStationGreeting(stationId) {
       if (!soundEnabled) return;
       const station = stations[stationId];
       if (!station) return;
       cancelStationDialogue();
       const requestId = stationSpeechRequest;
       pauseSeaWashForDialogue();
-      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-      const languageTag = language === "zh" ? "zh-TW" : "en-US";
-      const languagePrefix = language === "zh" ? "zh" : "en";
-      const languageVoices = voices.filter(candidate => candidate.lang.toLowerCase().startsWith(languagePrefix));
-      const femaleVoicePattern = language === "zh" ? /yating|hanhan|xiaoxiao|hsiaoyu|hsiaochen|female/i : /zira|aria|jenny|female/i;
-      const alternateFemaleVoicePattern = language === "zh" ? /hanhan|xiaoxiao|hsiaoyu|hsiaochen|female/i : /zira|aria|jenny|female/i;
-      const maleVoicePattern = language === "zh" ? /zhiwei|yunxi|yunyang|yunfeng|xiaojun|male/i : /david|mark|guy|male/i;
-      const femaleVoice = languageVoices.find(candidate => femaleVoicePattern.test(candidate.name))
-        || languageVoices.find(candidate => alternateFemaleVoicePattern.test(candidate.name))
-        || languageVoices[0];
-      const maleVoice = languageVoices.find(candidate => maleVoicePattern.test(candidate.name))
-        || languageVoices.find(candidate => candidate !== femaleVoice)
-        || femaleVoice;
       if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
         playStationGreetingAudio(stationId, requestId);
         return;
       }
+
+      const voices = await loadSpeechVoices();
+      if (requestId !== stationSpeechRequest || !soundEnabled) return;
+      const languageTag = language === "zh" ? "zh-TW" : "en-US";
+      const languagePrefix = language === "zh" ? "zh" : "en";
+      const languageVoices = voices.filter(candidate => candidate.lang.toLowerCase().startsWith(languagePrefix));
+      const femaleVoicePattern = language === "zh" ? /yating|hanhan|xiaoxiao|hsiaoyu|hsiaochen|female/i : /zira|aria|jenny|female/i;
+      const maleVoicePattern = language === "zh" ? /zhiwei|yunxi|yunyang|yunfeng|xiaojun|male/i : /david|mark|guy|male/i;
+      const femaleVoice = languageVoices.find(candidate => femaleVoicePattern.test(candidate.name)) || languageVoices[0];
+      const maleVoice = languageVoices.find(candidate => maleVoicePattern.test(candidate.name)) || languageVoices.find(candidate => candidate !== femaleVoice) || femaleVoice;
+      const conversation = getStationConversation(stationId);
+      const staffVoice = stationId === "buyer" ? maleVoice : femaleVoice;
+      const agentVoice = stationId === "buyer" ? femaleVoice : maleVoice;
+      const staffUsesMaleVoice = staffVoice === maleVoice;
+      const agentUsesMaleVoice = agentVoice === maleVoice;
       try {
-        const conversation = getStationConversation(stationId);
-        const staffVoice = stationId === "buyer" ? maleVoice : femaleVoice;
-        const agentVoice = stationId === "buyer" ? femaleVoice : maleVoice;
-        const staffUsesMaleVoice = staffVoice === maleVoice;
-        const agentUsesMaleVoice = agentVoice === maleVoice;
         const staffUtterance = new SpeechSynthesisUtterance(joinStaffDialogue(conversation.greeting, conversation.prompt));
         staffUtterance.lang = languageTag;
         if (staffVoice) staffUtterance.voice = staffVoice;
         staffUtterance.rate = language === "zh" && staffUsesMaleVoice ? .98 : 1.02;
         staffUtterance.pitch = language === "zh" && staffUsesMaleVoice ? 1.05 : .99;
         staffUtterance.volume = .9;
+        staffUtterance.onstart = () => setActiveDialogueSpeaker("staff");
         staffUtterance.onerror = event => {
-          if (requestId !== stationSpeechRequest || event.error === "canceled" || event.error === "interrupted") return;
+          if (requestId !== stationSpeechRequest || event?.error === "canceled" || event?.error === "interrupted") return;
           window.speechSynthesis.cancel();
           playStationGreetingAudio(stationId, requestId);
         };
@@ -2622,11 +2680,17 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
         agentUtterance.rate = language === "zh" && agentUsesMaleVoice ? .98 : 1.03;
         agentUtterance.pitch = language === "zh" && agentUsesMaleVoice ? 1.06 : 1;
         agentUtterance.volume = .9;
+        agentUtterance.onstart = () => setActiveDialogueSpeaker("agent");
         agentUtterance.onend = () => {
-          if (requestId === stationSpeechRequest) resumeSeaWashAfterDialogue();
+          if (requestId === stationSpeechRequest) {
+            setActiveDialogueSpeaker(null);
+            resumeSeaWashAfterDialogue();
+          }
         };
         agentUtterance.onerror = () => {
-          if (requestId === stationSpeechRequest) resumeSeaWashAfterDialogue();
+          if (requestId === stationSpeechRequest) {
+            playDialogueAudioSequence([{ src: dialogueAudioPath("agent"), speaker: "agent" }], requestId);
+          }
         };
         staffUtterance.onend = () => {
           if (requestId !== stationSpeechRequest) return;
@@ -2634,7 +2698,7 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
             stationSpeechTimer = 0;
             if (soundEnabled && requestId === stationSpeechRequest) window.speechSynthesis.speak(agentUtterance);
             else resumeSeaWashAfterDialogue();
-          }, 430);
+          }, 360);
         };
         window.speechSynthesis.speak(staffUtterance);
       } catch {
@@ -2642,30 +2706,68 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       }
     }
 
-    function speakStaffFeedback(isCorrect) {
-      if (!soundEnabled || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+    async function speakStaffFeedback(isCorrect) {
+      if (!soundEnabled) return;
       cancelStationDialogue();
       const requestId = stationSpeechRequest;
-      const voices = window.speechSynthesis.getVoices();
+      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+        playFeedbackAudio(isCorrect, requestId);
+        return;
+      }
+      const voices = await loadSpeechVoices();
+      if (requestId !== stationSpeechRequest || !soundEnabled) return;
       const languageTag = language === "zh" ? "zh-TW" : "en-US";
       const languagePrefix = language === "zh" ? "zh" : "en";
-      const voice = voices.find(candidate => candidate.lang.toLowerCase() === languageTag.toLowerCase())
-        || voices.find(candidate => candidate.lang.toLowerCase().startsWith(languagePrefix));
-      const utterance = new SpeechSynthesisUtterance(uiCopy[language][isCorrect ? "staffPraise" : "staffRetry"]);
-      utterance.lang = languageTag;
-      if (voice) utterance.voice = voice;
-      utterance.rate = .98;
-      utterance.pitch = 1;
-      utterance.volume = .9;
-      if (currentStationId === "terminal") pauseSeaWashForDialogue();
-      utterance.onend = () => {
-        if (requestId === stationSpeechRequest) resumeSeaWashAfterDialogue();
-      };
-      utterance.onerror = () => {
-        if (requestId === stationSpeechRequest) resumeSeaWashAfterDialogue();
-      };
-      window.speechSynthesis.speak(utterance);
+      const languageVoices = voices.filter(candidate => candidate.lang.toLowerCase().startsWith(languagePrefix));
+      const staffVoice = languageVoices[0];
+      const agentVoice = languageVoices.find(candidate => candidate !== staffVoice) || staffVoice;
+      const outcome = isCorrect ? "correct" : "retry";
+      try {
+        const staffUtterance = new SpeechSynthesisUtterance(uiCopy[language][isCorrect ? "staffPraise" : "staffRetry"]);
+        staffUtterance.lang = languageTag;
+        if (staffVoice) staffUtterance.voice = staffVoice;
+        staffUtterance.rate = .98;
+        staffUtterance.pitch = 1;
+        staffUtterance.volume = .9;
+        staffUtterance.onstart = () => setActiveDialogueSpeaker("staff");
+        staffUtterance.onerror = event => {
+          if (requestId !== stationSpeechRequest || event?.error === "canceled" || event?.error === "interrupted") return;
+          window.speechSynthesis.cancel();
+          playFeedbackAudio(isCorrect, requestId);
+        };
+
+        const agentUtterance = new SpeechSynthesisUtterance(uiCopy[language][isCorrect ? "agentPraiseReply" : "agentRetryReply"]);
+        agentUtterance.lang = languageTag;
+        if (agentVoice) agentUtterance.voice = agentVoice;
+        agentUtterance.rate = 1;
+        agentUtterance.pitch = 1.02;
+        agentUtterance.volume = .9;
+        agentUtterance.onstart = () => setActiveDialogueSpeaker("agent");
+        agentUtterance.onend = () => {
+          if (requestId === stationSpeechRequest) {
+            setActiveDialogueSpeaker(null);
+            resumeSeaWashAfterDialogue();
+          }
+        };
+        agentUtterance.onerror = () => {
+          if (requestId === stationSpeechRequest) {
+            playDialogueAudioSequence([{ src: `assets/dialogue/feedback-${outcome}-agent-${language}.mp3`, speaker: "agent" }], requestId);
+          }
+        };
+        staffUtterance.onend = () => {
+          if (requestId !== stationSpeechRequest) return;
+          stationSpeechTimer = window.setTimeout(() => {
+            stationSpeechTimer = 0;
+            if (soundEnabled && requestId === stationSpeechRequest) window.speechSynthesis.speak(agentUtterance);
+            else resumeSeaWashAfterDialogue();
+          }, 360);
+        };
+        window.speechSynthesis.speak(staffUtterance);
+      } catch {
+        playFeedbackAudio(isCorrect, requestId);
+      }
     }
+
     function elapsedSeconds() {
       return startedAt.value ? Math.max(0, Math.floor((Date.now() - startedAt.value) / 1000)) : 0;
     }
@@ -2853,7 +2955,15 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
         const agentLine = document.createElement("p");
         agentLine.textContent = conversation.reply;
         agentTurn.append(agentSpeaker, agentLine);
-        worldMessage.append(staffTurn, agentTurn);
+        const replayButton = document.createElement("button");
+        replayButton.type = "button";
+        replayButton.className = "dialogue-replay";
+        replayButton.textContent = text.dialogueReplay;
+        replayButton.addEventListener("click", () => speakStationGreeting(currentStationId));
+        const replayNote = document.createElement("small");
+        replayNote.className = "dialogue-playback-note";
+        replayNote.textContent = text.dialoguePlaybackNote;
+        worldMessage.append(staffTurn, agentTurn, replayButton, replayNote);
       } else {
         worldMessage.textContent = text.worldWalk(destinationName);
       }
@@ -3031,21 +3141,25 @@ introStripLabel: "Game learning content", progressAria: "Verified learning objec
       box.hidden = false;
       box.className = `feedback ${stepProgress.solved ? "good" : "try"}`;
       const title = document.createElement("b");
+      const agentReply = document.createElement("span");
       const status = document.createElement("span");
       const message = document.createElement("span");
+      agentReply.className = "feedback-agent-reply";
       if (stepProgress.solved) {
         title.textContent = uiCopy[language].staffPraise;
+        agentReply.textContent = uiCopy[language].agentPraiseReply;
         status.textContent = uiCopy[language].answerGood;
         message.textContent = step.explanation;
       } else {
         title.textContent = uiCopy[language].staffRetry;
+        agentReply.textContent = uiCopy[language].agentRetryReply;
         status.textContent = uiCopy[language].answerTry;
         const hint = step.hints[Math.max(0, stepProgress.hints - 1)];
         const detail = stepProgress.errors >= 3 ? ` ${step.explanation}` : "";
         message.textContent = `${hint}${detail}`;
       }
       status.className = "feedback-status";
-      box.replaceChildren(title, status, message);
+      box.replaceChildren(title, agentReply, status, message);
     }
 
     function updateProgress() {

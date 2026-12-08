@@ -2,7 +2,7 @@
 
 ## 開始遊戲
 
-開啟資料夾內的 `index.html` 即可遊玩。網路版入口為 [貿易航線救援](https://familywudazhi-ops.github.io/Frank-Wu/games/week11-14-complete/)。
+開啟資料夾內的 `index.html` 即可遊玩，請將 `assets/dialogue/` 與 HTML 一起保留。每站提供窗口與專員雙聲線對話，答對和答錯後也有雙方語音回饋。網路版入口為 [貿易航線救援](https://familywudazhi-ops.github.io/Frank-Wu/games/week11-14-complete/)。
 
 ## 操作方式
 
