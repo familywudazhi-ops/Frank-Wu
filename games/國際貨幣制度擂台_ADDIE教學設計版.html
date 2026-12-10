@@ -612,7 +612,7 @@
     }document.getElementById('hintBtn').onclick=()=>showHint(q,1);updateTimerOnly();
   }
   function leaderboardHtml(){const rows=Object.values(state.scores).sort((a,b)=>b.score-a.score);if(!rows.length)return '<div class="empty">等待學生作答後顯示排行榜。</div>';return rows.map((r,i)=>'<div class="rank-row"><span class="rank-no">'+(i+1)+'</span><span class="rank-name">'+esc(r.name)+'</span><span class="rank-score">'+r.score+'</span></div>').join('')}
-  function startQuiz(){unlockAudio();state.phase='question';state.qIndex=0;state.playerAnswer=undefined;state.optionEntryKey=null;state.optionEntryPending=false;state.hintStep=0;state.showAnswer=false;state.answers={};state.scores={};state.attempts=[];if(!state.offline)api('/api/session/'+state.session.code+'/start',{method:'POST'}).catch(()=>{});render();startTimer()}
+  function startQuiz(){unlockAudio();state.phase='question';state.qIndex=0;state.playerAnswer=undefined;state.optionEntryKey=null;state.optionEntryPending=false;state.hintStep=0;state.showAnswer=false;state.answers={};state.scores={};state.attempts=[];if(!state.offline)api('/api/session/'+state.session.code+'/start',{method:'POST',body:JSON.stringify({questionId:QUESTIONS[0].id})}).catch(()=>{});render();startTimer()}
   function revealHost(){
     if(state.showAnswer)return;
     clearInterval(state.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();
@@ -707,9 +707,9 @@
       const serverLanguage=data.session?.language;
       const languageChanged=Boolean(serverLanguage&&serverLanguage!==state.lang);
       if(languageChanged)state.lang=serverLanguage;
-      const serverIndex=Number(data.session?.questionIndex||0);
+      const serverIndex=QUESTIONS.findIndex(question=>question.id===data.session?.questionId);
       const needsQuestion=state.phase==='lobby'||state.phase==='waiting'&&serverIndex!==state.qIndex||state.phase==='question'&&serverIndex!==state.qIndex;
-      if(data.session?.status==='playing'&&needsQuestion){
+      if(data.session?.status==='playing'&&needsQuestion&&serverIndex>=0){
         state.phase='question';
         state.qIndex=serverIndex;
         state.hintStep=0;
@@ -738,13 +738,16 @@
       const board=document.getElementById('leaderboard');
       if(board)board.innerHTML=leaderboardHtml();
       if(data.session?.status==='playing'&&state.phase==='lobby'){
-        state.phase='question';
-        state.qIndex=data.session.questionIndex||0;
-        render();
-        startTimer();
-        state.hostPolling=false;
-        state.pollTimer=setTimeout(pollHostSession,2500);
-        return;
+        const serverIndex=QUESTIONS.findIndex(question=>question.id===data.session?.questionId);
+        if(serverIndex>=0){
+          state.phase='question';
+          state.qIndex=serverIndex;
+          render();
+          startTimer();
+          state.hostPolling=false;
+          state.pollTimer=setTimeout(pollHostSession,2500);
+          return;
+        }
       }
     }catch(_){}
     state.hostPolling=false;
