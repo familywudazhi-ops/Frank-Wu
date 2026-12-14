@@ -66,9 +66,11 @@
     .quest-board>p{margin:8px 0 11px;color:#566a6e;font-size:12px;line-height:1.6}
     .quest-route{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;padding:8px 9px;border-radius:10px;color:#35575b;background:#eaf3ef;font-size:10px;font-weight:850}
     .quest-route .route-line{height:2px;flex:1;background:linear-gradient(90deg,var(--teal),var(--gold))}
-    .quest-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:27px}
-    .quest-node{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:6px;min-height:38px;padding:6px;border:1px solid #e2e8e3;border-radius:9px;color:#819096;background:#fffefa;font-size:9px;font-weight:800;line-height:1.35;transition:all .25s ease}
+    .quest-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:64px}
+    .quest-track:before,.rpg-route-mini:before{position:absolute;z-index:0;top:64px;right:9%;left:9%;height:4px;border-radius:9px;background:repeating-linear-gradient(90deg,#7ab6a6 0 10px,transparent 10px 16px);content:""}
+    .quest-node{position:relative;z-index:1;display:grid;grid-template-columns:1fr;justify-items:center;align-content:center;gap:3px;min-height:57px;padding:6px 3px;border:1px solid #e2e8e3;border-radius:11px;color:#819096;background:#fffefa;font-size:9px;font-weight:800;line-height:1.35;text-align:center;transition:all .25s ease}
     .quest-node b{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:#6f8282;background:#eaf0ed;font-size:10px}
+    .quest-node .station-icon{font-size:21px;line-height:1}
     .quest-node.active{border-color:#79b6aa;color:#185e59;background:#e8f6f1;box-shadow:0 0 0 2px #68a99b1a}
     .quest-node.active b,.quest-node.done b{color:white;background:var(--teal)}
     .quest-node.done{border-color:#c8e1d4;color:#32645a;background:#f2f8f3}
@@ -81,10 +83,11 @@
     .rpg-reward strong{display:block;margin:3px 0;color:var(--navy);font-size:17px}
     .rpg-reward p{margin:0;color:#52666b;font-size:12px;line-height:1.5}
     .rpg-reward .reward-xp{color:#8a5d16;font-weight:900}
-    .rpg-route-mini{position:relative;display:flex;align-items:center;gap:6px;margin:0 0 14px;padding:34px 11px 9px;border:1px solid #d9e6e0;border-radius:12px;background:#f2f8f4}
-    .rpg-route-mini .quest-node{display:flex;flex:1;min-width:0;justify-content:center;min-height:30px;padding:5px 3px;text-align:center;font-size:9px}
+    .rpg-route-mini{position:relative;display:flex;align-items:stretch;gap:6px;min-height:133px;margin:0 0 14px;padding:65px 11px 9px;border:1px solid #d9e6e0;border-radius:14px;background:linear-gradient(180deg,#e4f1eb 0 64px,#f2f8f4 64px)}
+    .rpg-route-mini:before{top:65px}
+    .rpg-route-mini .quest-node{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:5px 3px;text-align:center;font-size:9px}
     .rpg-route-mini .quest-node b{flex:0 0 19px;width:19px;height:19px}
-    .rpg-walker{position:absolute;z-index:3;top:-8px;left:var(--walker-left,12.5%);width:36px;height:43px;overflow:visible;pointer-events:none;transform:translateX(-50%);transition:left .75s cubic-bezier(.2,.8,.2,1);animation:walker-bob .32s ease-in-out infinite alternate;filter:drop-shadow(0 3px 2px #12364a25)}
+    .rpg-walker{position:absolute;z-index:3;top:0;left:var(--walker-left,12.5%);width:58px;height:64px;overflow:visible;pointer-events:none;transform:translateX(-50%);transition:left .75s cubic-bezier(.2,.8,.2,1);animation:walker-bob .32s ease-in-out infinite alternate;filter:drop-shadow(0 3px 2px #12364a25)}
     .svg-library{position:absolute;width:0;height:0;overflow:hidden}
     @keyframes walker-bob{to{translate:0 -3px}}
     .rpg-xp-toast{display:flex;align-items:center;gap:8px;margin:10px 0;padding:9px 12px;border:1px solid #ead9af;border-radius:11px;color:#73501c;background:#fff8e8;font-size:12px;font-weight:850;animation:reward-pop .35s ease both}
@@ -420,10 +423,10 @@
             <div class="quest-route"><span data-copy="routeStart">高雄港</span><span class="route-line"></span><span data-copy="routeEnd">漢堡港</span></div>
             <div class="quest-track">
               <svg class="rpg-walker" data-rpg-walker aria-hidden="true" viewBox="0 0 64 80"><use href="#rpgWalker"/></svg>
-              <span class="quest-node active" data-quest-node="briefing"><b>1</b><span data-copy="nodeBriefing">接下委託</span></span>
-              <span class="quest-node" data-quest-node="lesson"><b>2</b><span data-copy="nodeLesson">學會 CFR</span></span>
-              <span class="quest-node" data-quest-node="flag"><b>3</b><span data-copy="nodeFlag">找交接點</span></span>
-              <span class="quest-node" data-quest-node="rescue"><b>4</b><span data-copy="nodeRescue">完成救援</span></span>
+              <span class="quest-node active" data-quest-node="briefing"><b>1</b><span class="station-icon" aria-hidden="true">⚓</span><span data-copy="nodeBriefing">接下委託</span></span>
+              <span class="quest-node" data-quest-node="lesson"><b>2</b><span class="station-icon" aria-hidden="true">🏗️</span><span data-copy="nodeLesson">學會 CFR</span></span>
+              <span class="quest-node" data-quest-node="flag"><b>3</b><span class="station-icon" aria-hidden="true">🚢</span><span data-copy="nodeFlag">找交接點</span></span>
+              <span class="quest-node" data-quest-node="rescue"><b>4</b><span class="station-icon" aria-hidden="true">🛟</span><span data-copy="nodeRescue">完成救援</span></span>
             </div>
             <div class="rpg-loadout"><span class="rpg-loadout-label" data-copy="loadoutLabel">任務裝備</span><span class="rpg-item" data-copy="itemMap">🗺️ 航線圖</span><span class="rpg-item" data-copy="itemCase">📋 CFR 案件卡</span><span class="rpg-item" data-copy="itemFlag">🏴 交接旗待取得</span></div>
           </div>
@@ -564,7 +567,7 @@
       <div class="stepbar"><span class="step-label" data-copy="lessonStep">第 1 步 · 先看懂運送安排</span><div class="progress"><i class="on"></i><i></i></div></div>
       <div class="rpg-route-mini" data-aria="questTrackLabel" aria-label="任務進度">
         <svg class="rpg-walker" data-rpg-walker aria-hidden="true" viewBox="0 0 64 80"><use href="#rpgWalker"/></svg>
-        <span class="quest-node active" data-quest-node="briefing"><b>1</b><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node" data-quest-node="lesson"><b>2</b><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node" data-quest-node="flag"><b>3</b><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node" data-quest-node="rescue"><b>4</b><span data-copy="nodeRescue">完成救援</span></span>
+        <span class="quest-node active" data-quest-node="briefing"><b>1</b><span class="station-icon" aria-hidden="true">⚓</span><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node" data-quest-node="lesson"><b>2</b><span class="station-icon" aria-hidden="true">🏗️</span><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node" data-quest-node="flag"><b>3</b><span class="station-icon" aria-hidden="true">🚢</span><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node" data-quest-node="rescue"><b>4</b><span class="station-icon" aria-hidden="true">🛟</span><span data-copy="nodeRescue">完成救援</span></span>
       </div>
       <div class="rpg-xp-toast" id="lessonXpToast" hidden role="status"><span>✨</span><span data-copy="lessonReward">你看懂第一份線索，獲得 20 XP。</span></div>
       <div class="eyebrow" data-copy="lessonEyebrow">新手小教學</div>
@@ -604,7 +607,7 @@
       <div class="stepbar"><span class="step-label" data-copy="challengeStep">第 2 步 · 救援任務</span><div class="progress"><i class="on"></i><i class="on"></i></div></div>
       <div class="rpg-route-mini" data-aria="questTrackLabel" aria-label="任務進度">
         <svg class="rpg-walker" data-rpg-walker aria-hidden="true" viewBox="0 0 64 80"><use href="#rpgWalker"/></svg>
-        <span class="quest-node" data-quest-node="briefing"><b>1</b><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node" data-quest-node="lesson"><b>2</b><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node active" data-quest-node="flag"><b>3</b><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node" data-quest-node="rescue"><b>4</b><span data-copy="nodeRescue">完成救援</span></span>
+        <span class="quest-node" data-quest-node="briefing"><b>1</b><span class="station-icon" aria-hidden="true">⚓</span><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node" data-quest-node="lesson"><b>2</b><span class="station-icon" aria-hidden="true">🏗️</span><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node active" data-quest-node="flag"><b>3</b><span class="station-icon" aria-hidden="true">🚢</span><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node" data-quest-node="rescue"><b>4</b><span class="station-icon" aria-hidden="true">🛟</span><span data-copy="nodeRescue">完成救援</span></span>
       </div>
       <div class="eyebrow" data-copy="caseEyebrow">海上貨損 · CFR 漢堡</div>
       <h2 data-copy="caseTitle">把交接旗放到正確時點</h2>
@@ -656,7 +659,7 @@
       <h2 data-copy="completeTitle">你完成了第一個國貿救援判斷。</h2>
       <div class="rpg-route-mini" data-aria="questTrackLabel" aria-label="任務進度">
         <svg class="rpg-walker" data-rpg-walker aria-hidden="true" viewBox="0 0 64 80"><use href="#rpgWalker"/></svg>
-        <span class="quest-node done" data-quest-node="briefing"><b>✓</b><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node done" data-quest-node="lesson"><b>✓</b><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node done" data-quest-node="flag"><b>✓</b><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node active" data-quest-node="rescue"><b>4</b><span data-copy="nodeRescue">完成救援</span></span>
+        <span class="quest-node done" data-quest-node="briefing"><b>✓</b><span class="station-icon" aria-hidden="true">⚓</span><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node done" data-quest-node="lesson"><b>✓</b><span class="station-icon" aria-hidden="true">🏗️</span><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node done" data-quest-node="flag"><b>✓</b><span class="station-icon" aria-hidden="true">🚢</span><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node active" data-quest-node="rescue"><b>4</b><span class="station-icon" aria-hidden="true">🛟</span><span data-copy="nodeRescue">完成救援</span></span>
       </div>
       <div class="rpg-reward"><span class="rpg-reward-icon">🏅</span><div><small data-copy="rewardKicker">委託完成 · 角色升級</small><strong data-copy="rewardTitle">貿易救援專員</strong><p><span data-copy="rewardDescription">你已判斷風險交接時點並完成小隊回報。</span> <span class="reward-xp" id="finalXP">+100 XP</span></p></div></div>
       <div id="completeDialogueMount"></div>
