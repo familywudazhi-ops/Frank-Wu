@@ -66,7 +66,7 @@
     .quest-board>p{margin:8px 0 11px;color:#566a6e;font-size:12px;line-height:1.6}
     .quest-route{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;padding:8px 9px;border-radius:10px;color:#35575b;background:#eaf3ef;font-size:10px;font-weight:850}
     .quest-route .route-line{height:2px;flex:1;background:linear-gradient(90deg,var(--teal),var(--gold))}
-    .quest-track{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .quest-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:27px}
     .quest-node{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:6px;min-height:38px;padding:6px;border:1px solid #e2e8e3;border-radius:9px;color:#819096;background:#fffefa;font-size:9px;font-weight:800;line-height:1.35;transition:all .25s ease}
     .quest-node b{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:#6f8282;background:#eaf0ed;font-size:10px}
     .quest-node.active{border-color:#79b6aa;color:#185e59;background:#e8f6f1;box-shadow:0 0 0 2px #68a99b1a}
@@ -81,9 +81,12 @@
     .rpg-reward strong{display:block;margin:3px 0;color:var(--navy);font-size:17px}
     .rpg-reward p{margin:0;color:#52666b;font-size:12px;line-height:1.5}
     .rpg-reward .reward-xp{color:#8a5d16;font-weight:900}
-    .rpg-route-mini{display:flex;align-items:center;gap:6px;margin:0 0 14px;padding:9px 11px;border:1px solid #d9e6e0;border-radius:12px;background:#f2f8f4}
+    .rpg-route-mini{position:relative;display:flex;align-items:center;gap:6px;margin:0 0 14px;padding:34px 11px 9px;border:1px solid #d9e6e0;border-radius:12px;background:#f2f8f4}
     .rpg-route-mini .quest-node{display:flex;flex:1;min-width:0;justify-content:center;min-height:30px;padding:5px 3px;text-align:center;font-size:9px}
     .rpg-route-mini .quest-node b{flex:0 0 19px;width:19px;height:19px}
+    .rpg-walker{position:absolute;z-index:3;top:-8px;left:var(--walker-left,12.5%);width:36px;height:43px;overflow:visible;pointer-events:none;transform:translateX(-50%);transition:left .75s cubic-bezier(.2,.8,.2,1);animation:walker-bob .32s ease-in-out infinite alternate;filter:drop-shadow(0 3px 2px #12364a25)}
+    .svg-library{position:absolute;width:0;height:0;overflow:hidden}
+    @keyframes walker-bob{to{translate:0 -3px}}
     .rpg-xp-toast{display:flex;align-items:center;gap:8px;margin:10px 0;padding:9px 12px;border:1px solid #ead9af;border-radius:11px;color:#73501c;background:#fff8e8;font-size:12px;font-weight:850;animation:reward-pop .35s ease both}
     .rpg-xp-toast[hidden]{display:none}
     .rpg-xp-toast span:first-child{font-size:17px}
@@ -141,28 +144,42 @@
     .dialogue{margin:14px 0;padding:13px;border:1px solid #d7e5e3;border-radius:15px;background:linear-gradient(120deg,#f5faf7,#fffefa)}
     .dialogue-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:var(--navy);font-size:10px;font-weight:900}
     .replay{border:1px solid #bdd8d3;border-radius:999px;padding:6px 9px;color:#145f62;background:#eaf7f4;cursor:pointer;font-size:9px;font-weight:850}
-    .turn{display:grid;grid-template-columns:34px 1fr;gap:8px;margin:7px 0}
-    .portrait{width:33px;height:33px;display:grid;place-items:center;border-radius:11px;color:white;background:var(--navy);font-size:17px}
-    .turn.agent .portrait{color:#654719;background:var(--gold)}
+    .turn{display:grid;grid-template-columns:52px 1fr;gap:10px;margin:10px 0}
+    .portrait{width:52px;height:52px;display:grid;place-items:center;overflow:visible;border-radius:16px;background:transparent}
+    .turn.agent .portrait{background:transparent}
     .bubble{padding:8px 10px;border:1px solid #d7e5e8;border-radius:5px 11px 11px 11px;background:white}
     .turn.agent .bubble{border-color:#d8e8dd;background:#f3f9f4}
     .speaker{display:block;margin-bottom:3px;color:#24566a;font-size:9px;font-weight:900}
     .bubble p{margin:0;color:#39545d;font-size:10px;line-height:1.65}
     .turn.speaking .bubble{border-color:#58a999;box-shadow:0 0 0 3px #46a49120}
     .turn.speaking .portrait{animation:portrait-talk .24s ease-in-out infinite alternate}
-    .turn.speaking .portrait .mouth{stroke-width:3.2;transform:scaleY(1.55);transform-box:fill-box;transform-origin:center}
+    .portrait-art{width:100%;height:100%;overflow:visible}
+    .portrait-art .eye-lid{opacity:0;transform-box:fill-box;transform-origin:center;animation:character-blink 4.2s ease-in-out infinite}
+    .turn.agent .portrait-art .eye-lid{animation-delay:1.2s}
+    .portrait-art .iris{transition:transform .2s ease}
+    .turn.speaking .portrait-art .iris{transform:translateX(1px)}
+    .portrait-art .mouth-open{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .08s ease}
+    .turn.speaking .portrait-art .mouth-open{opacity:1;animation:mouth-talk .22s ease-in-out infinite alternate}
+    .turn.mood-proud .portrait-art .mouth-open{opacity:1}
+    .turn.speaking .portrait-art .mouth-closed{opacity:0}
+    .hero-character.speaking .mouth,.lesson-character.speaking .mouth,.mission-captain.speaking .mouth,.mission-agent.speaking .mouth{stroke-width:3.4;transform-box:fill-box;transform-origin:center;animation:mouth-talk .22s ease-in-out infinite alternate}
+    .turn.mood-curious .portrait-art .brow-left,.turn.mood-curious .portrait-art .brow-right{transform:translateY(-2px)}
+    .turn.mood-thinking .portrait-art .brow-left{transform:rotate(-8deg)}
+    .turn.mood-proud .portrait-art .mouth-closed{opacity:0}
     @keyframes portrait-talk{to{translate:0 -2px}}
+    @keyframes character-blink{0%,45%,49%,100%{opacity:0;transform:scaleY(.08)}47%,48%{opacity:1;transform:scaleY(1)}}
+    @keyframes mouth-talk{to{transform:scaleY(.48)}}
     .turn.mood-curious .bubble{border-color:#a8c9c3;background:#f3faf7}
     .turn.mood-listening .bubble{border-color:#e8d6a8;background:#fffaf0}
     .turn.mood-thinking .portrait{filter:drop-shadow(0 0 7px #e3ad5670)}
     .turn.mood-guiding .bubble{border-color:#b9d4ce;background:#f0f8f5}
     .turn.mood-proud .bubble{border-color:#e4bf69;background:#fff8e7}
     .turn.mood-proud .portrait{filter:drop-shadow(0 0 8px #e3ad5680)}
-    .turn .portrait svg{transition:transform .25s ease}
-    .turn.mood-curious .portrait svg{transform:rotate(-5deg) translateY(-2px)}
-    .turn.mood-thinking .portrait svg{transform:rotate(4deg) translateY(-2px)}
-    .turn.mood-guiding .portrait svg{transform:translateY(-2px)}
-    .turn.mood-proud .portrait svg{transform:scale(1.06) translateY(-2px)}
+    .turn .portrait{transition:transform .25s ease}
+    .turn.mood-curious .portrait{transform:rotate(-5deg) translateY(-2px)}
+    .turn.mood-thinking .portrait{transform:rotate(4deg) translateY(-2px)}
+    .turn.mood-guiding .portrait{transform:translateY(-2px)}
+    .turn.mood-proud .portrait{transform:scale(1.06) translateY(-2px)}
     .scene{display:flex;gap:10px;align-items:center;margin:12px 0;padding:12px;border-radius:13px;background:#edf4f0}
     .scene-icon{display:grid;flex:0 0 39px;width:39px;height:39px;place-items:center;border-radius:12px;color:white;background:var(--teal);font-size:18px}
     .scene p{margin:0;color:#466069;font-size:10px;line-height:1.65}
@@ -226,9 +243,8 @@
     .dialogue{padding:17px}
     .dialogue-head{font-size:14px}
     .replay{font-size:12px;padding:8px 11px}
-    .turn{grid-template-columns:62px 1fr;gap:12px}
-    .portrait{width:60px;height:60px;border-radius:15px;background:transparent}
-    .portrait svg{width:60px;height:60px}
+    .turn{grid-template-columns:82px 1fr;gap:14px}
+    .portrait{width:78px;height:78px;border-radius:20px;background:transparent}
     .speaker{font-size:13px}
     .bubble{padding:13px 15px}
     .bubble p{font-size:16px;line-height:1.7}
@@ -260,6 +276,9 @@
     .lesson-animation.loaded #loadCargo{transform:translate(125px,37px)}
     #transferStamp{opacity:.35;transition:opacity .4s ease}
     .lesson-animation.loaded #transferStamp{opacity:1}
+    .lesson-character{transition:translate .85s cubic-bezier(.2,.8,.2,1),rotate .35s ease;transform-box:fill-box;transform-origin:center bottom}
+    .lesson-animation.loaded .lesson-agent{translate:112px -11px;rotate:-3deg}
+    .lesson-animation.loaded .lesson-captain{rotate:4deg}
     .background-captain,.background-trainee{display:none}
     .hero-character{position:absolute;z-index:4;bottom:32px;width:118px;height:246px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 6px 4px #1838402b);animation:character-arrive .65s ease both,character-breathe 3.4s ease-in-out .7s infinite alternate}
     .hero-character:hover{filter:drop-shadow(0 10px 8px #18384055)}
@@ -276,6 +295,18 @@
     .mission-stage.sailing .wake{animation:wake-flow 1s ease-in-out infinite alternate}
     .mission-stage.rescued .cargo-damage{opacity:.12}
     .mission-stage.hinting .day-marker{animation:hint-pulse .8s ease-in-out 2}
+    .mission-captain,.mission-agent{transition:translate .7s cubic-bezier(.2,.8,.2,1),rotate .4s ease;transform-box:fill-box;transform-origin:center bottom}
+    .mission-stage.arriving .mission-agent{animation:mission-arrive .68s cubic-bezier(.2,.8,.2,1) both}
+    .mission-stage.flag-placed .mission-agent{translate:82px -8px;rotate:-3deg}
+    .mission-stage.rescued .mission-agent{translate:174px -5px;rotate:2deg}
+    .mission-stage.hinting .mission-agent{animation:mission-think .5s ease-in-out 2}
+    .mission-stage.rescued .mission-captain{rotate:4deg}
+    #riskHandoverFlag{opacity:0;transition:opacity .15s ease}
+    #riskHandoverFlag .flag-cloth{transform-box:fill-box;transform-origin:left center;transform:scaleX(.08);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+    .mission-stage.flag-placed #riskHandoverFlag{opacity:1}
+    .mission-stage.flag-placed #riskHandoverFlag .flag-cloth{transform:scaleX(1)}
+    @keyframes mission-arrive{from{translate:-72px 0}to{translate:0 0}}
+    @keyframes mission-think{50%{translate:0 -5px;rotate:4deg}}
     @keyframes wake-flow{to{opacity:.35;transform:translateX(10px)}}
     @keyframes hint-pulse{50%{filter:drop-shadow(0 0 8px #e3ad56);opacity:.72}}
     @media(max-width:720px){
@@ -305,8 +336,8 @@
       .concept p{font-size:15px}
       .term p{font-size:14px}
       .scene-visual{height:205px}
-      .turn{grid-template-columns:48px 1fr}
-      .portrait,.portrait svg{width:46px;height:46px}
+      .turn{grid-template-columns:62px 1fr}
+      .portrait{width:58px;height:58px}
       .bubble p{font-size:15px}
       .point{min-height:76px;grid-template-columns:40px 1fr;justify-items:start;padding:10px 12px;text-align:left}
       .point .point-icon{font-size:25px}
@@ -331,6 +362,24 @@
   </style>
 </head>
 <body>
+  <svg class="svg-library" aria-hidden="true" focusable="false">
+    <symbol id="rpgWalker" viewBox="0 0 64 80">
+      <ellipse cx="32" cy="75" rx="17" ry="3.5" fill="#183d4828"/>
+      <path d="M25 55 19 72l6 2 9-14m6-6 7 14-5 3-11-11" fill="#29445d" stroke="#203a4c" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m20 72 7 1 2 4-14 0q-2-2 0-4zm22 1 6-3 5 5q0 2-2 2H41z" fill="#18384a"/>
+      <path d="M18 37q14-8 29 0l5 22H13z" fill="#e9a743" stroke="#b8792c" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M31 40v16m8-16v16" stroke="#fff1d5" stroke-width="3" stroke-linecap="round"/>
+      <path d="m18 42-9 13 4 3 12-10m21-7 9 12-4 3-13-9" fill="#edc3a2" stroke="#cf9b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="43" y="47" width="8" height="11" rx="2" fill="#f9f5e9" stroke="#56757b" stroke-width="1.5"/>
+      <ellipse cx="32" cy="25" rx="17" ry="19" fill="#edc3a2"/>
+      <path d="M15 24Q15 5 32 5q17 0 17 20l-7-7-5-6q-8 9-21 9z" fill="#38353b"/>
+      <path d="M14 16q18-13 36 0l3 7H11z" fill="#e1a447" stroke="#b8792c" stroke-width="1.5"/>
+      <path d="M10 23h44" stroke="#fff0d2" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="26" cy="26" r="3.1" fill="#fffefa"/><circle cx="38" cy="26" r="3.1" fill="#fffefa"/>
+      <circle cx="27" cy="26" r="1.4" fill="#24363b"/><circle cx="39" cy="26" r="1.4" fill="#24363b"/>
+      <path d="M27 34q5 4 10 0" fill="none" stroke="#9c6057" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </svg>
   <header class="topbar">
     <div class="brand"><span class="brand-mark">✦</span><span id="brand">貿易救援 RPG · 新手版</span><span class="version">RPG · 2026-12-14</span></div>
     <div class="topbar-actions">
@@ -367,6 +416,7 @@
             <p data-copy="questBrief">先學會看懂 CFR，再沿著港口到貨船的線索，查清貨損責任並完成小隊回報。</p>
             <div class="quest-route"><span data-copy="routeStart">高雄港</span><span class="route-line"></span><span data-copy="routeEnd">漢堡港</span></div>
             <div class="quest-track">
+              <svg class="rpg-walker" data-rpg-walker aria-hidden="true" viewBox="0 0 64 80"><use href="#rpgWalker"/></svg>
               <span class="quest-node active" data-quest-node="briefing"><b>1</b><span data-copy="nodeBriefing">接下委託</span></span>
               <span class="quest-node" data-quest-node="lesson"><b>2</b><span data-copy="nodeLesson">學會 CFR</span></span>
               <span class="quest-node" data-quest-node="flag"><b>3</b><span data-copy="nodeFlag">找交接點</span></span>
@@ -442,7 +492,7 @@
             <path d="M37 106l-19 40 14 8 24-31m41-18 20 37-14 9-27-30" fill="#f2d1b2" stroke="#d6aa8b" stroke-width="3"/>
             <ellipse cx="66" cy="61" rx="31" ry="36" fill="#edc4a4"/><path d="M36 60q-3-43 31-45 33 2 33 42l-12-14-9-17Q63 44 39 45z" fill="#47434a"/>
             <path d="M31 32q33-21 68 0l9 15H24z" fill="#183c57"/><path d="M22 47h91" stroke="#e2ad56" stroke-width="7" stroke-linecap="round"/>
-            <circle cx="55" cy="68" r="3.3" fill="#fffefa"/><circle cx="77" cy="68" r="3.3" fill="#fffefa"/><circle cx="56" cy="68" r="1.6" fill="#26363b"/><circle cx="78" cy="68" r="1.6" fill="#26363b"/><path d="M57 84q9 7 18 0" fill="none" stroke="#9c6057" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="68" r="3.3" fill="#fffefa"/><circle cx="77" cy="68" r="3.3" fill="#fffefa"/><circle cx="56" cy="68" r="1.6" fill="#26363b"/><circle cx="78" cy="68" r="1.6" fill="#26363b"/><path class="mouth" d="M57 84q9 7 18 0" fill="none" stroke="#9c6057" stroke-width="3" stroke-linecap="round"/>
           </svg><span class="character-label" data-copy="captainRole">隊長 · 引導員</span>
         </div>
         <div class="hero-character trainee" role="img" aria-label="玩家角色：新手貿易救援專員">
@@ -454,7 +504,7 @@
             <path d="M34 105l-17 34 13 8 22-29m39-13 19 32-13 9-25-27" fill="#edc3a2" stroke="#d6aa8b" stroke-width="3"/>
             <ellipse cx="62" cy="61" rx="29" ry="34" fill="#edc3a2"/><path d="M34 57q-2-40 30-42 31 1 31 42l-11-13-9-16Q61 43 37 45z" fill="#3b3538"/>
             <path d="M28 33q34-21 69 0l8 14H22z" fill="#e0a548"/><path d="M20 48h91" stroke="#fff1d5" stroke-width="7" stroke-linecap="round"/>
-            <circle cx="52" cy="67" r="3.2" fill="#fffefa"/><circle cx="73" cy="67" r="3.2" fill="#fffefa"/><circle cx="53" cy="67" r="1.5" fill="#26363b"/><circle cx="74" cy="67" r="1.5" fill="#26363b"/><path d="M53 82q8 6 16 0" fill="none" stroke="#9c6057" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="52" cy="67" r="3.2" fill="#fffefa"/><circle cx="73" cy="67" r="3.2" fill="#fffefa"/><circle cx="53" cy="67" r="1.5" fill="#26363b"/><circle cx="74" cy="67" r="1.5" fill="#26363b"/><path class="mouth" d="M53 82q8 6 16 0" fill="none" stroke="#9c6057" stroke-width="2.8" stroke-linecap="round"/>
           </svg><span class="character-label" data-copy="homeRole">新手救援專員</span>
         </div>
         <span class="route" data-copy="route">高雄港 → 漢堡港</span>
@@ -464,6 +514,7 @@
     <section class="screen surface" id="lesson" hidden>
       <div class="stepbar"><span class="step-label" data-copy="lessonStep">第 1 步 · 先看懂運送安排</span><div class="progress"><i class="on"></i><i></i></div></div>
       <div class="rpg-route-mini" data-aria="questTrackLabel" aria-label="任務進度">
+        <svg class="rpg-walker" data-rpg-walker aria-hidden="true" viewBox="0 0 64 80"><use href="#rpgWalker"/></svg>
         <span class="quest-node active" data-quest-node="briefing"><b>1</b><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node" data-quest-node="lesson"><b>2</b><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node" data-quest-node="flag"><b>3</b><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node" data-quest-node="rescue"><b>4</b><span data-copy="nodeRescue">完成救援</span></span>
       </div>
       <div class="rpg-xp-toast" id="lessonXpToast" hidden role="status"><span>✨</span><span data-copy="lessonReward">你看懂第一份線索，獲得 20 XP。</span></div>
@@ -488,8 +539,8 @@
           <g fill="none" stroke="#597f7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M372 192V48h206"/><path d="M386 49l-83 141"/><path d="M568 50v54"/><path d="M557 105h24"/></g>
           <g id="loadCargo"><rect x="315" y="117" width="70" height="49" rx="4" fill="#e2a84f" stroke="#8e6a39" stroke-width="3"/><path d="M330 125v34m17-34v34m18-34v34" stroke="#f9e6bd" stroke-width="3"/><path d="M350 117V91" stroke="#597f7d" stroke-width="4"/></g>
           <g id="transferStamp" transform="translate(414 143)"><circle r="22" fill="#167a78"/><path d="M-8 0h16m-5-6 6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g transform="translate(61 104)"><circle cx="27" cy="24" r="18" fill="#edc3a2"/><path d="M10 20q4-19 20-17l14 13-6-5-10-6q-9 11-18 11z" fill="#494148"/><path d="M7 18h40v8H7z" fill="#183c57"/><circle cx="21" cy="31" r="3.5" fill="#fffefa"/><circle cx="33" cy="31" r="3.5" fill="#fffefa"/><circle cx="22" cy="31" r="1.6" fill="#26363b"/><circle cx="34" cy="31" r="1.6" fill="#26363b"/><path d="M23 39q4 3 8 0" fill="none" stroke="#9c6057" stroke-width="2" stroke-linecap="round"/><path d="M8 47q19-10 38 0l8 66H0z" fill="#1e5960"/><path d="M9 53 0 79l9 5 13-24m23-7 15 24-9 6-17-22" fill="#edc3a2"/><path d="M15 110v42m23-42 5 42" stroke="#29445d" stroke-width="13"/><path d="M12 152h16m12 0h16" stroke="#172c42" stroke-width="8" stroke-linecap="round"/></g>
-          <g transform="translate(150 114)"><circle cx="25" cy="21" r="17" fill="#edc3a2"/><path d="M9 17q2-16 18-16 15 1 17 17l-9-8-6-6-16 10z" fill="#3b3538"/><path d="M4 13h44v8H4z" fill="#e0a548"/><circle cx="19" cy="29" r="3.3" fill="#fffefa"/><circle cx="31" cy="29" r="3.3" fill="#fffefa"/><circle cx="20" cy="29" r="1.5" fill="#26363b"/><circle cx="32" cy="29" r="1.5" fill="#26363b"/><path d="M20 37q5 4 10 0" fill="none" stroke="#9c6057" stroke-width="2" stroke-linecap="round"/><path d="M7 44q19-9 37 0l6 59H0z" fill="#e9a743"/><path d="M17 47v55m17-55v55" stroke="#fff2d7" stroke-width="4"/><path d="M9 53 0 75l8 5 13-20m24-7 13 22-9 5-16-20" fill="#edc3a2"/><path d="M11 101v40m23-40 4 40" stroke="#29445d" stroke-width="12"/><path d="M8 141h15m13 0h15" stroke="#17334a" stroke-width="7" stroke-linecap="round"/></g>
+          <g class="lesson-character lesson-captain" transform="translate(61 104)"><circle cx="27" cy="24" r="18" fill="#edc3a2"/><path d="M10 20q4-19 20-17l14 13-6-5-10-6q-9 11-18 11z" fill="#494148"/><path d="M7 18h40v8H7z" fill="#183c57"/><circle cx="21" cy="31" r="3.5" fill="#fffefa"/><circle cx="33" cy="31" r="3.5" fill="#fffefa"/><circle cx="22" cy="31" r="1.6" fill="#26363b"/><circle cx="34" cy="31" r="1.6" fill="#26363b"/><path class="mouth" d="M23 39q4 3 8 0" fill="none" stroke="#9c6057" stroke-width="2" stroke-linecap="round"/><path d="M8 47q19-10 38 0l8 66H0z" fill="#1e5960"/><path d="M9 53 0 79l9 5 13-24m23-7 15 24-9 6-17-22" fill="#edc3a2"/><path d="M15 110v42m23-42 5 42" stroke="#29445d" stroke-width="13"/><path d="M12 152h16m12 0h16" stroke="#172c42" stroke-width="8" stroke-linecap="round"/></g>
+          <g class="lesson-character lesson-agent" transform="translate(150 114)"><circle cx="25" cy="21" r="17" fill="#edc3a2"/><path d="M9 17q2-16 18-16 15 1 17 17l-9-8-6-6-16 10z" fill="#3b3538"/><path d="M4 13h44v8H4z" fill="#e0a548"/><circle cx="19" cy="29" r="3.3" fill="#fffefa"/><circle cx="31" cy="29" r="3.3" fill="#fffefa"/><circle cx="20" cy="29" r="1.5" fill="#26363b"/><circle cx="32" cy="29" r="1.5" fill="#26363b"/><path class="mouth" d="M20 37q5 4 10 0" fill="none" stroke="#9c6057" stroke-width="2" stroke-linecap="round"/><path d="M7 44q19-9 37 0l6 59H0z" fill="#e9a743"/><path d="M17 47v55m17-55v55" stroke="#fff2d7" stroke-width="4"/><path d="M9 53 0 75l8 5 13-20m24-7 13 22-9 5-16-20" fill="#edc3a2"/><path d="M11 101v40m23-40 4 40" stroke="#29445d" stroke-width="12"/><path d="M8 141h15m13 0h15" stroke="#17334a" stroke-width="7" stroke-linecap="round"/></g>
           <path class="wake" d="M327 262q45-11 90 0t90 0 90 0 90 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
         </svg>
         <div class="lesson-outcomes">
@@ -503,6 +554,7 @@
     <section class="screen surface" id="challenge" hidden>
       <div class="stepbar"><span class="step-label" data-copy="challengeStep">第 2 步 · 救援任務</span><div class="progress"><i class="on"></i><i class="on"></i></div></div>
       <div class="rpg-route-mini" data-aria="questTrackLabel" aria-label="任務進度">
+        <svg class="rpg-walker" data-rpg-walker aria-hidden="true" viewBox="0 0 64 80"><use href="#rpgWalker"/></svg>
         <span class="quest-node" data-quest-node="briefing"><b>1</b><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node" data-quest-node="lesson"><b>2</b><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node active" data-quest-node="flag"><b>3</b><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node" data-quest-node="rescue"><b>4</b><span data-copy="nodeRescue">完成救援</span></span>
       </div>
       <div class="eyebrow" data-copy="caseEyebrow">海上貨損 · CFR 漢堡</div>
@@ -515,9 +567,10 @@
           <g class="stage-ship" id="missionStageShip"><path d="M274 185h432l-47 56H323z" fill="#173b4b"/><rect x="358" y="123" width="72" height="62" fill="#e4ad56"/><rect x="435" y="123" width="72" height="62" fill="#cfb997"/><rect x="512" y="123" width="72" height="62" fill="#e4ad56"/><rect x="600" y="105" width="58" height="80" rx="5" fill="#fffdf5"/><rect x="610" y="116" width="37" height="22" rx="4" fill="#80b8b1"/>
             <g class="cargo-damage"><path d="M480 124l13 17-9 15 17 15" fill="none" stroke="#a94d42" stroke-width="6" stroke-linecap="round"/><path d="M498 173c-5 9-10 11-10 16a10 10 0 0020 0c0-5-5-7-10-16" fill="#59a6ad"/></g>
           </g>
-          <g transform="translate(56 106)"><circle cx="25" cy="23" r="18" fill="#edc3a2"/><path d="M8 19q5-18 22-16l14 13-6-5-9-6q-10 10-20 10z" fill="#494148"/><path d="M6 18h40v8H6z" fill="#183c57"/><circle cx="19" cy="31" r="3.3" fill="#fffefa"/><circle cx="31" cy="31" r="3.3" fill="#fffefa"/><circle cx="20" cy="31" r="1.5" fill="#26363b"/><circle cx="32" cy="31" r="1.5" fill="#26363b"/><path d="M20 39q5 4 10 0" fill="none" stroke="#9c6057" stroke-width="2" stroke-linecap="round"/><path d="M6 47q20-10 40 0l8 62H0z" fill="#1e5960"/><path d="M15 51 2 78l9 6 16-25m20-8 17 25-9 7-18-23" fill="#edc3a2"/><path d="M13 108v39m23-39 5 39" stroke="#29445d" stroke-width="13"/><path d="M10 147h17m12 0h17" stroke="#172c42" stroke-width="8" stroke-linecap="round"/></g>
-          <g transform="translate(148 116)"><circle cx="24" cy="21" r="17" fill="#edc3a2"/><path d="M8 16q2-15 18-15 15 1 17 17l-9-8-7-6-15 10z" fill="#3b3538"/><path d="M4 13h43v8H4z" fill="#e0a548"/><circle cx="18" cy="29" r="3.3" fill="#fffefa"/><circle cx="30" cy="29" r="3.3" fill="#fffefa"/><circle cx="19" cy="29" r="1.5" fill="#26363b"/><circle cx="31" cy="29" r="1.5" fill="#26363b"/><path d="M19 37q5 4 10 0" fill="none" stroke="#9c6057" stroke-width="2" stroke-linecap="round"/><path d="M6 44q19-9 37 0l7 59H0z" fill="#e9a743"/><path d="M15 47v54m17-54v54" stroke="#fff2d7" stroke-width="4"/><path d="M9 52 0 75l8 5 13-20m22-8 15 22-9 6-17-21" fill="#edc3a2"/><path d="M10 101v40m23-40 4 40" stroke="#29445d" stroke-width="12"/><path d="M7 141h16m13 0h15" stroke="#17334a" stroke-width="7" stroke-linecap="round"/></g>
+          <g id="missionCaptain" class="mission-captain" transform="translate(56 106)"><circle cx="25" cy="23" r="18" fill="#edc3a2"/><path d="M8 19q5-18 22-16l14 13-6-5-9-6q-10 10-20 10z" fill="#494148"/><path d="M6 18h40v8H6z" fill="#183c57"/><circle cx="19" cy="31" r="3.3" fill="#fffefa"/><circle cx="31" cy="31" r="3.3" fill="#fffefa"/><circle cx="20" cy="31" r="1.5" fill="#26363b"/><circle cx="32" cy="31" r="1.5" fill="#26363b"/><path class="mouth" d="M20 39q5 4 10 0" fill="none" stroke="#9c6057" stroke-width="2" stroke-linecap="round"/><path d="M6 47q20-10 40 0l8 62H0z" fill="#1e5960"/><path d="M15 51 2 78l9 6 16-25m20-8 17 25-9 7-18-23" fill="#edc3a2"/><path d="M13 108v39m23-39 5 39" stroke="#29445d" stroke-width="13"/><path d="M10 147h17m12 0h17" stroke="#172c42" stroke-width="8" stroke-linecap="round"/></g>
+          <g id="missionAgent" class="mission-agent" transform="translate(148 116)"><circle cx="24" cy="21" r="17" fill="#edc3a2"/><path d="M8 16q2-15 18-15 15 1 17 17l-9-8-7-6-15 10z" fill="#3b3538"/><path d="M4 13h43v8H4z" fill="#e0a548"/><circle cx="18" cy="29" r="3.3" fill="#fffefa"/><circle cx="30" cy="29" r="3.3" fill="#fffefa"/><circle cx="19" cy="29" r="1.5" fill="#26363b"/><circle cx="31" cy="29" r="1.5" fill="#26363b"/><path class="mouth" d="M19 37q5 4 10 0" fill="none" stroke="#9c6057" stroke-width="2" stroke-linecap="round"/><path d="M6 44q19-9 37 0l7 59H0z" fill="#e9a743"/><path d="M15 47v54m17-54v54" stroke="#fff2d7" stroke-width="4"/><path d="M9 52 0 75l8 5 13-20m22-8 15 22-9 6-17-21" fill="#edc3a2"/><path d="M10 101v40m23-40 4 40" stroke="#29445d" stroke-width="12"/><path d="M7 141h16m13 0h15" stroke="#17334a" stroke-width="7" stroke-linecap="round"/></g>
           <g class="day-marker" transform="translate(328 91)"><circle r="21" fill="#fffefa" stroke="#167a78" stroke-width="4"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#12364a">D1</text></g>
+          <g id="riskHandoverFlag" transform="translate(328 121)"><path d="M0 0v42" stroke="#24575d" stroke-width="4" stroke-linecap="round"/><path class="flag-cloth" d="M2 2h37L27 12l12 10H2z" fill="#e3ad56" stroke="#a97b31" stroke-width="2" stroke-linejoin="round"/></g>
           <g transform="translate(560 85)"><circle r="22" fill="#fffefa" stroke="#b75e4f" stroke-width="4"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#a4483b">D7</text></g>
         </svg>
         <div class="scene-tags"><span data-copy="homeRole">你是新手貿易救援專員</span><span data-copy="captainRole">隊長 · 引導員</span><span data-copy="damageScene">第七天 · 海上貨損</span></div>
@@ -526,8 +579,8 @@
       <div class="facts"><div class="fact"><small data-copy="termLabel">約定條件</small><b>CFR Hamburg</b></div><div class="fact"><small data-copy="loadedLabel">貨物上船</small><b data-copy="day1">第 1 天 · 高雄</b></div><div class="fact"><small data-copy="damageLabel">貨物受損</small><b data-copy="day7">第 7 天 · 海上</b></div></div>
       <div class="dialogue" id="dialogue" hidden>
         <div class="dialogue-head"><span data-copy="dialogueHeading">救援小組通話</span><button class="replay" id="replay" type="button" data-copy="replay">再聽一次對話</button></div>
-        <div class="turn" id="captainTurn"><span class="portrait"><svg viewBox="0 0 64 64" role="img" aria-label="救援隊長人物插畫"><circle cx="32" cy="32" r="31" fill="#d9ece8"/><path d="M12 58q3-17 20-17t20 17" fill="#1e5960"/><ellipse cx="32" cy="28" rx="15" ry="18" fill="#edc3a2"/><path d="M17 26q0-18 15-19 15 2 15 19l-8-8-7-6-15 9z" fill="#494148"/><path d="M14 20h36v7H14z" fill="#183c57"/><circle cx="26" cy="34" r="3.2" fill="#fffefa"/><circle cx="38" cy="34" r="3.2" fill="#fffefa"/><circle cx="27" cy="34" r="1.5" fill="#26363b"/><circle cx="39" cy="34" r="1.5" fill="#26363b"/><path d="M28 42q4 3 8 0" stroke="#9c6057" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span><div class="bubble"><span class="speaker" data-copy="captain">救援隊長</span><p id="captainLine"></p></div></div>
-        <div class="turn agent" id="agentTurn"><span class="portrait"><svg viewBox="0 0 64 64" role="img" aria-label="新手專員人物插畫"><circle cx="32" cy="32" r="31" fill="#f7e7c8"/><path d="M11 59q3-18 21-18t21 18" fill="#e9a743"/><path d="M20 46h24v13H20z" fill="#fff2d7"/><ellipse cx="32" cy="28" rx="14" ry="17" fill="#edc3a2"/><path d="M18 25q1-17 15-17 14 1 14 18l-8-8-8-7-12 8z" fill="#3b3538"/><path d="M15 20h35v7H15z" fill="#e0a548"/><circle cx="26" cy="34" r="3.2" fill="#fffefa"/><circle cx="38" cy="34" r="3.2" fill="#fffefa"/><circle cx="27" cy="34" r="1.5" fill="#26363b"/><circle cx="39" cy="34" r="1.5" fill="#26363b"/><path d="M28 42q4 3 8 0" stroke="#9c6057" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span><div class="bubble"><span class="speaker" data-copy="agent">新手專員</span><p id="agentLine"></p></div></div>
+        <div class="turn" id="captainTurn"><span class="portrait"><svg class="portrait-art captain-portrait" viewBox="0 0 96 96" role="img" aria-label="救援隊長頭像"><circle cx="48" cy="48" r="46" fill="#d7ebe7"/><path d="M12 93q4-28 36-28t36 28" fill="#174f59"/><path d="M22 58q-5-28 4-42 8-12 23-12t23 12q8 15 3 43l-9 12H31z" fill="#403941"/><ellipse cx="48" cy="47" rx="25" ry="30" fill="#edc3a2"/><path d="M24 33q2-22 24-23 23 1 25 23l-10-9-7-9q-11 12-31 13z" fill="#423d44"/><path d="M22 22q26-19 52 0l5 9H17z" fill="#173b52"/><path d="M14 31h68" stroke="#e3ad56" stroke-width="5" stroke-linecap="round"/><path class="brow-left" d="M31 41q7-5 14 0" fill="none" stroke="#583f39" stroke-width="2.5" stroke-linecap="round"/><path class="brow-right" d="M51 41q7-5 14 0" fill="none" stroke="#583f39" stroke-width="2.5" stroke-linecap="round"/><g><ellipse cx="38" cy="48" rx="7" ry="5.4" fill="#fffefa"/><ellipse cx="58" cy="48" rx="7" ry="5.4" fill="#fffefa"/><circle class="iris" cx="39" cy="48" r="3.2" fill="#4a6b68"/><circle class="iris" cx="59" cy="48" r="3.2" fill="#4a6b68"/><circle cx="40" cy="47" r="1.2" fill="#fff"/><circle cx="60" cy="47" r="1.2" fill="#fff"/><path class="eye-lid" d="M31 48q7-8 14 0z" fill="#edc3a2"/><path class="eye-lid" d="M51 48q7-8 14 0z" fill="#edc3a2"/></g><path d="M47 49q-1 7 3 8" fill="none" stroke="#bd8b74" stroke-width="1.8" stroke-linecap="round"/><path class="mouth-closed" d="M39 64q9 7 18 0" fill="none" stroke="#9b5654" stroke-width="2.5" stroke-linecap="round"/><ellipse class="mouth-open" cx="48" cy="64" rx="5.5" ry="4" fill="#934b4c"/><path d="M29 55q4 3 7 0m24 0q4 3 7 0" fill="none" stroke="#d98f87" stroke-width="2" stroke-linecap="round" opacity=".48"/></svg></span><div class="bubble"><span class="speaker" data-copy="captain">救援隊長</span><p id="captainLine"></p></div></div>
+        <div class="turn agent" id="agentTurn"><span class="portrait"><svg class="portrait-art agent-portrait" viewBox="0 0 96 96" role="img" aria-label="新手專員頭像"><circle cx="48" cy="48" r="46" fill="#f5e7cc"/><path d="M12 93q4-28 36-28t36 28" fill="#e2a13d"/><path d="M22 59q-6-27 4-43 8-12 23-12 18 0 25 16 6 14 0 40L62 72H33z" fill="#39343c"/><ellipse cx="48" cy="48" rx="24" ry="29" fill="#edc3a2"/><path d="M25 35q0-24 23-25 22 1 24 25l-9-10-7-9Q46 28 27 29z" fill="#39343c"/><path d="M22 23q26-18 52 0l5 9H17z" fill="#d89537"/><path d="M14 32h68" stroke="#fff0d1" stroke-width="5" stroke-linecap="round"/><path class="brow-left" d="M31 42q7-4 13 0" fill="none" stroke="#553f38" stroke-width="2.3" stroke-linecap="round"/><path class="brow-right" d="M52 42q6-4 13 0" fill="none" stroke="#553f38" stroke-width="2.3" stroke-linecap="round"/><g><ellipse cx="38" cy="49" rx="6.7" ry="5.2" fill="#fffefa"/><ellipse cx="58" cy="49" rx="6.7" ry="5.2" fill="#fffefa"/><circle class="iris" cx="39" cy="49" r="3" fill="#556e69"/><circle class="iris" cx="59" cy="49" r="3" fill="#556e69"/><circle cx="40" cy="48" r="1.1" fill="#fff"/><circle cx="60" cy="48" r="1.1" fill="#fff"/><path class="eye-lid" d="M31 49q7-8 14 0z" fill="#edc3a2"/><path class="eye-lid" d="M51 49q7-8 14 0z" fill="#edc3a2"/></g><path d="M47 50q-1 6 3 7" fill="none" stroke="#bd8b74" stroke-width="1.7" stroke-linecap="round"/><path class="mouth-closed" d="M40 65q8 6 16 0" fill="none" stroke="#9b5654" stroke-width="2.3" stroke-linecap="round"/><ellipse class="mouth-open" cx="48" cy="65" rx="5" ry="3.7" fill="#934b4c"/><circle cx="30" cy="58" r="2.5" fill="#d98f87" opacity=".42"/><circle cx="66" cy="58" r="2.5" fill="#d98f87" opacity=".42"/></svg></span><div class="bubble"><span class="speaker" data-copy="agent">新手專員</span><p id="agentLine"></p></div></div>
         <p class="status" id="dialogueStatus" role="status"></p>
       </div>
       <div class="task" id="pointTask">
@@ -553,6 +606,7 @@
       <div class="complete-icon">✓</div><div class="eyebrow" data-copy="completeEyebrow">RESCUE COMPLETE</div>
       <h2 data-copy="completeTitle">你完成了第一個國貿救援判斷。</h2>
       <div class="rpg-route-mini" data-aria="questTrackLabel" aria-label="任務進度">
+        <svg class="rpg-walker" data-rpg-walker aria-hidden="true" viewBox="0 0 64 80"><use href="#rpgWalker"/></svg>
         <span class="quest-node done" data-quest-node="briefing"><b>✓</b><span data-copy="nodeBriefing">接下委託</span></span><span class="quest-node done" data-quest-node="lesson"><b>✓</b><span data-copy="nodeLesson">學會 CFR</span></span><span class="quest-node done" data-quest-node="flag"><b>✓</b><span data-copy="nodeFlag">找交接點</span></span><span class="quest-node active" data-quest-node="rescue"><b>4</b><span data-copy="nodeRescue">完成救援</span></span>
       </div>
       <div class="rpg-reward"><span class="rpg-reward-icon">🏅</span><div><small data-copy="rewardKicker">委託完成 · 角色升級</small><strong data-copy="rewardTitle">貿易救援專員</strong><p><span data-copy="rewardDescription">你已判斷風險交接時點並完成小隊回報。</span> <span class="reward-xp" id="finalXP">+100 XP</span></p></div></div>
@@ -758,6 +812,8 @@
         node.classList.toggle("active",index===state.questStage);
         node.querySelector("b").textContent=isDone?"✓":String(index+1);
       });
+      var walkerStops=["12.5%","37.5%","62.5%","87.5%"];
+      document.querySelectorAll("[data-rpg-walker]").forEach(function(walker){walker.style.left=walkerStops[Math.min(state.questStage,3)]});
       document.getElementById("finalXP").textContent=t("finalXPText").replace("{xp}",String(state.xp));
     }
     function awardXP(amount,awardName){
@@ -779,9 +835,14 @@
       var index=0;
       function playNext(){
         if(run!==state.audioRun)return;
-        if(index>=item.files.length){document.getElementById("captainTurn").classList.remove("speaking");document.getElementById("agentTurn").classList.remove("speaking");return}
+        if(index>=item.files.length){
+          document.getElementById("captainTurn").classList.remove("speaking");document.getElementById("agentTurn").classList.remove("speaking");
+          document.querySelectorAll(".hero-character,.lesson-character,.mission-captain,.mission-agent").forEach(function(character){character.classList.remove("speaking")});
+          return;
+        }
         document.getElementById("captainTurn").classList.toggle("speaking",index===0);
         document.getElementById("agentTurn").classList.toggle("speaking",index===1);
+        document.querySelectorAll(".hero-character,.lesson-character,.mission-captain,.mission-agent").forEach(function(character){character.classList.toggle("speaking",(character.classList.contains("captain")||character.classList.contains("lesson-captain")||character.classList.contains("mission-captain"))?index===0:index===1)});
         voice.src=window.tradeRescueAudio[item.files[index]]||item.files[index];
         voice.currentTime=0;
         voice.onended=function(){index++;playNext()};
@@ -838,7 +899,11 @@
       document.getElementById("submitPoint").disabled=true;document.getElementById("submitResponse").disabled=true;
     }
     function enterTask(){
-      resetTask();showScreen("challenge");document.getElementById("dialogue").hidden=false;playDialogue("prompt");
+      resetTask();
+      var missionStage=document.getElementById("missionStage");
+      missionStage.classList.add("arriving");
+      window.setTimeout(function(){missionStage.classList.remove("arriving")},720);
+      showScreen("challenge");document.getElementById("dialogue").hidden=false;playDialogue("prompt");
     }
     function showHint(kind){
       var list=kind==="point"?t("pointHints"):t("actionHints");
@@ -856,7 +921,7 @@
     document.getElementById("start").addEventListener("click",function(){
       state.demo=false;state.recap=false;state.xp=0;state.questStage=1;state.earned={lesson:false,flag:false,rescue:false};
       document.getElementById("lessonAnimation").classList.remove("loaded");
-      document.getElementById("missionStage").classList.remove("sailing","rescued","hinting");
+      document.getElementById("missionStage").classList.remove("sailing","rescued","hinting","arriving","flag-placed");
       document.getElementById("demoResult").hidden=true;document.getElementById("enter").disabled=true;document.getElementById("lessonXpToast").hidden=true;
       showScreen("lesson");
     });
@@ -892,7 +957,7 @@
       playSuccessChime();
       state.questStage=3;
       awardXP(30,"flag");
-      document.getElementById("missionStage").classList.add("sailing");
+      document.getElementById("missionStage").classList.add("sailing","flag-placed");
       document.getElementById("pointTask").hidden=true;document.getElementById("actionTask").hidden=false;
       document.getElementById("feedback").hidden=false;document.getElementById("feedback").classList.add("good");
       document.getElementById("feedbackTitle").textContent=t("pointHintTitle");document.getElementById("feedbackText").textContent=t("pointSuccess");
@@ -908,8 +973,10 @@
       playSuccessChime();
       state.questStage=4;
       awardXP(50,"rescue");
-      document.getElementById("missionStage").classList.add("rescued","sailing");
-      document.getElementById("feedback").hidden=true;showScreen("complete");document.getElementById("dialogue").hidden=false;playDialogue("correct");
+      document.getElementById("missionStage").classList.add("rescued","sailing","flag-placed");
+      document.getElementById("submitResponse").disabled=true;
+      document.getElementById("feedback").hidden=true;
+      window.setTimeout(function(){showScreen("complete");document.getElementById("dialogue").hidden=false;playDialogue("correct")},720);
     });
     document.getElementById("replay").addEventListener("click",function(){if(state.dialogueKind)playDialogue(state.dialogueKind)});
     document.getElementById("showRecap").addEventListener("click",function(){state.recap=!state.recap;applyLanguage()});
