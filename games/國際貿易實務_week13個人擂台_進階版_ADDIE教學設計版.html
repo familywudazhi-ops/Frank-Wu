@@ -717,7 +717,34 @@
       document.getElementById('nextBtn').onclick = nextQuestion;
     }, 50);
   }
-  function nextQuestion(){state.qIndex++;state.questionErrors=0;state.playerAnswer=undefined;state.showAnswer=false;state.revealShotFired=false;state.phase='question';state.responseCounts=[0,0,0,0];render();startTimer();if(!state.offline)api('/api/session/'+state.session.code+'/advance',{method:'POST',body:JSON.stringify({questionId:QUESTIONS[state.qIndex].id})}).catch(()=>{})}
+  async function nextQuestion(){
+    if(state.advancing)return;
+    const nextIndex=state.qIndex+1;
+    const next=QUESTIONS[nextIndex];
+    if(!next)return;
+    const button=document.getElementById('nextBtn');
+    state.advancing=true;
+    if(button){button.disabled=true;button.textContent='同步中…';}
+    try{
+      if(!state.offline){
+        const controller=new AbortController();
+        const timeout=window.setTimeout(()=>controller.abort(),10000);
+        try{
+          const response=await api('/api/session/'+state.session.code+'/advance',{
+            method:'POST',body:JSON.stringify({questionId:next.id}),signal:controller.signal
+          });
+          if(!response.ok||response.questionId!==next.id)throw new Error('advance_failed');
+        }finally{clearTimeout(timeout);}
+      }
+    }catch(error){
+      toast('換題同步失敗，請再按一次「下一題」。');
+      if(button){button.disabled=false;button.textContent='下一題 →';}
+      return;
+    }finally{state.advancing=false;}
+    state.qIndex=nextIndex;state.questionErrors=0;state.playerAnswer=undefined;
+    state.showAnswer=false;state.revealShotFired=false;state.phase='question';
+    state.responseCounts=[0,0,0,0];render();startTimer();
+  }
   function renderStudent(){window.requestAnimationFrame(()=>window.scrollTo(0,0));disposeBeeArena();ensureCampaign();const q=QUESTIONS[state.qIndex];if(state.phase==='question')speakQuestion(q,'student');if(state.phase==='lobby'){root.innerHTML='<section class="student-shell glass screen"><div class="student-header"><div><div class="eyebrow">STUDENT PLAYER</div><h2 style="font-size:28px;margin:5px 0">等待老師開始</h2></div><span class="pill">'+esc(state.player?.name||'學生')+'</span></div><div class="join-code" style="margin-top:55px">'+esc(state.session?.code||'------')+'</div><p class="qr-note">已加入課堂。請等待教師開始第一題。</p><div class="notice" style="margin-top:28px">請等候教師開始搶答。每位同學使用自己的姓名或座號作答，累積個人分數。</div></section>';if(!state.offline)pollStudent();return}
     if(state.phase==='report'){renderReport();return}
     if(state.phase==='waiting'){root.innerHTML='<section class="student-shell glass screen"><div class="eyebrow">ANSWER SUBMITTED</div><h2 style="font-size:28px;margin:8px 0">'+(state.lang==='zh'?'已送出答案':'Answer submitted')+'</h2><p class="small">'+(state.lang==='zh'?'請等待老師進入下一題。':'Waiting for the teacher to start the next question.')+'</p><div class="notice" style="margin-top:22px">'+(state.lang==='zh'?'老師開始下一題後，畫面會自動更新。':'This screen will update when the teacher starts the next question.')+'</div></section>';if(!state.offline)pollStudent();return}
